@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atletika – závody a počasí</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4a5bd8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atletika"><link rel="icon" type="image/png" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#f3f6ff;--bg2:#fdf0ee;--bg3:#e8f8f5;--ink:#1b1f45;--mu:#5c6188;--card:#fff;--ln:#e1e4f5;--vi:#4a5bd8;--co:#ff8f70;--mi:#6fd6c4;--soft:#eef0fc;--ok:#16a870;--wa:#e8a010;--bad:#f0485a;--hx:#16224a;--navbg:#3a47b5;--navtx:#fff;--navhi:#ff8f70;--navhx:#2a1208;--hf:'Outfit','Nunito',system-ui,-apple-system,"Segoe UI",sans-serif;--hero:linear-gradient(135deg,#c9d6ea,#a9bddc 55%,#8fa9d3);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg1:#0f1330;--bg2:#1a1542;--bg3:#0c2a33;--ink:#eef0ff;--mu:#a9aedd;--card:#1b2050;--ln:#2f3573;--soft:#262c66;--vi:#97a2ff;--hx:#fff;--navbg:#e3e7ff;--navtx:#1b1f45;--navhi:#ff8f70;--navhx:#2a1208}
+body.m-cloud{--hero:linear-gradient(135deg,#c9d6ea,#a9bddc 55%,#8fa9d3)}
+body.m-part{--hero:linear-gradient(135deg,#bfe3ff,#e3f1ff 50%,#ffe9b8)}
+body.m-sun{--hero:linear-gradient(135deg,#7cc6ff,#bfe6ff 50%,#ffe08a)}
+body.m-rain{--hero:linear-gradient(135deg,#a8bdd8,#8fa8c8 55%,#7f9bc0)}
+body.m-storm{--hero:linear-gradient(135deg,#5d6194,#3d4376 55%,#2b3058);--hx:#fff}
+body.m-snow{--hero:linear-gradient(135deg,#cfe6fb,#e6f3ff 55%,#f6fbff)}
+body.m-sleet{--hero:linear-gradient(135deg,#b9c8dc,#a3b6cf 55%,#cdd9e8)}
+body.m-fog{--hero:linear-gradient(135deg,#dfe3ea,#c8cfda 55%,#b4bdcc)}
+body.m-frost{--hero:linear-gradient(135deg,#c6ecf7,#a6d4f2 55%,#cdc8fb)}
+:root[data-theme="dark"] body.m-cloud{--hero:linear-gradient(135deg,#2b3a5c,#3d5282 55%,#566da1)}
+:root[data-theme="dark"] body.m-part{--hero:linear-gradient(135deg,#243b6b,#3a5f9f 55%,#a58a45)}
+:root[data-theme="dark"] body.m-sun{--hero:linear-gradient(135deg,#1d3f8f,#2f78d0 55%,#d9a92e)}
+:root[data-theme="dark"] body.m-rain{--hero:linear-gradient(135deg,#1f2d4a,#2e4770 55%,#46628f)}
+:root[data-theme="dark"] body.m-storm{--hero:linear-gradient(135deg,#2a2d57,#1c2043 55%,#12152f)}
+:root[data-theme="dark"] body.m-sleet{--hero:linear-gradient(135deg,#2a3a58,#3e5478 55%,#5f7aa0)}
+:root[data-theme="dark"] body.m-snow{--hero:linear-gradient(135deg,#243a64,#4c7ab0 55%,#9cc3e6)}
+:root[data-theme="dark"] body.m-fog{--hero:linear-gradient(135deg,#343c4d,#4a5468 55%,#667188)}
+:root[data-theme="dark"] body.m-frost{--hero:linear-gradient(135deg,#1c4a62,#2f6e9a 55%,#5a4fa8)}
+html{scroll-behavior:smooth;overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--hf);overflow-x:clip;max-width:100vw;background:linear-gradient(130deg,var(--bg1),var(--bg2) 50%,var(--bg3));background-size:220% 220%;background-attachment:fixed;animation:bgm 26s ease-in-out infinite}
+@keyframes bgm{50%{background-position:100% 100%}}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.3;pointer-events:none;will-change:transform}
+.b1{width:380px;height:380px;background:var(--vi);left:-140px;top:18%;animation:bl 17s ease-in-out infinite}
+.b2{width:340px;height:340px;background:var(--co);right:-140px;top:48%;animation:bl 21s ease-in-out infinite reverse}
+.b3{width:300px;height:300px;background:var(--mi);left:30%;bottom:-120px;animation:bl 24s ease-in-out infinite}
+@keyframes bl{50%{transform:translate(70px,-60px) scale(1.15)}}
+main{max-width:1040px;margin:0 auto;padding:104px 16px 64px}
+#pg{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--mi),var(--co),var(--vi));z-index:80}
+.top{position:fixed;top:10px;left:0;right:0;z-index:70;padding:0 12px;padding-top:env(safe-area-inset-top,0px);transition:transform .45s cubic-bezier(.3,1.2,.4,1);pointer-events:none}
+.top.hid{transform:translateY(-160%)}
+.topin{pointer-events:auto;max-width:1040px;margin:0 auto;padding:8px 10px 8px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navbg);color:var(--navtx);border-radius:26px;box-shadow:0 14px 34px rgba(30,40,120,.3)}
+.logo{font:800 22px/1 var(--hf);letter-spacing:.2px;cursor:pointer;user-select:none;white-space:nowrap}
+.logo i{color:var(--navhi);font-style:normal;margin:0 3px;display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover i{transform:rotate(360deg) scale(1.3)}
+.ctl{display:flex;gap:8px;align-items:center}
+nav{position:relative;display:flex;gap:2px;background:rgba(255,255,255,.14);padding:4px;border-radius:20px}
+:root[data-theme="dark"] nav{background:rgba(27,31,69,.1)}
+nav .hl{position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:16px;background:var(--navhi);transition:transform .5s cubic-bezier(.3,1.4,.4,1),width .4s}
+nav button{position:relative;z-index:1;font:700 15px/1 var(--hf);border:0;background:none;color:var(--navtx);padding:11px 18px;cursor:pointer;border-radius:16px;transition:color .3s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+nav button:hover{transform:scale(1.08)}
+nav button.on{color:var(--navhx)}
+#th{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:var(--navtx);font-size:19px;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+:root[data-theme="dark"] #th{background:rgba(27,31,69,.12)}
+#th:hover{transform:rotate(200deg) scale(1.12)}
+.hide{display:none}
+.rv{opacity:0}
+.go .rv{animation:rv .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--base,.15s) + var(--i,0)*90ms)}
+@keyframes rv{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.sc{opacity:0;transform:translateY(34px) scale(.94)}
+.sc.fl{transform:translateX(-60px) scale(.96)}.sc.fr{transform:translateX(60px) scale(.96)}
+.sc.in{opacity:1;transform:none;transition:opacity .6s ease,transform .85s cubic-bezier(.2,1.3,.3,1);transition-delay:calc(var(--d,0)*70ms)}
+.tilt.sc.in:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px) scale(1.04);transition:transform .2s ease-out,box-shadow .3s;transition-delay:0s;box-shadow:0 20px 36px rgba(74,91,216,.25);z-index:3}
+a.race.tilt.sc.in:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px) scale(1.015)}
+.hero{position:relative;background:var(--hero);color:var(--hx);padding:34px 28px 22px;overflow:hidden;border-radius:36px;box-shadow:0 24px 50px rgba(40,60,140,.22);transition:background .6s}
+.hero>*{position:relative;z-index:1}
+.hero>.art{position:absolute;right:0;top:0;width:min(46%,340px);height:100%;z-index:0;pointer-events:none}
+.art .a1{position:absolute;right:20px;top:18px;width:min(100%,240px);animation:fl 7s ease-in-out infinite;filter:drop-shadow(0 12px 16px rgba(20,40,100,.35))}
+.art .a2{position:absolute;right:140px;top:112px;width:116px;opacity:.85;animation:fl 9s ease-in-out infinite reverse;filter:drop-shadow(0 8px 10px rgba(20,40,100,.3))}
+.art svg{width:100%;display:block}
+.art.dk g{fill:#c9cdea}
+.rays{animation:spin 22s linear infinite;transform-origin:60px 60px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fl{0%,100%{transform:translate(0,0) rotate(-1.5deg)}50%{transform:translate(-30px,14px) rotate(2.5deg)}}
+.flake,.dr{position:absolute;top:-20px;animation:snow linear infinite}
+.flake{color:#fff;text-shadow:0 0 6px rgba(80,120,200,.6)}.dr{width:2px;height:16px;background:linear-gradient(transparent,#fff);opacity:.8}
+@keyframes snow{to{transform:translateY(480px) rotate(360deg)}}
+.bolt{position:absolute;right:90px;top:120px;width:46px;animation:bolt 4.5s infinite;filter:drop-shadow(0 0 14px #ffd23f)}
+@keyframes bolt{0%,8%,12%,100%{opacity:0}10%,14%{opacity:1}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:2}
+body.m-storm .flash{animation:fsh 4.5s infinite}
+@keyframes fsh{0%,8%,13%,100%{opacity:0}10%{opacity:.5}11%{opacity:.1}12%{opacity:.4}}
+.fb{position:absolute;height:46px;border-radius:40px;background:rgba(255,255,255,.6);filter:blur(16px);animation:fogd 14s ease-in-out infinite}
+.fb1{width:70%;top:30px;right:-10%}.fb2{width:60%;top:100px;right:10%;animation-duration:18s;animation-direction:reverse}.fb3{width:75%;top:170px;right:-20%;animation-duration:22s}
+@keyframes fogd{50%{transform:translateX(-60px)}}
+.sp{position:absolute;color:#fff;animation:tw 2.4s ease-in-out infinite;text-shadow:0 0 8px #8fd7ff}
+@keyframes tw{50%{opacity:.15;transform:scale(.4) rotate(90deg)}}
+.kick{font:600 14px/1 var(--hf);letter-spacing:2.5px;text-transform:uppercase;opacity:.85}
+.temp{font:700 clamp(92px,18vw,160px)/.95 var(--hf);letter-spacing:-4px;margin:8px 0 4px}
+.temp small{font-size:.28em;letter-spacing:0;font-weight:600;opacity:.85;margin-left:10px}
+.sum{font:500 22px/1.3 var(--hf);min-height:58px;max-width:500px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chips b{font:600 14px/1 var(--hf);background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);padding:9px 14px;border-radius:99px;color:#16224a;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+:root[data-theme="dark"] .chips b,body.m-storm .chips b{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff}
+.chips b:hover{transform:scale(1.1) rotate(-2deg)}
+.bars{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:20px 8px 14px;scrollbar-width:thin}
+.hb{position:relative;flex:0 0 94px;text-align:center;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);border-radius:22px;padding:12px 8px;overflow:hidden;color:#16224a;transition:transform .3s cubic-bezier(.3,1.7,.5,1),box-shadow .3s;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+:root[data-theme="dark"] .hb,body.m-storm .hb{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28);color:#fff}
+.go .hb{animation:hbin .8s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--base,.15s) + .35s + var(--k)*80ms)}
+@keyframes hbin{from{opacity:0;transform:translateY(40px) scale(.5)}}
+.hb:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-12px) scale(1.08);box-shadow:0 20px 32px rgba(15,31,69,.3);z-index:3}
+.hb .h{font:600 13px/1 var(--hf);position:relative;opacity:.8}
+.mini,.bub{display:grid;place-items:center;background:var(--bb);border-radius:50%;position:relative}
+.mini{width:46px;height:46px;margin:8px auto 4px}.mini svg{width:30px;display:block}
+.hb b{display:block;font:700 28px/1 var(--hf);position:relative}
+.hb .w{font:500 12px/1.25 var(--hf);opacity:.85;position:relative}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.65;transition:opacity .3s}
+.hb:hover .fx,.day:hover .fx{opacity:1}
+.fx i{position:absolute;top:-16px;display:block;animation:drop .8s linear infinite}
+.fx.rain i{width:2px;height:13px;background:linear-gradient(transparent,#3f8cff);border-radius:2px}
+.fx.snow i{width:6px;height:6px;border-radius:50%;background:#dff1ff;border:1px solid #7fb4e8;animation-duration:2.4s}
+@keyframes drop{to{transform:translateY(170px)}}
+
+.hb:hover .rays,.day:hover .rays{animation-duration:1.4s}
+.hb:hover .mini.k-cloud svg,.day:hover .bub.k-cloud svg,.hb:hover .mini.k-fog svg{animation:drift 1.3s ease-in-out infinite}
+.hb:hover .mini.k-part svg,.hb:hover .mini.k-rain svg,.hb:hover .mini.k-snow svg,.hb:hover .mini.k-storm svg,.hb:hover .mini.k-frost svg,.day:hover .bub.k-part svg,.day:hover .bub.k-rain svg,.day:hover .bub.k-snow svg{animation:wig .8s ease infinite}
+@keyframes drift{50%{transform:translateX(8px)}}
+@keyframes wig{50%{transform:rotate(14deg) scale(1.15)}}
+.tick{margin:18px 0 0;background:linear-gradient(90deg,var(--mi),#a9b6ff 50%,var(--co));color:#1b1f45;overflow:hidden;white-space:nowrap;font:700 18px/1 var(--hf);padding:14px 0;border-radius:99px;box-shadow:0 10px 24px rgba(74,91,216,.22)}
+.tk{display:inline-block;animation:mq 32s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.moods{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0 0;font-size:13px;color:var(--mu)}
+.moods button{font:600 14px var(--hf);border:2px solid var(--ln);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer;transition:.25s cubic-bezier(.3,1.6,.5,1)}
+.moods button:hover,.moods button.on{background:var(--co);border-color:var(--co);color:#2a1208;transform:translateY(-3px) scale(1.05)}
+.verdict{margin:22px 0 6px;padding:20px 24px;font:700 32px/1.1 var(--hf);border-radius:26px;background:var(--card);box-shadow:inset 8px 0 0 var(--c),0 10px 26px rgba(40,50,130,.1)}
+.verdict span{font:400 15px/1.35 var(--hf);color:var(--mu);display:block;margin-top:4px}
+h2{font:700 30px/1.1 var(--hf);margin:40px 0 14px}
+h2 em{color:var(--vi);font-style:normal;background:linear-gradient(var(--co),var(--co)) 0 100%/0 .16em no-repeat;transition:background-size .9s .3s}
+h2.in em{background-size:100% .16em}
+.week{display:flex;gap:12px;overflow-x:auto;padding:14px 8px 18px}
+.day{position:relative;flex:0 0 146px;background:var(--card);padding:0 16px 16px;border-radius:24px;box-shadow:inset 0 6px 0 var(--c),0 10px 24px rgba(40,50,130,.1);overflow:hidden}
+.day>*{position:relative}.day .fx{position:absolute}
+.day b{display:block;font:600 14px/1 var(--hf);margin-top:18px;color:var(--mu)}
+.bub{width:70px;height:70px;margin:10px 0 6px;box-shadow:0 10px 20px rgba(30,60,140,.25)}
+.bub svg{width:44px;display:block}
+.sc .bub{transform:scale(0)}
+.sc.in .bub{animation:pop .8s cubic-bezier(.2,1.5,.4,1) forwards,swt var(--dur,4s) ease-in-out infinite alternate;animation-delay:calc(var(--d,0)*70ms + .15s),var(--del,0s)}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.sc .bub svg{transform:scale(.2) rotate(-200deg)}
+.sc.in .bub svg{animation:icon 1.1s cubic-bezier(.2,1.2,.4,1) forwards;animation-delay:calc(var(--d,0)*70ms + .35s)}
+.sc.in .bub.k-sun svg{animation-name:iconsun}
+@keyframes icon{60%{transform:scale(1.35) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes iconsun{0%{transform:scale(.2) rotate(-200deg)}60%{transform:scale(1.4) rotate(200deg)}100%{transform:scale(1) rotate(360deg)}}
+.day .t{font:700 34px/1 var(--hf)}
+.day p{margin:4px 0 0;font-size:13px;color:var(--mu);line-height:1.35}
+.day em{font:600 13px/1 var(--hf);font-style:normal;color:var(--c);display:inline-block;margin-top:8px;padding:5px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.acc{width:100%;display:flex;align-items:center;gap:16px;text-align:left;background:linear-gradient(120deg,var(--vi),#6f7df0);color:#fff;border:0;padding:18px 22px;cursor:pointer;font:700 24px/1 var(--hf);border-radius:26px;box-shadow:0 14px 30px rgba(74,91,216,.32);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.acc:hover{transform:scale(1.02)}
+.acc small{font:400 13px var(--hf);color:#e0e4ff;margin-left:auto}
+.pl{flex:0 0 38px;height:38px;border-radius:50%;background:var(--co);position:relative;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pl:before,.pl:after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;border-radius:2px;background:#2a1208;transform:translate(-50%,-50%)}
+.pl:after{transform:translate(-50%,-50%) rotate(90deg)}
+.open .pl{transform:rotate(135deg)}
+.accbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.3,1,.4,1)}
+.accbody>.duo{overflow:hidden;min-height:0}
+.open .accbody{grid-template-rows:1fr}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.pane{background:var(--card);padding:20px 22px;border-radius:24px;box-shadow:inset 7px 0 0 var(--c);margin-top:14px;opacity:0;transition:transform .5s,opacity .4s}
+.fromL{transform:translateX(-90px)}.fromR{transform:translateX(90px)}
+.open .pane{opacity:1;transform:none;transition:transform .9s cubic-bezier(.2,1.3,.3,1) .2s,opacity .5s .2s}
+.pane h3{font:700 22px/1.1 var(--hf);margin:0 0 10px;color:var(--c)}
+.pane ul,.alert ul{margin:0;padding-left:18px}.pane li,.alert li{margin:6px 0}
+.alert{margin-top:18px;padding:18px 22px 18px 34px;background:var(--card);border-radius:24px;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(40,50,130,.1)}
+.alert:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(45deg,#ffcc00 0 8px,#2b2b3a 8px 16px);background-size:22px 22px;animation:hz 1.2s linear infinite}
+@keyframes hz{to{background-position:22px 0}}
+.alert h3{font:700 22px/1.1 var(--hf);margin:0 0 8px}
+.src{font-size:13px;color:var(--mu);margin-top:10px}
+a{color:var(--vi)}
+.fp{background:linear-gradient(130deg,#3a47b5,#5a6be6);color:#fff;padding:24px 22px 18px;border-radius:32px;box-shadow:0 20px 44px rgba(58,71,181,.3)}
+.fp h2{margin:0 0 16px;color:#fff}.fp h2 em{color:#fff;background-image:linear-gradient(var(--co),var(--co))}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label{font:600 13px/1 var(--hf);color:#d5d9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:14px}
+.f select,.f input{height:46px;width:100%;font:500 15px var(--hf);padding:0 14px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.15);color:#fff;border-radius:16px;transition:border-color .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.f select option{color:#1b1f45;background:#fff}
+.f input::placeholder{color:#d5d9ff}
+.f select:hover,.f input:hover{transform:translateY(-3px)}
+.f select:disabled{opacity:.5}
+.f select:focus,.f input:focus{outline:0;border-color:var(--co)}
+.hint{font-size:13px;color:#d5d9ff;margin-top:12px}
+.cnt{font:600 18px/1 var(--hf);margin:24px 0 10px;color:var(--mu)}
+.cnt b{color:var(--vi);font-size:30px;font-weight:700}
+a.race{display:grid;grid-template-columns:70px 1fr 24px;gap:16px;align-items:center;text-decoration:none;color:inherit;background:var(--card);padding:14px 18px 14px 14px;margin-bottom:10px;border-radius:24px;box-shadow:0 8px 20px rgba(40,50,130,.09)}
+a.race:hover .ar{color:var(--co);transform:translateX(6px)}
+.dt{background:linear-gradient(140deg,var(--vi),#6f7df0);color:#fff;text-align:center;padding:10px 4px 9px;border-radius:18px;line-height:1}
+.dt b{display:block;font:700 30px/1 var(--hf)}
+.dt span{display:block;font:600 12px/1 var(--hf);letter-spacing:1px;text-transform:uppercase;color:#ffd2c4;margin-top:5px}
+.rt{font:600 20px/1.2 var(--hf)}
+.rs{font-size:13.5px;color:var(--mu);margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font:500 12.5px/1 var(--hf);padding:6px 11px;background:var(--soft);border-radius:99px}
+.tags .w{background:none;border:1px dashed var(--mu);color:var(--mu)}
+.ar{font:700 26px/1 var(--hf);color:var(--mu);transition:.25s}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.row input{height:46px;font:500 15px var(--hf);padding:0 14px;border:2px solid var(--ln);background:var(--card);color:var(--ink);border-radius:16px}
+.btn{height:46px;padding:0 26px;border:0;background:var(--vi);color:#fff;font:700 16px var(--hf);cursor:pointer;border-radius:16px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{transform:scale(1.08)}
+.log{display:flex;justify-content:space-between;gap:12px;background:var(--card);padding:14px 18px;margin-bottom:10px;border-radius:20px;box-shadow:inset 6px 0 0 var(--mi)}
+.log button{border:2px solid var(--ln);background:none;color:var(--ink);cursor:pointer;padding:0 14px;border-radius:12px;font:600 14px var(--hf)}
+
+.art .fxw{position:absolute;right:30px;top:176px;width:min(100%,220px);height:250px;overflow:hidden}
+.art .fx{opacity:1}
+.hwarn{display:flex;gap:12px;align-items:flex-start;margin:12px 0 2px;padding:12px 16px;border-radius:20px;background:rgba(255,255,255,.72);color:#16224a;border:2px solid var(--wc,#16a870);font:500 14.5px/1.4 var(--hf);max-width:640px;transition:border-color .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.hwarn:hover{transform:scale(1.02)}
+.hwarn i{font-style:normal;font-size:22px;line-height:1.2}
+.hwarn b{display:block;font:700 13px/1 var(--hf);letter-spacing:.8px;text-transform:uppercase;color:var(--wc);margin-bottom:4px}
+.hwarn.ok{--wc:#12915f}.hwarn.wa{--wc:#c98300}.hwarn.bad{--wc:#e0364a}
+:root[data-theme="dark"] .hwarn,body.m-storm .hwarn{background:rgba(255,255,255,.14);color:#fff}
+:root[data-theme="dark"] .hwarn.ok,body.m-storm .hwarn.ok{--wc:#5be0a6}:root[data-theme="dark"] .hwarn.wa,body.m-storm .hwarn.wa{--wc:#ffcb5c}:root[data-theme="dark"] .hwarn.bad,body.m-storm .hwarn.bad{--wc:#ff8a98}
+
+.hero>.pcp{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pd{position:absolute;top:0;width:2px;border-radius:2px;background:linear-gradient(transparent,rgba(63,140,255,.85));animation:pfall linear infinite;opacity:.85}
+:root[data-theme="dark"] .pd,body.m-storm .pd{background:linear-gradient(transparent,rgba(200,226,255,.95))}
+.ps{position:absolute;top:0;border-radius:50%;background:#fff;border:1px solid rgba(100,150,225,.6);box-shadow:0 0 8px rgba(90,140,220,.55);animation:pfall linear infinite,sway ease-in-out infinite alternate}
+@keyframes pfall{from{transform:translateY(-50px) rotate(var(--rot,0deg))}to{transform:translateY(var(--ph,520px)) rotate(var(--rot,0deg))}}
+@keyframes sway{from{translate:-20px 0}to{translate:20px 0}}
+.cp{transform-box:fill-box;transform-origin:center}
+.art .cp,.hb:hover .cp,.day .cp{animation:puff 4.2s ease-in-out infinite}
+.cp2{animation-delay:-1.4s!important}.cp3{animation-delay:-2.8s!important}
+@keyframes puff{50%{transform:scale(1.07) translateY(-3px)}}
+.sunc{transform-box:fill-box;transform-origin:center}
+.art .sunc{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+
+.fp{background:linear-gradient(130deg,#e9ecff,#f3eeff 55%,#fff0ea);color:var(--ink);box-shadow:0 14px 34px rgba(74,91,216,.14);border:1px solid #dfe3fa}
+.fp h2,.fp h2 em{color:var(--ink)}.fp h2 em{color:var(--vi)}
+.f label{color:var(--mu)}
+.f select,.f input,.rb{background:#fff;color:var(--ink);border:2px solid #d9def7}
+.f input::placeholder{color:#8a8fb5}
+.hint{color:var(--mu)}
+:root[data-theme="dark"] .fp{background:linear-gradient(130deg,#262d6e,#2f3680 60%,#3a2f78);border-color:#3b4390}
+:root[data-theme="dark"] .fp h2{color:#fff}
+:root[data-theme="dark"] .f label,:root[data-theme="dark"] .hint{color:#c8ccf5}
+:root[data-theme="dark"] .f select,:root[data-theme="dark"] .f input,:root[data-theme="dark"] .rb{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)}
+:root[data-theme="dark"] .f input::placeholder{color:#c8ccf5}
+.rb{height:46px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 15px var(--hf);padding:0 14px;border-radius:16px;cursor:pointer;text-align:left;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.rb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb:hover{transform:translateY(-3px)}
+.rb i{font-style:normal;transition:transform .4s}
+.rpw.open+.hint,.rpw.open{--o:1}
+.rpw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,1,.4,1)}
+.rpw.open{grid-template-rows:1fr}
+.rpanw{overflow:hidden;min-height:0}
+.rpan{padding-top:14px}
+.rlab{font:600 13px var(--hf);color:var(--mu);margin:12px 0 6px}
+:root[data-theme="dark"] .rlab{color:#c8ccf5}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid #d9def7;background:#fff;color:var(--ink);border-radius:99px;padding:7px 13px;font:500 14px var(--hf);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+:root[data-theme="dark"] .chip{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)}
+.chip:hover{transform:translateY(-3px) scale(1.04)}
+.chip.on{background:var(--vi);border-color:var(--vi);color:#fff}
+.rpre{display:flex;gap:6px;flex-wrap:wrap}
+.rpre .chip{border-color:var(--co);}
+.mday{display:flex;gap:8px;overflow-x:auto;padding:8px 6px 12px}
+.dc{flex:0 0 auto;border:2px solid var(--ln);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;cursor:pointer;font:600 13px/1.15 var(--hf);text-align:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+.dc b{display:block;font:700 22px/1.1 var(--hf)}
+.dc:hover{transform:translateY(-4px)}
+.dc.on{background:var(--vi);border-color:var(--vi);color:#fff}
+.mapw{position:relative;border-radius:32px;background:var(--card);box-shadow:0 18px 40px rgba(40,50,130,.14);padding:10px;aspect-ratio:700/420;overflow:hidden}
+#map{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+.cz{fill:var(--soft);stroke:var(--vi);stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cty{fill:var(--mu);font:500 10px var(--hf)}
+#pins{position:absolute;inset:10px}
+.pin{position:absolute;width:32px;height:32px;margin:-38px 0 0 -16px;border:0;background:none;padding:0;cursor:pointer;animation:pind .7s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i)*70ms);z-index:2}
+.pin i{display:block;width:32px;height:32px;border-radius:50% 50% 50% 0;background:var(--co);transform:rotate(-45deg);box-shadow:0 8px 14px rgba(255,100,60,.4);border:3px solid #fff;animation:pinb 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
+.pin b{position:absolute;inset:0;display:grid;place-items:center;font:700 13px var(--hf);color:#2a1208;padding-bottom:3px}
+.pin:hover i,.pin.on i{background:var(--vi);transform:rotate(-45deg) scale(1.2)}
+.pin:hover b,.pin.on b{color:#fff}
+@keyframes pind{from{transform:translateY(-60px) scale(0);opacity:0}}
+@keyframes pinb{50%{translate:0 -3px}}
+.pop{position:absolute;z-index:5;width:min(320px,86%);max-height:70%;overflow:auto;background:var(--card);border-radius:22px;box-shadow:0 20px 44px rgba(30,40,120,.35);padding:16px 18px;display:none}
+.pop.show{display:block;animation:popin .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes popin{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.pop h4{margin:0 0 2px;font:700 20px var(--hf)}
+.pop .sub{font-size:13px;color:var(--mu);margin-bottom:8px}
+.pop .ev{border-top:1px solid var(--ln);padding:10px 0 4px}
+.pop .ev b{display:block;font:600 16px/1.25 var(--hf)}
+.pop .ev a{display:inline-block;margin-top:6px;font:600 14px var(--hf);text-decoration:none;background:var(--vi);color:#fff;padding:6px 12px;border-radius:99px}
+.pop .x{position:absolute;right:10px;top:8px;border:0;background:var(--soft);color:var(--ink);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px}
+
+.mapw{background:linear-gradient(160deg,#dbe6ff,#e8f1ff 50%,#fdece6);border:1px solid #cdd8f5;box-shadow:0 22px 46px rgba(40,60,150,.2)}
+:root[data-theme="dark"] .mapw{background:linear-gradient(160deg,#3a4890,#4756a8 55%,#5a4a9a);border-color:#6a79d0}
+.cz{fill:none;stroke:var(--vi);stroke-width:2.2}
+.kr{stroke:#fff;stroke-width:1.6;stroke-linejoin:round;fill:hsl(var(--h) 85% 80%);cursor:pointer;transform-box:fill-box;transform-origin:center;transition:fill .3s,opacity .3s,transform .3s,filter .3s;animation:krin .9s cubic-bezier(.2,1.3,.3,1) backwards;animation-delay:calc(var(--i)*70ms)}
+:root[data-theme="dark"] .kr{stroke:rgba(255,255,255,.55);fill:hsl(var(--h) 62% 58%)}
+.kr:hover{transform:translateY(-3px);filter:drop-shadow(0 7px 5px rgba(40,50,130,.45));fill:hsl(var(--h) 92% 72%)}
+:root[data-theme="dark"] .kr:hover{fill:hsl(var(--h) 72% 66%)}
+:root[data-theme="dark"] .kl{fill:#fff;opacity:.7}
+:root[data-theme="dark"] .riv{stroke:#c6e6ff}
+.kr.dim{opacity:.3}
+@keyframes krin{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.shd{fill:rgba(45,55,150,.4);filter:blur(4px)}
+.hill{fill:rgba(70,80,170,.38);pointer-events:none}
+.riv{fill:none;stroke:#3b8fe6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85;pointer-events:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .5s ease forwards}
+.kl{font:600 8.5px var(--hf);letter-spacing:1.4px;text-transform:uppercase;fill:var(--ink);opacity:.4;pointer-events:none;text-anchor:middle}
+.cty{fill:var(--ink);opacity:.8;font:600 10px var(--hf);pointer-events:none}
+.pop .lk{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--ln);margin-top:10px;padding-top:10px}
+.pop .lk a{background:var(--soft);color:var(--ink);font:600 13px var(--hf);text-decoration:none;padding:6px 11px;border-radius:99px;margin:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pop .lk a:hover{transform:scale(1.08);background:var(--vi);color:#fff}
+.pop .ev .pl2{font-size:13px;color:var(--mu);margin:2px 0 4px}
+.mlinks{font-size:13px;color:var(--mu);margin:8px 4px 0}
+
+.rdc{fill:none;stroke:#fff;stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round;opacity:.9;pointer-events:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .4s ease forwards}
+.rd{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .4s ease forwards}
+.rd.D{stroke:#e5484d}.rd.R{stroke:#3566e0;stroke-width:2.4}
+.tg.D{fill:#e5484d}.tg.R{fill:#3566e0}
+.rt2{pointer-events:none}.rt2 text{font:700 7.5px var(--hf);fill:#fff}
+
+.kl{font:800 12px var(--hf);letter-spacing:1.4px;fill:#1b2060;opacity:1;paint-order:stroke;stroke:#fff;stroke-width:3.4px;stroke-linejoin:round}
+:root[data-theme="dark"] .kl{fill:#fff;stroke:rgba(25,30,90,.9);opacity:1}
+
+.mapw{padding:0}
+#map{inset:0;width:100%;height:100%;--z:1}
+#pins{inset:0;pointer-events:none}
+.pin{pointer-events:auto}
+.kr{stroke-width:calc(1.6px/var(--z))}
+.kr:hover{transform:translateY(calc(-3px/var(--z)))}
+.cz{stroke-width:calc(2.2px/var(--z))}
+.rdc{stroke-width:calc(5.4px/var(--z))}.rd{stroke-width:calc(3px/var(--z))}.rd.R{stroke-width:calc(2.4px/var(--z))}
+.zoomed .rd,.zoomed .rdc{opacity:.3}
+.kl{font-size:calc(12px/var(--z));stroke-width:calc(3.4px/var(--z))}
+.zoomed .kl{opacity:0}.zoomed .kl.sel{opacity:1;font-size:calc(16px/var(--z))}
+.zoomed .kr:not(.zsel){opacity:.25}
+.zoomed .kr.zsel{filter:drop-shadow(0 6px 6px rgba(30,40,120,.4))}
+.cm{display:none}.cm.kj{display:block}
+.zoomed .cm{display:none}.zoomed .cm.vis{display:block}
+.cm circle{r:calc(3.4px/var(--z));fill:#1b2060;stroke:#fff;stroke-width:calc(1.4px/var(--z))}
+.cm.kj circle{r:calc(4.8px/var(--z));fill:#e5484d}
+.cm text{font-family:var(--hf);font-weight:800;font-size:calc(11.5px/var(--z));fill:#1b2060;paint-order:stroke;stroke:#fff;stroke-width:calc(3.4px/var(--z));stroke-linejoin:round;pointer-events:none}
+.cm.kj text{font-size:calc(13.5px/var(--z))}
+.cm.ok text{font-size:calc(11px/var(--z));font-weight:700}
+:root[data-theme="dark"] .cm circle{fill:#fff;stroke:#1b2060}
+:root[data-theme="dark"] .cm.kj circle{fill:#ffcf5c}
+:root[data-theme="dark"] .cm text{fill:#fff;stroke:rgba(25,30,90,.92)}
+.zbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 4px 10px;font:600 15px var(--hf)}
+.zbar:empty{display:none}
+.zb{border:0;border-radius:99px;padding:8px 14px;font:600 14px var(--hf);cursor:pointer;background:var(--vi);color:#fff;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.zb.g{background:var(--soft);color:var(--ink)}
+.zb:hover{transform:scale(1.06)}
+
+.wx{position:relative;overflow:hidden;display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:18px;padding:10px 12px;margin:8px 0 4px}
+.wx>*{position:relative}.wx>.fx{position:absolute}
+.wxb{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--bb);box-shadow:0 6px 14px rgba(30,60,140,.25)}
+.wxb svg{width:34px;display:block}
+.wxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.wxk{font:600 12px var(--hf);color:var(--vi);letter-spacing:.3px}
+.wxt b{font:700 22px/1.1 var(--hf)}
+.wxt small{font-size:12.5px;color:var(--mu)}
+.wxr{align-self:flex-start;margin-top:3px;font:600 12px var(--hf);color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);padding:3px 9px;border-radius:99px}
+.wxn{font-size:12px;color:var(--mu);margin:0 2px 8px}
+.wxl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.pop .wxl a{font:600 13px var(--hf);text-decoration:none;padding:7px 12px;border-radius:99px;background:var(--vi);color:#fff;margin:0}
+.pop .wxl a+a{background:var(--soft);color:var(--ink)}
+.tags .wxc{background:linear-gradient(90deg,rgba(111,214,196,.3),rgba(142,163,255,.28))}
+a.race{grid-template-columns:70px 1fr auto 24px}
+.star{border:0;background:none;font-size:24px;line-height:1;color:var(--ln);cursor:pointer;padding:4px;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
+.star:hover{transform:scale(1.3) rotate(12deg)}
+.star.on{color:#ffb020}
+@media (max-width:640px){a.race{grid-template-columns:58px 1fr auto}}
+@keyframes swt{from{translate:calc(var(--dx,6px)*-1) 0}to{translate:var(--dx,6px) -3px}}
+.hb .mini svg{animation:swt var(--dur,4s) ease-in-out var(--del,0s) infinite alternate}
+.art .a1{animation:fl 7s ease-in-out infinite,swt var(--dur,5s) ease-in-out var(--del,0s) infinite alternate}
+.art .a2{animation:fl 9s ease-in-out infinite reverse,swt var(--dur,6s) ease-in-out var(--del,0s) infinite alternate}
+.barsw{position:relative;--ph:240px}
+.tpcp{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5;border-radius:22px}
+.glow{position:absolute;right:24px;top:10px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,120,.8),rgba(255,226,120,0) 66%);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.25);opacity:.6}}
+.art.spn .a1 svg{animation:spin 16s linear infinite}
+.pcw{margin-top:4px}
+.pbtn{display:inline-flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.62);color:#16224a;border-radius:99px;padding:8px 15px;font:600 14px var(--hf);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+:root[data-theme="dark"] .pbtn,body.m-storm .pbtn{background:rgba(255,255,255,.16);color:#fff}
+.pbtn:hover{transform:scale(1.06)}
+.pbtn i{font-style:normal;transition:transform .4s}
+.popen .pbtn i{transform:rotate(180deg)}
+.pbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.3,1,.4,1)}
+.pbody>div{overflow:hidden;min-height:0}
+.popen .pbody{grid-template-rows:1fr}
+.pc{margin-top:10px;background:rgba(255,255,255,.6);border-radius:22px;padding:14px 14px 10px;color:#16224a}
+:root[data-theme="dark"] .pc,body.m-storm .pc{background:rgba(255,255,255,.12);color:#fff}
+.pc svg{width:100%;display:block;overflow:visible}
+.seg{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.seg button{border:0;background:rgba(255,255,255,.55);color:inherit;padding:6px 13px;border-radius:99px;font:600 13px var(--hf);cursor:pointer;transition:.25s}
+:root[data-theme="dark"] .seg button,body.m-storm .seg button{background:rgba(255,255,255,.15)}
+.seg button.on{background:var(--vi);color:#fff}
+.pb{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.popen .pb{animation:pgrow .8s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--k)*60ms + .2s)}
+@keyframes pgrow{to{transform:scaleY(1)}}
+.hwarn ul{margin:2px 0 0;padding-left:18px}.hwarn li{margin:2px 0}
+
+
+@media (max-width:640px){main{padding-top:112px}a.race{grid-template-columns:58px 1fr}.ar{display:none}.hero>.art{opacity:.4}.acc small{display:none}.topin{padding-left:14px}.logo{font-size:19px}nav button{padding:10px 13px}}
+
+/* ===== v21: jeden vzhled deště a sněhu všude (hero, dlaždice, dny, tabulka) ===== */
+.fx{--ph:210px;opacity:.85}
+.art .fxw{--ph:290px}
+.fx.rain i,.art .fx.rain i{width:2px;height:var(--l,18px);top:-40px;border-radius:2px;opacity:.85;background:linear-gradient(transparent,rgba(63,140,255,.85));animation:pfall linear infinite;animation-duration:calc(var(--dur,.9)*1s);--rot:8deg}
+.fx.snow i,.art .fx.snow i{top:-20px;width:var(--z,6px);height:var(--z,6px);border-radius:50%;background:#fff;border:1px solid rgba(100,150,225,.6);box-shadow:0 0 8px rgba(90,140,220,.55);animation:pfall linear infinite,sway ease-in-out infinite alternate;animation-duration:calc(var(--dur,6)*1s),calc(var(--sw,3)*1s)}
+:root[data-theme="dark"] .fx.rain i,body.m-storm .fx.rain i{background:linear-gradient(transparent,rgba(200,226,255,.95))}
+.hb:hover .fx.rain i,.day:hover .fx.rain i{animation-duration:calc(var(--dur,.9)*.5s)}
+.hb:hover .fx.snow i,.day:hover .fx.snow i{animation-duration:calc(var(--dur,6)*.6s),calc(var(--sw,3)*1s)}
+.art svg g[stroke="#6bbcff"]{display:none}
+.art .sx{display:none}
+.sx{transform-box:fill-box;transform-origin:center;animation:sxf 2.4s ease-in-out infinite}
+@keyframes sxf{0%{transform:translateY(-4px) rotate(0);opacity:0}25%{opacity:1}100%{transform:translateY(9px) rotate(120deg);opacity:0}}
+/* ===== v21: rozklikávací den ===== */
+.day{cursor:pointer;outline-offset:3px}.day:focus-visible{outline:3px solid var(--vi)}
+.day .more{display:block;margin-top:8px;font:600 12px/1 var(--hf);color:var(--mu);transition:transform .25s}
+.day.sel{transform:translateY(-6px);box-shadow:inset 0 6px 0 var(--c),0 18px 32px rgba(40,50,130,.25)}.day.sel .more{color:var(--c)}
+.dpan{display:none;margin:14px 0 6px;padding:20px 22px;border-radius:26px;background:var(--card);color:var(--ink);box-shadow:0 14px 34px rgba(40,50,130,.16)}
+.dpan.open{display:block;animation:dpin .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes dpin{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+.dph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dph h3{margin:0;font:700 24px/1.1 var(--hf)}
+.dpx{margin-left:auto;border:2px solid var(--ln);background:none;color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font:700 16px var(--hf)}
+.dpt{margin:12px 0;font:500 16px/1.55 var(--hf);max-width:760px}
+.dpm{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.dpm div{background:color-mix(in srgb,var(--vi) 9%,transparent);border-radius:16px;padding:10px 16px}
+.dpm small{display:block;font:600 12px/1 var(--hf);color:var(--mu);margin-bottom:5px}.dpm b{font:700 17px/1 var(--hf)}
+.dpw{max-height:430px;overflow:auto;border-radius:18px;border:1px solid var(--ln)}
+.dpq{width:100%;border-collapse:collapse;font:500 14.5px/1.3 var(--hf)}
+.dpq th{position:sticky;top:0;background:var(--card);text-align:left;padding:10px 14px;font:700 12px/1 var(--hf);letter-spacing:.6px;text-transform:uppercase;color:var(--mu);border-bottom:2px solid var(--ln)}
+.dpq td{padding:8px 14px;border-bottom:1px solid var(--ln)}.dpq tr:last-child td{border:0}.dpq tr.wet td{background:color-mix(in srgb,#3f8cff 9%,transparent)}
+.dpq tr:hover td{background:color-mix(in srgb,var(--vi) 10%,transparent)}
+.tic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;margin-right:10px;vertical-align:middle;background:var(--bb,#9fb6d2)}
+.tic svg{width:20px;height:20px}
+.tic.k-cloud{background:#8a96a6}.tic.k-part{background:#6a9fe0}.tic.k-sun{background:#3a8bf0}.tic.k-rain{background:#5a78a8}.tic.k-storm{background:#4a4f8a}.tic.k-sleet{background:#6f8cb4}.tic.k-snow{background:#6a98c4}.tic.k-fog{background:#9aa3b3}
+.tags .prz{background:var(--ok);color:#fff}
+@media (max-width:640px){.dpan{padding:16px 12px}.dpq th,.dpq td{padding:8px 8px}.dph h3{font-size:20px}}
+
+/* ===== v22: robustnější a lehčí animace + panel mapy ===== */
+@keyframes pfallS{0%{transform:translate(0,-50px)}25%{transform:translate(16px,calc(var(--ph,520px)*.25))}50%{transform:translate(-14px,calc(var(--ph,520px)*.5))}75%{transform:translate(12px,calc(var(--ph,520px)*.75))}100%{transform:translate(-4px,var(--ph,520px))}}
+.ps,.fx.snow i,.art .fx.snow i{animation:pfallS linear infinite;box-shadow:none;border:1px solid rgba(100,150,225,.55)}
+.pd,.ps,.fx i{will-change:transform}
+.hero>.pcp,.tpcp,.art .fxw{contain:layout paint}
+.tags .gs{background:transparent;border:1px dashed currentColor;opacity:.75;font-style:italic}
+.pop,.pop.show{position:static;display:block;width:auto;max-height:min(58vh,540px);min-height:120px;margin:14px 0 6px;overflow:auto;overscroll-behavior:contain;animation:none;position:relative;padding:18px 20px;-webkit-overflow-scrolling:touch}
+.pop.empty{display:grid;place-items:center;text-align:center;color:var(--mu);background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:none;border:2px dashed var(--ln)}
+.pop .x{position:sticky;float:right;top:0;z-index:2}
+.mday,.zbar{overflow-anchor:none}
+@media (pointer:coarse){.blob{filter:blur(40px);will-change:auto}.hb,.day,.race{transition-duration:.15s}}
+
+/* ===== v23: popup u pinu + rozklikávací lišta ===== */
+.pop.fpop{position:absolute;display:none;width:min(320px,86%);min-height:0;margin:0;z-index:6;padding:16px 18px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;box-shadow:0 20px 44px rgba(30,40,120,.35)}
+.pop.fpop.show{display:block;animation:popin .3s cubic-bezier(.2,1.5,.4,1)}
+.popw{display:none}.popw.open{display:block}
+.acc2{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:14px 20px;border:0;border-radius:20px;background:var(--card);color:var(--ink);font:700 15px var(--hf);cursor:pointer;box-shadow:0 8px 20px rgba(40,50,130,.1)}
+.acc2 i{font-style:normal;transition:transform .3s}.acc2[aria-expanded="true"] i{transform:rotate(180deg)}
+.pin.kp i{width:38px;height:38px}.pin.kp{width:38px;height:38px;margin:-44px 0 0 -19px}.pin.kp b{font-size:15px}
+.mday{scroll-behavior:auto}
+.fsum{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:10px 14px;border-radius:18px;background:var(--card);box-shadow:0 6px 16px rgba(40,50,130,.08);font:600 13px var(--hf)}
+.fsl{color:var(--mu)}.fsc{padding:5px 11px;border-radius:99px;background:color-mix(in srgb,var(--vi) 14%,transparent);color:var(--ink)}
+.fsb{margin-left:auto;border:2px solid var(--ln);background:none;color:var(--ink);border-radius:99px;padding:5px 12px;font:700 13px var(--hf);cursor:pointer}.fsb+.fsb{margin-left:0}
+
+/* ===== v25: piny pro telefony ===== */
+.pins,#pins{contain:layout}
+@media (pointer:coarse),(max-width:820px){
+ .pin{width:44px;height:44px;margin:-44px 0 0 -22px;animation:pind .3s ease-out backwards;animation-delay:calc(min(var(--i),10)*25ms);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .pin i{width:28px;height:28px;margin:14px 8px 0;border-width:2px;box-shadow:0 3px 6px rgba(255,100,60,.35);animation:none}
+ .pin b{inset:14px 8px 0;font-size:12px;padding-bottom:2px}
+ .pin.kp{width:52px;height:52px;margin:-52px 0 0 -26px}.pin.kp i{width:38px;height:38px;margin:14px 7px 0}.pin.kp b{inset:14px 7px 0;font-size:15px}
+}
+@media (hover:none){
+ .pin:hover i{background:var(--co);transform:rotate(-45deg)}.pin:hover b{color:#2a1208}
+ .pin.on i{background:var(--vi);transform:rotate(-45deg) scale(1.15)}.pin.on b{color:#fff}
+ .kr:hover{transform:none}
+}
+body:not(.dev) .dbg,body:not(.dev) .moods{display:none!important}
+/* ===== v25: admin (jen PC) ===== */
+#adb{display:none;position:fixed;left:10px;bottom:10px;z-index:90;width:28px;height:28px;border-radius:50%;border:0;background:var(--card);color:var(--mu);font:15px/1 var(--hf);cursor:pointer;opacity:.18;transition:opacity .2s;padding:0}
+#adb:hover,#adb:focus-visible{opacity:.9}
+#adb.pc{display:block}
+.adm{position:fixed;inset:0;z-index:95;display:none;background:rgba(10,14,40,.55);align-items:center;justify-content:center}
+.adm.open{display:flex}
+.adbox{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;width:min(340px,92vw);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.adbox h3{margin:0 0 12px;font:700 18px var(--hf)}
+.adbox input{width:100%;margin:0 0 10px;padding:10px 12px;border:2px solid var(--ln);border-radius:12px;background:var(--bg1);color:var(--ink);font:500 15px var(--hf)}
+.adbtn{border:0;border-radius:12px;padding:9px 14px;background:var(--vi);color:#fff;font:700 13px var(--hf);cursor:pointer}
+.adbtn.g{background:var(--soft);color:var(--ink)}.adbtn:disabled{opacity:.45;cursor:default}
+@media (min-width:900px){body.adm-open{padding-right:min(460px,96vw);transition:padding .3s}body.adm-open .top{right:min(460px,96vw)}}
+body.freeze *{animation-play-state:paused!important}
+body.hit .pin{outline:2px dashed #e33;background:rgba(255,0,0,.08)}
+#fps{position:fixed;right:10px;bottom:10px;z-index:99;background:#111c;color:#7fff9f;font:12px ui-monospace,monospace;padding:4px 8px;border-radius:8px}
+.dbgl{margin-top:6px;font:11px/1.35 ui-monospace,monospace;opacity:.75;word-break:break-word}
+.adm .err{color:#d33;font:600 13px var(--hf);min-height:18px}
+#adp{position:fixed;top:0;right:0;bottom:0;width:min(460px,96vw);z-index:94;background:var(--card);color:var(--ink);box-shadow:-14px 0 40px rgba(20,25,80,.3);transform:translateX(105%);transition:transform .3s;overflow:auto;padding:18px 18px 40px;font:500 13.5px/1.45 var(--hf)}
+#adp.open{transform:none}
+#adp h4{margin:18px 0 8px;font:700 12px var(--hf);letter-spacing:.7px;text-transform:uppercase;color:var(--mu)}
+#adp .kv{display:grid;grid-template-columns:150px 1fr;gap:3px 10px}#adp .kv span:nth-child(odd){color:var(--mu)}
+#adp .acts{display:flex;flex-wrap:wrap;gap:8px}
+#adp input[type=text],#adp select{width:100%;padding:8px 10px;border:2px solid var(--ln);border-radius:10px;background:var(--bg1);color:var(--ink);font:500 13px var(--hf)}
+#adp .hit{display:block;width:100%;text-align:left;border:0;background:var(--soft);color:var(--ink);border-radius:10px;padding:7px 10px;margin:4px 0;font:500 13px var(--hf);cursor:pointer}
+#adp .chk{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0}#adp .chk label{white-space:nowrap}
+#adp pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);padding:8px;border-radius:10px;max-height:160px;overflow:auto;margin:6px 0;font:12px/1.4 ui-monospace,monospace}
+#adp .hd{display:flex;align-items:center;gap:8px}#adp .hd h3{margin:0;flex:1;font:700 20px var(--hf)}
+
+/* ---- záložka Kluby ---- */
+.kzchip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font:600 14px var(--hf)}
+.kzchip .lab{opacity:.8}.kzchip b{font:700 17px var(--hf)}
+.kzpick{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:240px;overflow:auto;padding-right:2px}
+.kzpick:empty{display:none}
+.kzb{display:flex;justify-content:space-between;gap:10px;align-items:baseline;text-align:left;border:2px solid var(--ln);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 12px;font:600 14px var(--hf);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),border-color .2s}
+.kzb small{color:var(--mu);font-weight:500;white-space:nowrap}.kzb:hover{transform:translateX(4px);border-color:var(--vi)}
+.kzmsg{background:var(--card);border-radius:20px;padding:16px 18px;color:var(--mu);font-size:14px;line-height:1.5;box-shadow:0 8px 20px rgba(40,50,130,.09)}
+.kzev{background:var(--card);border-radius:24px;padding:14px 16px 8px;margin-bottom:12px;box-shadow:0 8px 20px rgba(40,50,130,.09)}
+.kzev h3{margin:0;font:700 17px/1.25 var(--hf)}.kzev h3 a{color:inherit;text-decoration:none}.kzev h3 a:hover{color:var(--vi)}
+.kzev .kzpl{font-size:13px;color:var(--mu);margin:2px 0 4px}
+.kzgr{margin-top:10px}.kzgr h4{margin:0 0 2px;font:700 14px var(--hf);color:var(--vi);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.kzgr h4 small{color:var(--mu);font-weight:600}
+.kzrow{display:grid;grid-template-columns:34px 1fr 38px auto;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--ln);font-size:14px}
+.kzrow .rk{color:var(--mu);font-weight:600}.kzrow a{color:inherit;text-decoration:none;font-weight:600}.kzrow a:hover{color:var(--vi)}
+.kzrow .yr{color:var(--mu);font-size:13px}.kzrow .pf{font:700 15px var(--hf);text-align:right;white-space:nowrap}
+@media(max-width:520px){nav button{padding:11px 9px;font-size:14px}.ctl{gap:8px}}
+@media (hover:none) and (max-width:360px){.pin{width:40px;height:40px;margin:-40px 0 0 -20px}.pin i{width:24px;height:24px;margin:12px 8px 0}.pin b{inset:12px 8px 0;font-size:11px}.pin.kp{width:46px;height:46px;margin:-46px 0 0 -23px}.pin.kp i{width:32px;height:32px;margin:12px 7px 0}.pin.kp b{inset:12px 7px 0;font-size:13px}}
+/* ---- výkon na telefonech: pozadí přes průhlednost (běží na GPU), nic se nepřekresluje celé ---- */
+@media (hover:none){
+ body{animation:none;background:linear-gradient(130deg,var(--bg1),var(--bg2) 50%,var(--bg3));background-attachment:scroll}
+ body::before,body::after{content:"";position:fixed;left:0;top:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+ body::before{background:linear-gradient(130deg,var(--bg1),var(--bg2) 50%,var(--bg3))}
+ body::after{background:linear-gradient(310deg,var(--bg1),var(--bg2) 50%,var(--bg3));opacity:0;animation:bgf 26s ease-in-out infinite;will-change:opacity}
+ a.race{content-visibility:auto;contain-intrinsic-size:auto 96px}
+ .kzev{content-visibility:auto;contain-intrinsic-size:auto 160px}
+}
+@keyframes bgf{50%{opacity:1}}
+</style>
+</head>
+<body class="m-cloud">
+<div id="pg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<header class="top" id="top"><div class="topin"><div class="logo" id="logo">Trénink<i>●</i>dnes</div>
+<div class="ctl"><nav id="nav"><div class="hl" id="hl"></div><button class="on" data-t="w">Počasí</button><button data-t="r">Závody</button><button data-t="m">Mapa</button><button data-t="k">Kluby</button></nav><button id="th" title="Tmavý / světlý režim" aria-label="Tmavý nebo světlý režim">☾</button></div></div></header>
+<main>
+<section id="w">
+<div class="hero rv" style="--i:0" id="hero">
+<div class="pcp" id="pcp"></div><div class="flash"></div>
+<div class="art" id="art"></div>
+<div class="kick rv" style="--i:1" id="kk"></div>
+<div class="temp rv" style="--i:2"><span id="tnum">−1</span>°<small id="tsm"></small></div>
+<div class="sum" id="sum" data-txt="Zataženo, ráno kolem nuly, odpoledne mírné oteplení. Vítr postupně slábne."></div>
+<div class="chips rv" style="--i:4" id="chp"><b>Pocitově −6°</b><b>Vítr 5 m/s</b><b>Srážky 0 mm</b><b>☀ 7:30 – 16:10</b></div>
+<div class="hwarn" id="hwarn"></div>
+<div class="barsw"><div class="bars" id="bars"></div><div class="tpcp" id="tpcp"></div></div>
+<div class="pcw" id="pcw"><button class="pbtn" id="pbtn" aria-expanded="false"><span>📊 Graf srážek</span><i>▾</i></button>
+<div class="pbody"><div><div class="pc"><div class="seg" id="seg"><button data-c="h" class="on">Dalších 24 h</button><button data-c="d">Výhled po dnech</button></div><div id="chart"></div></div></div></div></div>
+<div class="src" id="hnote" style="margin:8px 0 0;color:inherit;opacity:.75"></div>
+</div>
+<div class="tick"><div class="tk" id="tk"></div></div>
+<div class="moods dbg"><span>Náhled vzhledu (ladění):</span><button data-m="cloud">☁ Zataženo</button><button data-m="part">⛅ Polojasno</button><button data-m="sun">☀ Slunečno</button><button data-m="rain">☂ Déšť</button><button data-m="sleet">🌨 Déšť se sněhem</button><button data-m="storm">⛈ Bouřka</button><button data-m="snow">❄ Sníh</button><button data-m="fog">🌫 Mlha</button><button data-m="frost">🥶 Silný mráz</button></div>
+<div class="verdict sc fl" id="verdict"></div>
+<h2 class="sc fl">Výhled <em id="hn">na 9 dní</em></h2>
+<div class="week" id="days"></div>
+<div class="dpan" id="dpan" aria-live="polite"></div>
+<h2 class="sc fr">Pro <em>trénink</em></h2>
+<div id="accw" class="sc"><button class="acc" id="accb" aria-expanded="false"><span class="pl"></span>Doporučení pro trénink<small>zleva co s tím, zprava co nedělat</small></button>
+<div class="accbody"><div class="duo">
+<div class="pane fromL" style="--c:var(--ok)"><h3>✔ Co s tím</h3><ul id="tips"></ul></div>
+<div class="pane fromR" style="--c:var(--bad)"><h3>✖ Co rozhodně nedělat</h3><ul id="nots"></ul></div></div></div></div>
+<div class="alert sc fr"><h3>⚠ Výstrahy</h3><ul id="warn"></ul>
+<div class="src">Oficiální výstrahy: <a href="https://www.chmi.cz/files/portal/docs/meteo/om/vystrahy/index.html" target="_blank" rel="noopener">ČHMÚ</a> · <a href="https://www.ventusky.com/cs/usti-nad-labem/vystrahy" target="_blank" rel="noopener">Ventusky</a> · <a href="https://www.meteosat.com/cz/pocasi/vystrahy/ustecky-kraj/" target="_blank" rel="noopener">Meteosat</a> · <a href="https://www.yr.no/en/details/table/2-3063548/Czechia/%C3%9Ast%C3%AD%20nad%20Labem%20Region/Okres%20%C3%9Ast%C3%AD%20nad%20Labem/%C3%9Ast%C3%AD%20nad%20Labem" target="_blank" rel="noopener">yr.no živě</a></div></div>
+<div class="src dbg" id="upd"></div>
+</section>
+
+<section id="r" class="hide">
+<div class="fp">
+<h2>Závody <em>– filtr</em></h2>
+<div class="fg">
+<div class="f"><label>Období</label><select id="fp"><option value="all">Celé dostupné</option><option value="7">Příštích 7 dní</option><option value="14">Příštích 14 dní</option><option value="30">Příštích 30 dní</option></select></div>
+<div class="f"><label>Kraj a okres</label><button type="button" class="rb" id="rbtn"><span id="rtxt">Celá ČR</span><i>▾</i></button></div>
+<div class="f"><label>Kategorie</label><select id="fc"><option value="">Všechny</option></select></div>
+<div class="f"><label>Disciplína</label><select id="fg"><option value="">Všechny</option></select></div>
+<div class="f"><label>Upřesnit disciplínu</label><select id="fs" disabled><option value="">–</option></select></div>
+<div class="f"><label>Neurčené závody</label><select id="fu"><option value="0">Skrýt</option><option value="1">Ukázat</option></select></div>
+<div class="f"><label>Hledat</label><input type="text" id="fq" placeholder="Název nebo místo…"></div><div class="f"><label>Zobrazit</label><select id="fm"><option value="">Všechny závody</option><option value="1">Jen moje (hvězdička)</option></select></div>
+</div>
+<div class="rpw" id="rpw"><div class="rpanw"><div class="rpan" id="rpan"></div></div></div>
+<div class="hint dbg">Neurčené = závody, u nichž zatím neznáme kategorii nebo disciplínu (čekají na přečtení propozic).</div>
+</div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+<div class="src">Zdroj: <a href="https://online.atletika.cz/kalendar" target="_blank" rel="noopener">online.atletika.cz/kalendar</a> · ✓ přečteno z propozic · ~ odhad podle názvu <span id="rupd"></span></div>
+</section>
+
+<section id="m" class="hide">
+<h2 class="sc fl">Mapa <em>závodů</em></h2>
+<div class="src dbg" style="margin:-4px 0 8px">Vyber den a ukážou se piny s místy závodů. Mapa používá filtry ze záložky Závody, tady se jen zobrazují a dají se upravit nebo zrušit.</div>
+<div class="fsum" id="fsum"></div>
+<div class="mday" id="mday"></div>
+<div class="zbar" id="zbar"></div>
+<div class="mapw" id="mapw"><svg id="map" viewBox="0 0 700 420" role="img" aria-label="Mapa České republiky"></svg><div id="pins"></div><div class="pop fpop" id="fpop"></div></div>
+<button class="acc2" id="pb" type="button" aria-expanded="false"><span id="pbt">Detail závodů pod mapou</span><i>▾</i></button><div class="popw" id="popw"><div class="pop empty" id="pop"></div></div>
+<div class="mlinks">Podrobná mapa: <a href="https://mapy.cz/zakladni?x=15.5&y=49.8&z=7" target="_blank" rel="noopener">Mapy.cz</a> · <a href="https://www.openstreetmap.org/#map=7/49.8/15.5" target="_blank" rel="noopener">OpenStreetMap</a> · klik na kraj ho přiblíží, klik mimo kraj vrátí celou ČR</div>
+<div class="cnt" id="mcnt"></div>
+<div id="mlist"></div>
+<div class="src dbg">Mapa je schematická. Polohy jsou určené podle názvu místa konání, u nejednoznačných názvů (např. Šanov, Veletov) poloha chybí.</div>
+</section>
+<section id="k" class="hide">
+<h2 class="sc fl">Kluby <em>– výsledky atletů</em></h2>
+<div class="fp kzp">
+<div class="fg">
+<div class="f"><label>Kraj</label><select id="kzk"></select></div>
+<div class="f"><label>Hledat oddíl</label><input type="text" id="kzq" placeholder="Název nebo zkratka…" autocomplete="off"></div>
+</div>
+<div class="kzchip" id="kzchip"></div>
+<div class="kzpick" id="kzpick"></div>
+</div>
+<div class="mday" id="kday"></div>
+<div class="cnt" id="kcnt"></div>
+<div id="kres"></div>
+<div class="src">Zdroj: <a href="https://online.atletika.cz/kalendar" target="_blank" rel="noopener">online.atletika.cz</a> – výsledky se stahují přímo při otevření a nikam se neukládají. Zobrazí se jen dny, které už proběhly (posledních 14).</div>
+</section>
+</main>
+<button id="adb" type="button" title="Admin" aria-label="Admin">⚙</button>
+<div class="adm" id="adl"><form class="adbox" id="adf" autocomplete="off"><h3>Admin – přihlášení</h3><input id="adu" placeholder="Jméno" autocomplete="username"><input id="adw" type="password" placeholder="Heslo" autocomplete="current-password"><div class="err" id="ade"></div><div class="acts" style="display:flex;gap:8px"><button class="adbtn" type="submit">Přihlásit</button><button class="adbtn g" type="button" id="adc">Zavřít</button></div></form></div>
+<aside id="adp" aria-label="Admin panel"></aside>
+
+<script src="live.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const RM=false;
+const CL='<g fill="#fff"><circle class="cp cp1" cx="38" cy="46" r="22"/><circle class="cp cp2" cx="64" cy="32" r="27"/><circle class="cp cp3" cx="90" cy="48" r="20"/><rect x="22" y="46" width="82" height="22" rx="11"/></g>';
+let RAYS="";for(let i=0;i<12;i++)RAYS+='<line x1="60" y1="12" x2="60" y2="26" stroke="#ffd23f" stroke-width="7" stroke-linecap="round" transform="rotate('+i*30+' 60 60)"/>';
+let FL="";for(let i=0;i<3;i++)FL+='<line x1="60" y1="14" x2="60" y2="106" stroke="#fff" stroke-width="9" stroke-linecap="round" transform="rotate('+i*60+' 60 60)"/>';
+const BOLT='<polygon class="bl" points="64,50 44,84 60,84 50,110 80,70 64,70 74,50" fill="#ffd23f"/>';
+const ICON={cloud:'<svg viewBox="0 0 120 80">'+CL+'</svg>',
+part:'<svg viewBox="0 0 120 100"><circle class="sunc" cx="82" cy="34" r="22" fill="#ffd23f"/><g transform="translate(-4 22) scale(.92)">'+CL+'</g></svg>',
+sun:'<svg viewBox="0 0 120 120"><g class="rays">'+RAYS+'</g><circle class="sunc" cx="60" cy="60" r="26" fill="#ffd23f"/></svg>',
+rain:'<svg viewBox="0 0 120 100"><g transform="translate(0 -8)">'+CL+'</g><g stroke="#6bbcff" stroke-width="7" stroke-linecap="round"><line x1="42" y1="74" x2="36" y2="92"/><line x1="64" y1="74" x2="58" y2="92"/><line x1="86" y1="74" x2="80" y2="92"/></g></svg>',
+storm:'<svg viewBox="0 0 120 120"><g transform="translate(0 -10)">'+CL+'</g>'+BOLT+'</svg>',
+sleet:'<svg viewBox="0 0 120 110"><g transform="translate(0 -8)">'+CL+'</g><g stroke="#6bbcff" stroke-width="7" stroke-linecap="round"><line x1="40" y1="74" x2="34" y2="92"/><line x1="88" y1="74" x2="82" y2="92"/></g><g class="sx" stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="64" y1="74" x2="64" y2="98"/><line x1="52" y1="86" x2="76" y2="86"/></g></svg>',
+snow:'<svg viewBox="0 0 120 120">'+FL+'</svg>',
+fog:'<svg viewBox="0 0 120 90"><g transform="translate(0 -14) scale(.9)" opacity=".7">'+CL+'</g><g stroke="#fff" stroke-width="7" stroke-linecap="round"><line x1="14" y1="62" x2="100" y2="62"/><line x1="26" y1="76" x2="108" y2="76"/></g></svg>',
+frost:'<svg viewBox="0 0 120 120">'+FL+'<circle cx="60" cy="60" r="8" fill="#fff"/></svg>'};
+const BUB={cloud:"linear-gradient(135deg,#7d8896,#aab5c2)",part:"linear-gradient(135deg,#4b86d6,#8fbbe8)",sun:"linear-gradient(135deg,#2f7be8,#4db4ff)",rain:"linear-gradient(135deg,#4a6a9c,#7a98c4)",storm:"linear-gradient(135deg,#3a3f78,#6a70b0)",sleet:"linear-gradient(135deg,#5f7da8,#9fb6d2)",snow:"linear-gradient(135deg,#5b86b8,#9ccbe6)",fog:"linear-gradient(135deg,#8a94a6,#b9c1ce)",frost:"linear-gradient(135deg,#3f8fc2,#8bd0ee)"};
+function jig(e,k){if(!e)return;e.style.setProperty("--dx",((4+Math.random()*6)*k)+"px");e.style.setProperty("--dur",(2.8+Math.random()*3.2)+"s");e.style.setProperty("--del","-"+(Math.random()*5)+"s")}
+function fx(k,n){if(k==="sleet")return fx("rain",4)+fx("snow",3);const c=k==="storm"?"rain":k;if(c!=="rain"&&c!=="snow")return"";const r=(a,b)=>a+Math.random()*(b-a);let s='<div class="fx '+c+'">';
+for(let i=0;i<n;i++){if(c==="rain")s+='<i style="left:'+r(4,96)+'%;--l:'+r(14,24)+'px;--dur:'+r(.7,1.1)+';animation-delay:-'+r(0,3)+'s"></i>';else s+='<i style="left:'+r(4,96)+'%;--z:'+r(4,9)+'px;--dur:'+r(5,9)+';--sw:'+r(2,4)+';animation-delay:-'+r(0,8)+'s,-'+r(0,3)+'s"></i>'}return s+"</div>"}
+function moodOf(o){if(o.p>=0.5)return o.hi<=-1?"snow":o.hi<=2?"sleet":"rain";if(o.s==="☁️"||o.s==="🌥️")return"cloud";if(o.s==="🌤️"||o.s==="⛅")return"part";return"sun"}
+const HR={
+cloud:[["0:00",0,"cloud",0,5],["3:00",-1,"part",0,5],["6:00",0,"cloud",0,5],["9:00",0,"part",0,5],["12:00",2,"cloud",0,4],["15:00",2,"cloud",0,3],["18:00",0,"cloud",0,1],["21:00",0,"cloud",0,2]],
+part:[["0:00",1,"part",0,3],["3:00",0,"cloud",0,3],["6:00",1,"part",0,4],["9:00",3,"part",0,4],["12:00",5,"part",0,4],["15:00",5,"cloud",0,3],["18:00",3,"part",0,2],["21:00",2,"cloud",0,2]],
+sun:[["0:00",2,"part",0,2],["3:00",1,"part",0,2],["6:00",3,"sun",0,3],["9:00",7,"sun",0,3],["12:00",11,"sun",0,4],["15:00",12,"sun",0,3],["18:00",8,"part",0,2],["21:00",5,"part",0,2]],
+rain:[["0:00",6,"cloud",0,4],["3:00",6,"cloud",0,4],["6:00",7,"rain",.4,5],["9:00",8,"rain",1.2,6],["12:00",9,"rain",2.4,6],["15:00",9,"rain",1.6,5],["18:00",7,"rain",.6,4],["21:00",6,"cloud",0,3]],
+storm:[["0:00",14,"cloud",0,5],["3:00",13,"cloud",0,6],["6:00",13,"rain",1.1,8],["9:00",15,"storm",3.8,11],["12:00",17,"storm",6.2,14],["15:00",16,"storm",4.5,12],["18:00",14,"rain",1.4,8],["21:00",12,"cloud",0,5]],
+sleet:[["0:00",1,"cloud",0,4],["3:00",1,"cloud",0,4],["6:00",1,"cloud",0,5],["9:00",1,"sleet",.6,5],["12:00",2,"sleet",1.8,6],["15:00",1,"sleet",1.5,5],["18:00",0,"sleet",.8,4],["21:00",0,"cloud",0,3]],
+snow:[["0:00",-3,"cloud",0,3],["3:00",-2,"cloud",0,3],["6:00",-1,"cloud",0,4],["9:00",-1,"snow",.8,4],["12:00",0,"snow",1.6,4],["15:00",0,"snow",1.4,4],["18:00",-1,"snow",.9,3],["21:00",-2,"snow",.3,3]],
+fog:[["0:00",2,"fog",0,1],["3:00",1,"fog",0,1],["6:00",1,"fog",0,1],["9:00",3,"fog",0,2],["12:00",6,"part",0,2],["15:00",7,"part",0,3],["18:00",4,"fog",0,2],["21:00",3,"fog",0,1]],
+frost:[["0:00",-9,"frost",0,1],["3:00",-11,"frost",0,1],["6:00",-12,"frost",0,2],["9:00",-9,"frost",0,2],["12:00",-6,"part",0,2],["15:00",-6,"part",0,2],["18:00",-9,"frost",0,1],["21:00",-10,"frost",0,1]]};
+function hours(m){const b=$("bars");b.replaceChildren();HH(m).forEach((h,k)=>{const d=el("div","hb tilt");d.style.setProperty("--k",k);
+d.append(el("div","h",h[0]));const mi=el("div","mini k-"+h[2]);mi.style.setProperty("--bb",BUB[h[2]]);mi.innerHTML=ICON[h[2]];jig(mi.firstElementChild,1);d.append(mi,el("b",0,h[1]+"°"),(()=>{const w=el("div","w");w.append(el("div",0,h[3]+" mm"),el("div",0,h[4]+" m/s"));return w})());
+if(h[3]>0)d.insertAdjacentHTML("afterbegin",fx(h[2],4));b.append(d)});
+$("hnote").textContent=m===realMood?("Hodinová předpověď na dalších 24 h"+(WXM.live?" · yr.no, živě":" · záložní kopie, rozpočítáno po hodinách")):"Ukázkové hodiny – jen pro náhled vzhledu"}
+const SUM={cloud:"Zataženo, ráno kolem nuly, odpoledne mírné oteplení. Vítr postupně slábne.",part:"Polojasno, místy slunce, vítr slabý.",sun:"Slunečno a příjemně, vítr slabý.",rain:"Přeháňky během dne, mokré dráhy, vítr do 6 m/s.",sleet:"Déšť se sněhem kolem nuly, kluzko.",storm:"Odpoledne bouřky, přívalový déšť a nárazy větru.",snow:"Sněžení po celý den, kolem −1°.",fog:"Husté mlhy do rána, viditelnost pod 200 m.",frost:"Silný mráz, pocitově až −16°."};
+function HH(m){return(m===realMood&&HRL.length)?HRL:HR[m]}
+function sumFor(m){return(m===realMood&&TXT)?TXT:SUM[m]}
+let tm,rt,realMood="cloud",curMood="cloud",ready=false,cmode="h";
+function warn(m){const H=HH(m),mn=Math.min(...H.map(h=>h[1])),mm=H.reduce((a,h)=>a+h[3],0),wd=Math.max(...H.map(h=>h[4])),ty=H.map(h=>h[2]);let sev=0;const L=[];const up=n=>sev=Math.max(sev,n);
+if(ty.includes("storm")){up(2);L.push("Bouřky s přívalovým deštěm – nebezpečí blesku, venkovní trénink zrušit")}
+if(mn<=-8){up(2);L.push("Silný mráz až "+mn+"° – riziko omrzlin, jen krátké venkovní bloky")}else if(mn<=0){up(1);L.push("Ráno a večer kolem "+mn+"° – namrzlé a kluzké plochy")}
+if(mm>0){const k=ty.includes("sleet")?"déšť se sněhem":ty.includes("snow")?"sníh":"déšť";up(mm>=10?2:1);L.push("Srážky celkem "+mm.toFixed(1)+" mm ("+k+") – "+(mm>=5?"kluzko, silně promočený povrch":"mokrý povrch"))}else L.push("Bez srážek");
+if(wd>=10){up(2);L.push("Silný vítr a nárazy až "+wd+" m/s")}else if(wd>=6){up(1);L.push("Vítr až "+wd+" m/s – ovlivní sprinty a hody")}else L.push("Vítr do "+wd+" m/s");
+if(m==="fog"){up(1);L.push("Husté mlhy – snížená viditelnost, opatrně při přesunech")}
+L.push(sev===2?"Doporučení: hala, venku jen krátce nebo vůbec":sev===1?"Doporučení: delší rozcvičení, opatrně na povrch":"Dobré podmínky na venkovní trénink");
+return[["ok","wa","bad"][sev],["✓","⚠","⛔"][sev],L]}
+function gen(m,k){let h="";const r=(a,b)=>a+Math.random()*(b-a),N=n=>Math.max(3,Math.round(n*k*(LOW?.7:1)));
+const dr=(n,l1,l2,d1,d2,rot)=>{for(let i=0;i<N(n);i++)h+='<i class="pd" style="left:'+r(0,100)+'%;height:'+r(l1,l2)+'px;animation-duration:'+r(d1,d2)+'s;animation-delay:-'+r(0,3)+'s;--rot:'+rot+'deg"></i>'};
+const fk=(n,d1,d2,s1,s2)=>{for(let i=0;i<N(n);i++){const z=r(s1,s2);h+='<i class="ps" style="left:'+r(0,100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+r(d1,d2)+'s,'+r(2,4)+'s;animation-delay:-'+r(0,8)+'s,-'+r(0,3)+'s"></i>'}};
+if(m==="rain")dr(38,14,24,.7,1.1,8);else if(m==="storm")dr(64,18,30,.42,.7,15);else if(m==="snow")fk(40,5,9,4,9);else if(m==="sleet"){dr(26,14,22,.7,1,8);fk(26,5,8,4,8)}else if(m==="frost")fk(14,8,12,3,6);
+return h}
+function pcp(m){$("pcp").innerHTML=gen(m,1);$("tpcp").innerHTML=gen(m,.7)}
+function chart(){const H=HH(curMood);let D,tt;
+if(cmode==="h"){D=H.map(h=>[h[0],h[3],h[2]]);tt=H.reduce((a,h)=>a+h[3],0)}else{D=W.map(o=>[o.d.slice(0,2)+".",o.p,moodOf(o)]);tt=W.reduce((a,o)=>a+o.p,0)}
+const mx=Math.max(2,...D.map(x=>x[1])),n=D.length,bw=640/n;
+let g='<svg viewBox="0 0 640 215" role="img" aria-label="Graf srážek"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6bb4ff"/><stop offset="1" stop-color="#3f6fe8"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9ccbf0"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#8fc4f2"/><stop offset="1" stop-color="#3f6fe8"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4ff"/><stop offset="1" stop-color="#5a3fe0"/></linearGradient></defs>';
+[0,.5,1].forEach(f=>{const y=175-f*140;g+='<line x1="0" x2="640" y1="'+y+'" y2="'+y+'" stroke="currentColor" opacity=".18" stroke-dasharray="4 6"/><text x="2" y="'+(y-4)+'" font-size="11" fill="currentColor" opacity=".6">'+(mx*f).toFixed(1)+' mm</text>'});
+D.forEach((d,i)=>{const hg=d[1]>0?Math.max(5,d[1]/mx*140):0,x=i*bw+bw*.2,cx=x+bw*.3,f={rain:"url(#gr)",snow:"url(#gs)",sleet:"url(#gm)",storm:"url(#gt)"}[d[2]]||"url(#gr)";
+if(hg)g+='<rect class="pb" style="--k:'+i+'" x="'+x+'" y="'+(175-hg)+'" width="'+bw*.6+'" height="'+hg+'" rx="8" fill="'+f+'" stroke="rgba(90,130,200,.6)"/><text x="'+cx+'" y="'+(170-hg)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+d[1]+'</text>';
+else g+='<circle cx="'+cx+'" cy="172" r="3" fill="currentColor" opacity=".35"/>';
+g+='<text x="'+cx+'" y="198" text-anchor="middle" font-size="13" fill="currentColor" opacity=".85">'+d[0]+'</text>'});
+$("chart").innerHTML=g+'</svg><div style="font-size:13px;opacity:.85;margin-top:4px">'+(cmode==="h"?"Za 24 h celkem ":"Za celý výhled ")+tt.toFixed(1)+" mm"+(tt===0?" – bez srážek":"")+"</div>"}
+function setMood(m){
+ curMood=m;document.body.classList.remove("m-cloud","m-part","m-sun","m-rain","m-sleet","m-storm","m-snow","m-fog","m-frost");document.body.classList.add("m-"+m);
+ const r=n=>Math.random()*n,box=(n,k)=>'<div class="fxw">'+fx(k,n)+'</div>';let a="";const art=$("art");art.classList.toggle("dk",m==="storm");art.classList.toggle("spn",m==="frost");
+ if(m==="cloud")a='<div class="a1">'+ICON.cloud+'</div><div class="a2">'+ICON.cloud+'</div>';
+ else if(m==="part")a='<div class="glow"></div><div class="a1">'+ICON.part+'</div><div class="a2">'+ICON.cloud+'</div>';
+ else if(m==="sun")a='<div class="glow"></div><div class="a1">'+ICON.sun+'</div>';
+ else if(m==="fog")a='<div class="fb fb1"></div><div class="fb fb2"></div><div class="fb fb3"></div><div class="a1">'+ICON.cloud+'</div><div class="a2">'+ICON.cloud+'</div>';
+ else if(m==="frost"){a='<div class="a1">'+ICON.snow+'</div>';for(let i=0;i<18;i++)a+='<span class="sp" style="left:'+r(100)+'%;top:'+r(100)+'%;font-size:'+(10+r(14))+'px;animation-delay:-'+r(3)+'s">✦</span>'}
+ else if(m==="rain")a='<div class="a1">'+ICON.rain+'</div>'+box(12,"rain");
+ else if(m==="sleet")a='<div class="a1">'+ICON.sleet+'</div>'+"";
+ else if(m==="storm")a='<div class="a1">'+ICON.cloud+'</div><div class="a2">'+ICON.cloud+'</div><svg class="bolt" viewBox="0 0 60 100"><polygon points="34,0 8,56 28,56 20,100 52,38 32,38" fill="#ffd23f"/></svg>'+box(20,"rain");
+ else a='<div class="a1">'+ICON.cloud+'</div><div class="a2">'+ICON.cloud+'</div>';
+ art.innerHTML=a;art.querySelectorAll(".a1,.a2").forEach(e=>jig(e,2.2));pcp(m);hours(m);
+ const w=warn(m),h=$("hwarn");h.className="hwarn "+w[0];const d=el("div"),ul=el("ul");w[2].forEach(t=>ul.append(el("li",0,t)));d.append(el("b",0,"Výstraha na dnes"+(m===realMood?"":" · ukázka")),ul);h.replaceChildren(el("i",0,w[1]),d);
+ cmode=HH(m).reduce((x,y)=>x+y[3],0)>0?"h":"d";document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.c===cmode));chart();
+ if(ready){clearTimeout(tm);$("sum").textContent=sumFor(m)}
+ document.querySelectorAll(".moods button").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
+$("pbtn").onclick=()=>{const o=$("pcw").classList.toggle("popen");$("pbtn").setAttribute("aria-expanded",o)};
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{cmode=b.dataset.c;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b));chart()});
+if("ResizeObserver" in window){new ResizeObserver(()=>$("hero").style.setProperty("--ph",$("hero").offsetHeight+80+"px")).observe($("hero"));const bw=document.querySelector(".barsw");new ResizeObserver(()=>bw.style.setProperty("--ph",bw.offsetHeight+60+"px")).observe(bw)}
+function roll(){const n=$("tnum");clearInterval(rt);if(RM){n.textContent=tn(TT);return}let v=TT+15;n.textContent=v;setTimeout(()=>{rt=setInterval(()=>{v--;n.textContent=v<0?"−"+(-v):v;if(v<=TT)clearInterval(rt)},70)},300)}
+function play(){const s=$("sum"),txt=sumFor(curMood);clearTimeout(tm);document.body.style.setProperty("--base",".15s");document.body.classList.add("go");s.textContent="";roll();
+ if(RM){s.textContent=txt;return}let i=0;tm=setTimeout(function k(){s.textContent=txt.slice(0,++i);if(i<txt.length)tm=setTimeout(k,22)},500)}
+function moveHl(){const b=document.querySelector("nav button.on"),h=$("hl");if(!b)return;h.style.width=b.offsetWidth+"px";h.style.transform="translateX("+b.offsetLeft+"px)"}
+addEventListener("resize",moveHl);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveHl);
+$("logo").onclick=()=>{document.querySelector('nav button[data-t="w"]').click();window.scrollTo({top:0});setTimeout(play,50)};
+document.querySelectorAll(".moods button").forEach(b=>b.onclick=()=>{setMood(b.dataset.m)});
+$("accb").onclick=()=>{const o=$("accw").classList.toggle("open");$("accb").setAttribute("aria-expanded",o)};
+const IO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target)}}),{threshold:.12}):null;
+function watch(e){if(IO)IO.observe(e);else e.classList.add("in")}
+document.querySelectorAll(".sc").forEach(watch);
+let ly=0;
+addEventListener("scroll",()=>{const h=document.documentElement,y=scrollY;$("pg").style.width=(y/Math.max(1,h.scrollHeight-innerHeight)*100)+"%";
+if(y>ly+8&&y>140)$("top").classList.add("hid");else if(y<ly-8||y<60)$("top").classList.remove("hid");ly=y;
+if(!RM&&!LOW){$("art").style.transform="translateY("+Math.min(y,500)*.2+"px)";document.querySelector(".b1").style.marginTop=(y*-.06)+"px";document.querySelector(".b2").style.marginTop=(y*.05)+"px"}},{passive:true});
+$("hero").addEventListener("pointermove",e=>{if(RM||LOW)return;const r=$("hero").getBoundingClientRect();$("art").style.translate=((e.clientX-r.left)/r.width-.5)*-18+"px "+((e.clientY-r.top)/r.height-.5)*-12+"px"});
+document.addEventListener("pointermove",e=>{if(RM||LOW)return;const t=e.target.closest&&e.target.closest(".tilt");if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");t.style.setProperty("--rx",(-((e.clientY-r.top)/r.height-.5))*8+"deg")});
+document.addEventListener("pointerout",e=>{const t=e.target.closest&&e.target.closest(".tilt");if(t&&!t.contains(e.relatedTarget)){t.style.setProperty("--rx","0deg");t.style.setProperty("--ry","0deg")}});
+function theme(t){document.documentElement.setAttribute("data-theme",t);$("th").textContent=t==="dark"?"☀":"☾";try{localStorage.setItem("th",t)}catch(e){}}
+$("th").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+let st=null;try{st=localStorage.getItem("th")}catch(e){}
+theme(st||"light");
+/* ================= DATA: počasí (živě z MET Norway/yr.no, jinak záložní kopie) ================= */
+const LOW=matchMedia("(pointer:coarse)").matches;
+const SNAP={at:"2026-11-23T18:19",B:[
+["2026-11-27",1,-1,.5,3,0,"snow"],["2026-11-27",7,-3,0,3,0,"cloud"],["2026-11-27",13,-2,0,3,0,"part"],["2026-11-27",19,-3,0,3,0,"part"],
+["2026-11-28",1,-3,0,2,0,"cloud"],["2026-11-28",7,-3,0,3,1,"cloud"],["2026-11-28",13,-2,0,1,5,"sun"],["2026-11-28",19,-7,0,1,5,"sun"],
+["2026-11-29",1,-9,0,1,5,"part"],["2026-11-29",7,-10,0,2,4,"part"],["2026-11-29",13,-6,0,2,4,"cloud"],["2026-11-29",19,-7,0,2,4,"cloud"],
+["2026-11-30",1,-6,0,3,4,"cloud"],["2026-11-30",7,-7,0,1,4,"cloud"],["2026-11-30",13,-2,0,2,4,"part"],["2026-11-30",19,-2,.1,2,4,"cloud"],
+["2026-12-01",1,-2,0,1,5,"cloud"],["2026-12-01",7,-1,0,1,5,"cloud"],["2026-12-01",13,1,0,2,4,"cloud"],["2026-12-01",19,0,0,2,5,"cloud"],
+["2026-12-02",1,-1,0,2,5,"cloud"],["2026-12-02",7,-2,0,2,5,"cloud"],["2026-12-02",13,0,0,2,4,"cloud"],["2026-12-02",19,-1,0,2,5,"cloud"]]};
+const CZ={cloud:"zataženo",part:"polojasno",sun:"jasno",rain:"déšť",sleet:"déšť se sněhem",snow:"sněžení",storm:"bouřky",fog:"mlha",frost:"mráz"};
+const CZH={cloud:"Zataženo",part:"Polojasno",sun:"Jasno",rain:"Déšť",sleet:"Déšť se sněhem",snow:"Sněžení",storm:"Bouřky",fog:"Mlha",frost:"Mráz"};
+const DIRG=["severu","severovýchodu","východu","jihovýchodu","jihu","jihozápadu","západu","severozápadu"],DIRS=["S","SV","V","JV","J","JZ","Z","SZ"];
+const WD=["Ne","Po","Út","St","Čt","Pá","So"],WDL=["Neděle","Pondělí","Úterý","Středa","Čtvrtek","Pátek","Sobota"];
+const pad=n=>String(n).padStart(2,"0"),tn=x=>(x<0?"−":"")+Math.abs(Math.round(x));
+function isoOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function isoNow(){return isoOf(new Date())}
+function isoPlus(n,from){const d=from?new Date(from+"T12:00:00"):new Date();d.setDate(d.getDate()+n);return isoOf(d)}
+function dLab(iso){const d=new Date(iso+"T12:00:00");return WD[d.getDay()]+" "+d.getDate()+". "+(d.getMonth()+1)+"."}
+let ROWS=[],W=[],HRL=[],TT=-1,TXT="",WXM={live:false,at:null};
+function sunT(iso){const d=new Date(iso+"T12:00:00Z"),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),lat=50.66,lon=14.03,rad=Math.PI/180,g=2*Math.PI/365*(n-1);
+ const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+ const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const ha=Math.acos(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec))-Math.tan(lat*rad)*Math.tan(dec))/rad;
+ const off=-new Date(iso+"T12:00:00").getTimezoneOffset(),f=m=>{m=Math.round(m+off);return Math.floor(m/60)+":"+pad(m%60)};
+ return{rise:f(720-4*(lon+ha)-eq),set:f(720-4*(lon-ha)-eq)}}
+function rowsFromSnap(){return SNAP.B.map(b=>({iso:b[0],h:b[1],n:6,t:b[2],p:b[3],w:b[4],dr:b[5],c:b[6]}))}
+function hourly(rows){const o=[];rows.forEach(r=>{if(r.n===1)o.push(r);else for(let k=0;k<r.n;k++){const h=r.h+k;o.push({iso:h>=24?isoPlus(1,r.iso):r.iso,h:h%24,n:1,t:r.t,p:Math.round(r.p/r.n*100)/100,w:r.w,dr:r.dr,c:r.c,est:1})}});
+ return o.sort((a,b)=>a.iso===b.iso?a.h-b.h:a.iso<b.iso?-1:1)}
+function domC(X){const c={};X.forEach(r=>c[r.c]=(c[r.c]||0)+(r.n||1));let b="cloud",m=-1;for(const k in c)if(c[k]>m){m=c[k];b=k}return b}
+function symMood(s){s=s||"";if(/thunder/.test(s))return"storm";if(/sleet/.test(s))return"sleet";if(/snow/.test(s))return"snow";if(/rain|drizzle|shower/.test(s))return"rain";if(/fog/.test(s))return"fog";if(/^partlycloudy/.test(s))return"part";if(/^cloudy/.test(s))return"cloud";return"sun"}
+async function liveWx(){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+ const r=await fetch("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=50.6607&lon=14.0323",{signal:ac.signal,cache:"no-store"});clearTimeout(to);
+ if(!r.ok)throw new Error("met.no "+r.status);const j=await r.json(),rows=[];
+ j.properties.timeseries.forEach(e=>{const d=e.data,b=d.next_1_hours||d.next_6_hours;if(!b)return;const n=d.next_1_hours?1:6,
+  s=new Date(e.time).toLocaleString("sv-SE",{timeZone:"Europe/Prague"}),i=d.instant.details;
+  rows.push({iso:s.slice(0,10),h:+s.slice(11,13),n:n,t:Math.round(i.air_temperature),p:Math.round((b.details.precipitation_amount||0)*10)/10,w:Math.round(i.wind_speed),dr:Math.round((i.wind_from_direction||0)/45)%8,c:symMood(b.summary&&b.summary.symbol_code)})});
+ if(rows.length<20)throw new Error("málo dat");return rows}
+function ptype(R){const a=R.filter(r=>r.p>0).map(r=>r.c);if(!a.length)return"";const s=a.includes("snow"),l=a.includes("sleet"),q=a.includes("rain")||a.includes("storm");return l||(s&&q)?"déšť se sněhem":s?"sníh":"déšť"}
+function dayList(rows){const by={},ord=[],today=isoNow(),h=new Date().getHours();
+ rows.forEach(r=>{(by[r.iso]=by[r.iso]||(ord.push(r.iso),[])).push(r)});
+ return ord.filter(i=>i>=today).slice(0,9).map(iso=>{const R=by[iso],rem=iso===today?R.filter(r=>r.h+r.n>h):R,day=R.filter(r=>r.h>=7&&r.h<19),dm=domC(day.length?day:R),ts=R.map(r=>r.t);
+  return{iso:iso,d:dLab(iso),lo:Math.min(...ts),hi:Math.max(...ts),p:Math.round(rem.reduce((a,r)=>a+r.p,0)*10)/10,pt:Math.round(R.reduce((a,r)=>a+r.p,0)*10)/10,w:Math.max(...R.map(r=>r.w)),s:dm==="sun"?"☀️":dm==="part"?"⛅":"☁️",rows:R}})}
+function rowLab(r){return r.n===1?pad(r.h)+":00":pad(r.h)+"–"+pad((r.h+r.n)%24)}
+function writeDay(o,short){const H=hourly(o.rows).filter(r=>r.iso===o.iso),seg=[["V noci",0,6],["Dopoledne",6,12],["Odpoledne",12,18],["Večer",18,24]],cur=o.iso===isoNow()?new Date().getHours():0,out=[];
+ seg.forEach(s=>{if(s[2]<=cur)return;const X=H.filter(r=>r.h>=Math.max(s[1],cur)&&r.h<s[2]);if(!X.length)return;out.push((s[2]>cur&&s[1]<=cur&&o.iso===isoNow()?"Teď až do "+s[2]+":00":s[0])+" "+CZ[domC(X)]+", kolem "+tn(X.reduce((a,r)=>a+r.t,0)/X.length)+" °C")});
+ let t=out.join("; ")+". ";
+ const mx=H.reduce((a,r)=>r.t>a.t?r:a,{t:-99});
+ if(!short&&mx.t>-99)t+="Nejtepleji kolem "+pad(mx.h)+":00 ("+tn(mx.t)+" °C), nejchladněji "+tn(o.lo)+" °C. ";
+ const pt=ptype(o.rows);t+=o.pt>0?"Srážky celkem "+o.pt+" mm"+(pt?" ("+pt+")":"")+". ":"Beze srážek. ";
+ const wm=o.rows.reduce((a,r)=>r.w>a.w?r:a,{w:-1});t+="Vítr nejvýše "+o.w+" m/s"+(wm.w>=0?" ze "+DIRG[wm.dr]:"")+". ";
+ if(!short){const r=rate(o);t+={"Venku OK":"Pro venkovní trénink dobré podmínky.","S opatrností":"Venku jen s opatrností – delší rozcvičení, pozor na povrch.","Hala":"Doporučuji halu nebo kondiční blok uvnitř."}[r[1]]}
+ return t}
+function rate(o){if(o.p>=2||o.hi<=-8||o.w>=8)return["var(--bad)","Hala"];if(o.hi<=0&&o.lo<=-5||o.p>=0.5||o.w>=6)return["var(--wa)","S opatrností"];return["var(--ok)","Venku OK"]}
+function showDay(o,card){const P=$("dpan"),same=P.dataset.iso===o.iso&&P.classList.contains("open");
+ document.querySelectorAll(".day.sel").forEach(x=>x.classList.remove("sel"));
+ if(same){P.classList.remove("open");P.dataset.iso="";return}
+ card.classList.add("sel");P.dataset.iso=o.iso;P.classList.remove("open");void P.offsetWidth;
+ const r=rate(o),hd=el("div","dph"),x=el("button","dpx","✕");x.type="button";x.onclick=()=>{P.classList.remove("open");P.dataset.iso="";card.classList.remove("sel")};
+ const d=new Date(o.iso+"T12:00:00"),sn=sunT(o.iso);
+ hd.append(el("h3",0,WDL[d.getDay()]+" "+d.getDate()+". "+(d.getMonth()+1)+"."),(()=>{const c=el("span","wxr",r[1]);c.style.setProperty("--c",r[0]);return c})(),x);
+ const tx=el("p","dpt",writeDay(o));
+ const meta=el("div","dpm");[["Teplota",tn(o.lo)+"° až "+tn(o.hi)+"°"],["Srážky",(o.pt>0?o.pt+" mm":"žádné")],["Vítr",o.w+" m/s"],["Slunce",sn.rise+" – "+sn.set]].forEach(m=>{const b=el("div");b.append(el("small",0,m[0]),el("b",0,m[1]));meta.append(b)});
+ const tb=document.createElement("table");tb.className="dpq";tb.innerHTML="<thead><tr><th>Čas</th><th>Počasí</th><th>Teplota</th><th>Srážky</th><th>Vítr</th></tr></thead>";
+ const body=document.createElement("tbody");
+ o.rows.forEach(q=>{const tr=document.createElement("tr");if(q.p>0)tr.className="wet";
+  tr.innerHTML="<td>"+rowLab(q)+"</td><td><span class=\"tic k-"+q.c+"\">"+((q.c==="sun"&&(q.h>=17||q.h<7))?"☾":ICON[q.c])+"</span>"+CZH[q.c]+"</td><td><b>"+tn(q.t)+"°</b></td><td>"+(q.p>0?q.p+" mm":"–")+"</td><td>"+q.w+" m/s "+DIRS[q.dr]+"</td>";body.append(tr)});
+ tb.append(body);const wrap=el("div","dpw");wrap.append(tb);
+ P.replaceChildren(hd,tx,meta,wrap);P.append(el("div","src",o.rows.some(q=>q.est)?"Záložní data jsou po 6 h úsecích, hodiny uvnitř úseku jsou jen rozpočítané. Živá data (yr.no) mají hodinový krok.":"Zdroj: yr.no / MET Norway. Hodinový krok, u vzdálenějších dnů po 6 h."));
+ P.classList.add("open");setTimeout(()=>P.scrollIntoView({behavior:"smooth",block:"nearest"}),60)}
+function buildDays(){
+ const box=$("days");box.replaceChildren();["verdict","tips","warn","nots"].forEach(i=>$(i).replaceChildren());$("dpan").classList.remove("open");$("dpan").dataset.iso="";
+ $("hn").textContent="na "+W.length+" "+(W.length===1?"den":W.length<5?"dny":"dní");
+ W.forEach((o,k)=>{const r=rate(o),m=moodOf(o),d=el("div","day sc tilt");d.style.setProperty("--c",r[0]);d.style.setProperty("--d",k);d.tabIndex=0;d.setAttribute("role","button");d.setAttribute("aria-label","Detail dne "+o.d);
+  const b=el("div","bub k-"+m);jig(b,1);b.style.setProperty("--bb",BUB[m]);b.innerHTML=ICON[m];
+  d.insertAdjacentHTML("afterbegin",fx(m,3));d.append(el("b",0,o.d+(o.iso===isoNow()?" · dnes":"")),b,el("div","t",o.hi+"°"),el("p",0,"min "+o.lo+"° · "+o.p+" mm · "+o.w+" m/s"),el("em",0,r[1]),el("span","more","Detail dne ▾"));
+  d.onclick=()=>showDay(o,d);d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDay(o,d)}};box.append(d);watch(d)});
+ const r0=rate(W[0]),bad=W.find(o=>rate(o)[1]==="Hala"),v=$("verdict");v.style.setProperty("--c",r0[0]);
+ const vt=el("div",0,"Dnes: "+r0[1]);vt.append(el("span",0,bad?"Pozor, "+bad.d+" je na halu ("+(bad.p>=2?"srážky "+bad.p+" mm":bad.w>=8?"vítr "+bad.w+" m/s":"silný mráz")+").":"Žádný den z výhledu nevychází na halu."));v.append(vt);
+ const T=[],WR=[],sn=sunT(isoNow());
+ W.forEach(o=>{if(o.p>=2){T.push(o.d+": srážky "+o.p+" mm – plánuj halu, posilovnu nebo kondiční blok.");WR.push(o.d+": srážky "+o.p+" mm – kluzko a horší dostupnost tréninků i závodů.")}
+ if(o.hi<=-6){T.push(o.d+": silný mráz (max "+o.hi+"°) – prodluž rozcvičení, vyhni se maximálním rychlostem a skokům.");WR.push(o.d+": mráz až "+o.lo+" °C – riziko podchlazení a omrzlin u dětí.")}
+ if(o.w>=6)T.push(o.d+": vítr "+o.w+" m/s ovlivní sprinty i hody.")});
+ T.push("Slunce zapadá kolem "+sn.set+" – venkovní tréninky plánuj nejpozději na "+(parseInt(sn.set)-1)+":00 nebo počítej s osvětlením.");
+ if(!WR.length)WR.push("Z výhledu žádná výrazná výstraha. Oficiální výstrahy sleduj na ČHMÚ.");
+ T.forEach(t=>$("tips").append(el("li",0,t)));WR.forEach(t=>$("warn").append(el("li",0,t)));
+ ["Nezačínej bez důkladného rozcvičení – za mrazu ho prodluž aspoň o 5–10 minut.","Žádné maximální sprinty, skoky a vrhy ze „studeného“ těla.","Nenech děti čekat venku v mokrém oblečení – mikina, čepice a rukavice na pauzy.","Za mrazu nedělej statické protahování venku – dynamicky venku, statické až v teple.","Netrénuj na namrzlém nebo zasněženém povrchu (tartan, sektory, dojezd) – hrozí úrazy kotníku a kolene.","Nepouštěj žactvo do tvrdého tempa při pocitové teplotě pod −10 °C.","Při větru nad 6 m/s nezavěšuj laťku a nedělej tyčku ani oštěp bez zajištěného prostoru."].forEach(t=>$("nots").append(el("li",0,t)))}
+function heroFill(){const d=new Date(),sn=sunT(isoNow()),o=W[0],cur=HRL[0],v=cur?cur[4]:o.w,kmh=v*3.6,fl=(TT<=10&&kmh>4.8)?Math.round(13.12+.6215*TT-11.37*Math.pow(kmh,.16)+.3965*TT*Math.pow(kmh,.16)):TT;
+ $("kk").textContent=WDL[d.getDay()]+" "+d.getDate()+". "+(d.getMonth()+1)+". · Ústí nad Labem";
+ $("tsm").textContent="dnes "+tn(o.lo)+"° až "+tn(o.hi)+"°";
+ $("chp").innerHTML="<b>Pocitově "+tn(fl)+"°</b><b>Vítr "+v+" m/s</b><b>Srážky dnes "+o.p+" mm</b><b>☀ "+sn.rise+" – "+sn.set+"</b>";
+ $("tnum").textContent=tn(TT)}
+function ticker(){const o=W[0],sn=sunT(isoNow()),p=["Dnes "+tn(o.lo)+"° až "+tn(o.hi)+"°","vítr do "+o.w+" m/s","srážky "+o.p+" mm"];W.forEach(x=>{if(x.p>=2)p.push(x.d+" srážky "+x.p+" mm");if(x.hi<=-6)p.push(x.d+" mráz "+x.lo+"°")});p.push("slunce zapadá "+sn.set);const s=p.join("   ✦   ")+"   ✦   ";$("tk").textContent=s+s}
+function buildWeather(rows,meta){rows=rows.slice().sort((a,b)=>a.iso===b.iso?a.h-b.h:a.iso<b.iso?-1:1);const prev=realMood;
+ ROWS=rows;WXM=meta;W=dayList(rows);const H=hourly(rows),iso=isoNow(),h=new Date().getHours();let k=H.findIndex(r=>r.iso>iso||(r.iso===iso&&r.h>=h));if(k<0)k=0;
+ HRL=H.slice(k,k+24).map(r=>[pad(r.h)+":00",r.t,r.c,Math.round(r.p*100)/100,r.w,r.dr]);TT=H[k]?H[k].t:W[0].lo;
+ realMood=moodOf({p:W[0].p,hi:TT,s:W[0].s});TXT=writeDay(W[0],true);
+ buildDays();heroFill();ticker();updStatus();
+ if(ready){if(curMood===prev||curMood===realMood)setMood(realMood);else hours(curMood)}}
+let RMETA={at:"2026-11-27 09:11",srv:false};
+function updStatus(){const t=d=>d.toLocaleString("cs-CZ",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+ $("upd").textContent=(WXM.live?"Počasí: živě z yr.no (MET Norway), staženo "+t(WXM.at)+".":"Počasí: záložní kopie yr.no (stav z 23. 11., po 6 h) – živé stažení z tohoto okna nešlo. V Dockeru / na vlastním hostingu se stahuje hodinová předpověď.")+" Obnova každé 2 h, i bez vlastního obnovení stránky.";
+ $("rupd").textContent=RMETA.live?"Seznam závodů stažený přímo v tomto zařízení z online.atletika.cz, stav "+RMETA.at+(RMETA.prog?" – dočítám propozice ("+RMETA.prog.done+"/"+RMETA.prog.total+")":"")+".":RMETA.srv?"Seznam závodů načtený ze serveru, stav "+RMETA.at+".":"Seznam závodů: kalendář svazu, stav "+RMETA.at+" (26. 11. – 27. 12.). Proběhlé závody se skrývají, obnova z kalendáře probíhá po 2 h přes server nebo Docker."}
+function applyRaces(j,meta){R.length=0;j.races.forEach(x=>{const q=mapR(x);geo(q);R.push(q)});RMETA=Object.assign({at:j.at||"",srv:true},meta||{});rpanel();render()}
+let liveTried=false;
+async function loadRacesJSON(){
+ if(window.ATL&&ATL.native){                       /* aplikace v telefonu: data se stahují přímo z online.atletika.cz */
+  if(!liveTried){liveTried=true;const c=ATL.cachedRaces();if(c)applyRaces(c,{srv:false,live:true,cache:true})}
+  try{const ok=await ATL.liveRaces(j=>applyRaces(j,{srv:false,live:true}),p=>{RMETA.prog=p;updStatus()});
+   if(ok===null||ok){DBG.races="živě z online.atletika.cz v zařízení ("+new Date().toLocaleTimeString("cs-CZ")+")";return true}}
+  catch(e){DBG.races="živé stažení selhalo: "+(e&&e.message||e)}
+  if(RMETA.live)return true;                        /* už jsou zobrazená poslední uložená data */
+ }
+ try{const r=await fetch("data/races.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return false;const j=await r.json();if(!j||!Array.isArray(j.races)||!j.races.length)return false;
+ const t=isoNow();j.races=j.races.filter(x=>(typeof x==="string"?x.split("|")[0]:x.d)>=t);applyRaces(j,{srv:true});return true}catch(e){return false}}
+let lastRef=0;
+async function refreshAll(){lastRef=Date.now();try{buildWeather(await liveWx(),{live:true,at:new Date()});DBG.wx="živě z yr.no/met.no ("+new Date().toLocaleTimeString("cs-CZ")+")"}catch(e){DBG.wx="vestavěný snapshot – živé načtení selhalo: "+(e&&e.message||e)}try{await loadRacesJSON()}catch(e){}updStatus()}
+buildWeather(rowsFromSnap(),{live:false,at:null});
+setInterval(refreshAll,2*3600*1e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastRef>15*6e4)refreshAll()});
+
+/* ---- záložky ---- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));["w","r","m","k"].forEach(i=>$(i).classList.toggle("hide",i!==b.dataset.t));window.scrollTo({top:0});moveHl();if(b.dataset.t==="k")kzOpen();if(b.dataset.t==="m")requestAnimationFrame(()=>{try{placePins()}catch(e){}})});
+/* ---- závody ---- */
+const CATS={P:"Přípravka",MZ:"Mladší žactvo",SZ:"Starší žactvo",D:"Dorost",J:"Junioři",M:"Dospělí"};
+const GR={"Sprinty":["30 m","50 m","60 m","100 m","150 m","200 m","300 m","400 m"],"Překážky":["50 m překážek","60 m překážek","100 m překážek","110 m překážek","400 m překážek"],"Střední tratě":["500 m","600 m","650 m","800 m","1000 m","1500 m","2000 m","3000 m"],"Dlouhé běhy":["5000 m","10 km","Půlmaraton / maraton"],"Štafety":[],"Skoky":["Skok vysoký","Skok o tyči","Skok daleký","Trojskok","Skok z místa"],"Vrhy a hody":["Vrh koulí","Hod diskem","Hod oštěpem","Hod kladivem","Hod míčkem","Medicinbal"],"Víceboj":["Čtyřboj","Pěti- a šestiboj","Trojboj"],"Dětské disciplíny":["Člunkový běh","Překážková dráha","Šplh","Švihadlo","Ostatní"],"Chůze":[],"Přespolní běh":[]};
+const GL={"Sprinty":"Sprinty · 60–400 m","Překážky":"Překážky · 60–400 m př.","Střední tratě":"Střední tratě · 800–3000 m","Dlouhé běhy":"Dlouhé běhy · 5 km a víc","Štafety":"Štafety · 4×60 až 4×400 m","Skoky":"Skoky · výška, tyč, dálka, trojskok","Vrhy a hody":"Vrhy a hody · koule, disk, oštěp, kladivo","Víceboj":"Víceboj · trojboj až desetiboj","Dětské disciplíny":"Dětské disciplíny · člunkový běh, překážková dráha…","Chůze":"Chůze · dráha i silnice","Přespolní běh":"Přespolní běh · kros"};
+const TK={"sprint":["Sprinty",0],"překážky":["Překážky",0],"skoky":["Skoky",0],"skok vysoký":["Skoky","Skok vysoký"],"skok daleký":["Skoky","Skok daleký"],"skok o tyči":["Skoky","Skok o tyči"],"hody":["Vrhy a hody",0],"vrh koulí":["Vrhy a hody","Vrh koulí"],"víceboj":["Víceboj",0],"kros":["Přespolní běh",0],"dlouhé běhy":["Dlouhé běhy",0],"60 m":["Sprinty","60 m"],"300 m":["Sprinty","300 m"],"60 m př":["Překážky","60 m překážek"],"800 m":["Střední tratě","800 m"],"1500 m":["Střední tratě","1500 m"],"štafeta":["Štafety",0],"střední":["Střední tratě",0]};
+const RAW=`2026-11-26|Atletické přípravky SKM Valmez|Zašová|92227|P,MZ,SZ,M|Sprinty:60 m,Skoky:Skok daleký|1||60 m, skok daleký|
+2026-11-26|Čtyřboj přípravek 1|Třebíč|91969|P|Skoky:Trojskok|1||trojskok|1
+2026-11-26|Halové oddílovky II.|Otrokovice|92261|P,MZ,SZ|Skoky:Skok z místa,Skoky:Skok daleký,Vrhy a hody:Vrh koulí|1||skok z místa, skok daleký, koule|1
+2026-11-26|Klubové závody v hale 2.|Rumburk|92393|P,MZ,SZ,M|Sprinty:30 m,Skoky:Trojskok|1|Sportlife centrum|30 m letmo, trojskok snožmo|
+2026-11-26|Kontrolní závody|Valašské Meziříčí|92336|P,MZ,SZ|Dětské disciplíny:Člunkový běh|1||člunkový běh|1
+2026-11-26|Kontrolní závody přípravek XVI|Praha|92413|P|Skoky:Skok z místa|1|Mrázovka|skok z místa|
+2026-11-26|Listopadové závody přípravek IV|Holešov|91993|P|Dětské disciplíny:Člunkový běh|1||člunkový běh|1
+2026-11-26|Podzimní halové závody III.|Kladno|92311||||||1
+2026-11-26|Podzimní klubový přespolák II.|Liberec|92376|MZ|Přespolní běh:|1|ZŠ Dobiášova|kros|
+2026-11-26|Podzimní kontrolní závody III|Cheb|92328|P,MZ,SZ|Vrhy a hody:Medicinbal|1||medicinbal|1
+2026-11-26|Podzimní testovací závody přípravek 2.|Praha|91942|P|Dětské disciplíny:Ostatní,Dětské disciplíny:Švihadlo|1|Radotín|skok snožmo pozadu, švihadlo|1
+2026-11-26|Podzimní testování rychlosti|Brno|92171|P,MZ,SZ,D,J|Dětské disciplíny:Člunkový běh|1|ZŠ Horníkova|člunkový běh|1
+2026-11-26|Pohár JESKY VI. - přípravky|Praha|92033|P|Sprinty:50 m|1|Jeseniova|50 m|
+2026-11-26|Rozloučení s dráhou|Most-Velebudice|92431|P,MZ|Sprinty:200 m,Sprinty:300 m|1||200 m a 300 m (přípravky), 500 m (ml. žactvo)|
+2026-11-26|Vánoční laťka - okrskové kolo pro žáky základních škol|Třinec|92307|SZ,MZ|Skoky:Skok vysoký|1|ZŠ Zátopkových|skok vysoký|
+2026-11-26|Zimní pohár 3|Pardubice|92372|P,MZ|Dětské disciplíny:Člunkový běh|1||člunkový běh|
+2026-11-27|Kobeřický skok vysoký|Kobeřice|92444|SZ,MZ|Skoky:Skok vysoký|1||skok vysoký|
+2026-11-27|Kontrolní závody XII|Klášterec nad Ohří|92448|P,MZ,SZ|Přespolní běh:|1||přespolní běh|
+2026-11-27|Kontrolní závody XIII|Klášterec nad Ohří|92449|P,MZ,SZ,D|Dlouhé běhy:,Dětské disciplíny:Člunkový běh,Skoky:Skok z místa|1||12minutovka, člunkový běh, skok z místa|
+2026-11-27|Listopadové závody přípravek V|Holešov|91994|P|Dětské disciplíny:Člunkový běh|1||člunkový běh|1
+2026-11-28|5 a 10 km VAŠÍ LIGY 2026 (12) - listopadový|Praha|||dlouhé běhy||4-Braník||
+2026-11-28|Mistrovství ČR v přespolním běhu|Dříteč|84978|MZ,SZ,D,J,M|Přespolní běh:|1||kros|
+2026-11-28|Podzimní Klubové závody SCNS|Nové Strašecí|92434|P,MZ,SZ,D,J|Dětské disciplíny:Člunkový běh,Vrhy a hody:Medicinbal|1||člunkový běh, medicinbal|
+2026-11-28|Vyškovský Mikulášský běh - Memoriál Milana Dvořáka|Vyškov|92018|P,MZ,SZ,D,J,M|Přespolní běh:|1||kros|
+2026-11-29|Veřejný halový závod mladšího žactva|Český Brod|92274|P,MZ|Sprinty:60 m,Překážky:60 m překážek,Skoky:Skok vysoký,Skoky:Skok daleký|1||60 m, 60 m př., výška, dálka|
+2026-11-29|Veřejný halový závod staršího žactva, dorostu, juniorů a dospělých|Český Brod|92275|SZ,D,J,M|Sprinty:60 m,Překážky:60 m překážek,Skoky:Skok vysoký,Skoky:Skok daleký,Skoky:Trojskok|1||60 m, 60 m př., výška, dálka, trojskok|
+2026-11-30|9.Porubský přípravkový desetiboj - Přípravkový žebřík|Ostrava|86532|P|Dětské disciplíny:Překážková dráha|1|Areál Porubská|překážková dráha|
+2026-11-30|Aktis závody přípravek II|Praha|92432||||FZŠ Mezi Školami||1
+2026-11-30|Komínský člunkáček|Brno|92316|P,MZ,SZ,M|Dětské disciplíny:Člunkový běh|1||člunkový běh|
+2026-11-30|Kontrolní oddílové závody přípravek č. 6|Kutná Hora|92259|P|Přespolní běh:|1||kros|1
+2026-11-30|Oddílové závody VII.|Vrchlabí|92425|P,MZ,SZ|Skoky:Skok z místa|1||skok z místa|
+2026-11-30|Oddílové závody XIX|Vnorovy|92353|P,MZ,SZ,D,J,M|Štafety:|1||štafeta|1
+2026-11-30|Podzimní skákání|Kopřivnice|92333||||||1
+2026-11-30|Sprinterský halový trojboj SKM|Valašské Meziříčí|92337|P,MZ,SZ,M|Sprinty:|1||sprint|
+2026-11-30|Vánoční oddílový trojboj Atletiky Nový Jičín|Nový Jičín|85393|P,MZ,SZ,D,J,M|Vrhy a hody:Medicinbal,Skoky:Skok z místa,Dětské disciplíny:Člunkový běh|1||medicinbal, skok z místa, člunkový běh|1
+2026-11-30|Zimní pohár 4|Pardubice|92373|P,MZ|Vrhy a hody:Medicinbal|1||medicinbal|
+2026-12-01|Halové Mikulášské oddílovky|Otrokovice|92264|P,MZ,SZ,D,J,M|Skoky:Skok z místa,Překážky:,Dětské disciplíny:Ostatní|1||skok z místa, překážky, hod raketkou|1
+2026-12-01|Oddílové závody|Brno|92474|P,MZ,SZ,D|Skoky:Trojskok|1|OA Kotlářská|trojskok|1
+2026-12-01|Oddílové závody - Zbiroh|Zbiroh|||||||
+2026-12-02|Bolatické skákání|Bolatice|92445|MZ,SZ|Skoky:Skok z místa|1||skok z místa|
+2026-12-02|Halové testovací závody|Sušice|92371|P,MZ,SZ,D|Skoky:Skok vysoký,Vrhy a hody:Vrh koulí,Dětské disciplíny:Člunkový běh,Skoky:Skok z místa,Vrhy a hody:Medicinbal|1||skok vysoký, koule, člunkový běh, skok z místa, medicinbal|1
+2026-12-02|Kontrolní závody přípravek XVII|Praha|92414|P|Vrhy a hody:Medicinbal|1|Mrázovka|medicinbal|
+2026-12-02|Mikulášská laťka 2026 - XVIII. ročník závodu ve skoku vysokém|Zlín|92326|P,MZ,SZ,M|Skoky:Skok vysoký|1|1. ZŠ|skok vysoký|
+2026-12-02|Mikulášský trojboj 2026|Krupka|92343|P,MZ,SZ,D,M|Dětské disciplíny:Člunkový běh,Skoky:Skok z místa,Vrhy a hody:Medicinbal|1||člunkový běh, skok z místa, hod plným míčem|
+2026-12-02|Oddílové závody prosinec 1|Líbeznice|92257|P,MZ,SZ|Vrhy a hody:Hod míčkem|1||hod míčkem|1
+2026-12-02|Oddílové závody XX|Vnorovy|92354|P,MZ,SZ,D,J,M|Štafety:|1||štafeta|1
+2026-12-02|Oddílový vrh koulí|Slavkov u Brna|92480|SZ|Vrhy a hody:Vrh koulí|1||koule|1
+2026-12-02|Sedlčanské házení|Sedlčany|92487|P,MZ,SZ,D,J|Vrhy a hody:Medicinbal|1||medicinbal|
+2026-12-02|Šanovský halový přebor II.|Šanov|92349|P,MZ,SZ,D|Skoky:Skok z místa,Vrhy a hody:Medicinbal|1||skok z místa, medicinbal|
+2026-12-02|Závody přípravek|Třebíč|92153|P|Vrhy a hody:Medicinbal|1||medicinbal|1
+2026-12-02|Zimní pohár 5|Pardubice|92374|P,MZ|Sprinty:60 m|1||60 m|
+2026-12-03|Kontrolní závody přípravek XVIII|Praha|92415|P|Vrhy a hody:Medicinbal|1|Mrázovka|medicinbal|
+2026-12-03|Mikulášská hala ZLK - starší přípravky|Otrokovice|92262|P|Skoky:Skok z místa,Vrhy a hody:Medicinbal,Dětské disciplíny:Ostatní|1||skok z místa, medicinbal, raketka|
+2026-12-03|Mikulášská laťka|Třebíč|92501|MZ,SZ,D|Skoky:Skok vysoký|1|ZŠ Benešova|skok vysoký|
+2026-12-03|Mikulášské oddílové závody|Hluk|92454|P,MZ,SZ|Sprinty:30 m,Skoky:Skok z místa|1||30 m, skok z místa|
+2026-12-03|Mikulášské skákání|Valašské Meziříčí|92338|P,MZ|Skoky:Trojskok|1||trojskok|1
+2026-12-03|Mikulášské závody Zašová|Zašová|92323|P,MZ,SZ,M|Sprinty:30 m|1||30 m|
+2026-12-03|Mikulášský běh (oddílový závod)|Mladá Boleslav|89664|P|Přespolní běh:|1||kros|
+2026-12-03|Mikulášský čtyřboj|Horní Bečva|92542|P|Dětské disciplíny:Člunkový běh,Skoky:Skok z místa,Vrhy a hody:Medicinbal|1||člunkový běh, skok z místa, medicinbal|
+2026-12-03|Mikulášský závod MÍLAŘI Domažlice|Domažlice|||||||
+2026-12-03|Oddílové závody VIII. - Mikulášský závod|Vrchlabí|92426|P,MZ,SZ|Překážky:|1||překážky|
+2026-12-03|Testovací závody prosinec|Plzeň|92504|P|Skoky:Skok z místa|1||skok z místa|1
+2026-12-03|Vánoční laťka - finálové kolo|Třinec|92308|MZ,SZ|Skoky:Skok vysoký|1|ZŠ Zátopkových|skok vysoký|
+2026-12-04|Mikulášská hala na Hornici|Brno|92172|P,MZ,SZ,D,J|Skoky:Skok vysoký,Skoky:Skok z místa|1|ZŠ Horníkova|skok vysoký, skok z místa|1
+2026-12-04|Mikulášská hala oddílový přebor|Jičín|||||||
+2026-12-04|Mikulášská laťka|Hustopeče|92192|P,MZ,SZ,D|Skoky:Skok vysoký|1||skok vysoký|1
+2026-12-04|Mikulášská laťka v Kobeřicích|Kobeřice|92446|MZ,SZ|Skoky:Skok vysoký|1||skok vysoký|1
+2026-12-04|Mikulášské atletické hrátky|Trutnov|92460|M|Skoky:Skok z místa|1||skok z místa|
+2026-12-04|Mikulášské závody (50 m a 60 m překážek)|Chrudim|92142|MZ,SZ|Sprinty:50 m,Překážky:60 m překážek|1||50 m, 60 m př.|
+2026-12-04|Oddílové závody|Brno|92475|P,MZ,SZ,D|Skoky:Trojskok,Vrhy a hody:Medicinbal|1|Líšeň|trojskok, medicinbal|1
+2026-12-05|19. ročník Mikulášské haly žactva|Praha|92234|MZ,SZ|Sprinty:60 m,Sprinty:150 m,Sprinty:300 m,Střední tratě:800 m,Střední tratě:1500 m,Překážky:60 m překážek,Skoky:Skok vysoký,Skoky:Skok daleký,Vrhy a hody:Vrh koulí|1|Stromovka|60 m, 150 m, 300 m, 800 m, 1500 m, 60 m př., výška, dálka, koule (SZ)|
+2026-12-05|43. ročník Mikulášského běhu|Olomouc|92026|P,MZ,SZ,M|Sprinty:60 m,Sprinty:200 m,Sprinty:400 m,Střední tratě:1000 m,Přespolní běh:|1||60 m, 200 m, 400 m, 1000 m, kros|
+2026-12-05|BBP 2 - Boskovický běh|Boskovice|91212|P,MZ,SZ,D,J,M|Přespolní běh:|1||kros|
+2026-12-05|Krajská Mikulášská hala - mladší žactvo|Otrokovice|92392|MZ|Skoky:Skok vysoký,Skoky:Skok daleký,Vrhy a hody:Vrh koulí|1||skok vysoký, skok daleký, koule|
+2026-12-05|Mikulášská berla|Plzeň|||||Valcha||
+2026-12-05|Mikulášská hala pro přípravku|Praha|92443||||Děkanka||1
+2026-12-05|Mikulášské závody SCNS|Nové Strašecí|||||||
+2026-12-05|Mikulášský běh|Úpice|92428|P,MZ,SZ,D,J,M||1|||
+2026-12-05|Mikulášský běh|Svitavy|||||||
+2026-12-05|Mikulášský běh - 29. ročník|Pardubice|92251||||||
+2026-12-05|Oddílové testovací závody přípravky|Kroměříž||P|||||
+2026-12-05|Pomerančový mítink (sobota: ml. žactvo a st. žactvo, neděle: přípravka)|Jablonec nad Nisou|91543|P,MZ,SZ|Sprinty:50 m,Sprinty:60 m,Sprinty:150 m,Sprinty:300 m,Střední tratě:800 m,Překážky:60 m překážek,Skoky:Skok vysoký,Skoky:Skok o tyči,Skoky:Skok daleký,Vrhy a hody:Vrh koulí,Vrhy a hody:Medicinbal|1||50 m, 60 m, 150 m, 300 m, 800 m, 60 m př, skok vysoký, tyč, skok daleký, koule, medicinbal|
+2026-12-05|Skok vysoký a daleký v hale mladšího žactva|Beroun|91324|MZ|Skoky:Skok vysoký,Skoky:Skok daleký|1|Zavadilka|skok vysoký, skok daleký|
+2026-12-06|81. Mikulášský běh na Bradech|Rybníček-Brada|92347|P,MZ,SZ,D,M|Přespolní běh:|1||kros|
+2026-12-06|Mikulášská tyčka|Nehvizdy|||skok o tyči||||
+2026-12-07|Černovické mikulášské závody|Brno|92507|P,MZ,D|Překážky:60 m překážek,Skoky:Skok z místa|1|Černovice|60 m př, skok z místa|1
+2026-12-07|Halový kros|Valašské Meziříčí|92339|P|Přespolní běh:|1||kros|1
+2026-12-07|Klubové závody prosinec|Liberec|92219|P,MZ|Dětské disciplíny:Překážková dráha,Vrhy a hody:Medicinbal|1|ZŠ Dobiášova|překážková dráha, medicinbal|
+2026-12-07|Kontrolní oddílové halové závody I|Nová Včelnice|||||||
+2026-12-07|Kontrolní závody přípravky|Ostrava|92102|P|Dětské disciplíny:Překážková dráha|1|Poruba|překážková dráha|
+2026-12-07|Mikulášské soutěžení|Brno|||||||
+2026-12-07|Mikulášské závody|Karviná|91574|P|Dětské disciplíny:Člunkový běh,Skoky:Skok z místa,Vrhy a hody:Hod míčkem|1||člunkový běh, skok z místa, hod míčkem|
+2026-12-07|Mikulášské závody benešovských přípravek|Benešov||P|||||
+2026-12-07|Mikulašský běh ZŠ Jana Železného|Prostějov|92526|P,MZ,SZ,D|Přespolní běh:|1||kros|1
+2026-12-07|Netradiční klubový trojskok|Karlovy Vary|92533|P,MZ,SZ,M|Skoky:Trojskok|1||trojskok|1
+2026-12-07|Oddílové závody - Zbiroh|Zbiroh|||||||
+2026-12-07|Oddílové závody prosinec 2|Líbeznice|92258||||||1
+2026-12-07|Vánoční skok|Kladno|92530|P,MZ,SZ|Skoky:Skok z místa|1||skok z místa|
+2026-12-07|Vinohradské skotačení V.|Praha|92200|P,MZ|Vrhy a hody:Hod míčkem|1|Vinohrady|kriket (hod míčkem)|
+2026-12-08|Memoriál Vladimíra Korbela|Praha|90521|P,MZ,SZ,D,J,M|Sprinty:150 m,Sprinty:300 m,Střední tratě:800 m,Střední tratě:1500 m,Střední tratě:3000 m,Štafety:|1|Stromovka|muži: 150 m, 300 m, 1500 m, 3000 m; dále 800 m a štafety 4×1000 m (propozice neuvádí přesně pro koho)|
+2026-12-08|Mikulášská překážková dráha|Duchcov|||překážky||ZŠ J. Pešaty||
+2026-12-08|Po čertech dobrý běh|Chodov|92053|P,MZ,SZ,D,J,M|Střední tratě:|1||běh 333 m až 3×666 m podle kategorie|
+2026-12-08|Rožnovský trojboj|Rožnov pod Radhoštěm|92544|P,MZ|Skoky:Skok vysoký,Skoky:Trojskok,Vrhy a hody:Medicinbal|1|ZŠ Pod Skalkou|skok vysoký, trojskok, medicinbal|
+2026-12-08|Sedlčanské skákání|Sedlčany|92459|P,MZ,SZ,D,J|Skoky:Trojskok|1||trojskok|
+2026-12-08|Vinohradské skotačení VI.|Praha|92476|P,MZ,SZ|Dětské disciplíny:Šplh|1|Vinohrady|šplh|
+2026-12-08|Zimní závody přípravek|Louny|92527|P||1|ZŠ Prokopa Holého||1
+2026-12-09|Kontrolní závody přípravek XIX|Praha|92416|P|Dětské disciplíny:Člunkový běh|1|Mrázovka|člunkový běh|
+2026-12-09|Mikulášské závody přípravek I. + skok vysoký žactva|Šumperk||P,MZ,SZ|skok vysoký||Gymnázium||
+2026-12-09|Nominační závod na Vánoční halu|Brno|||||ZŠ Horníkova||
+2026-12-09|Šanovský halový přebor III.|Šanov|92350|P,MZ,SZ,D|Skoky:Skok z místa,Vrhy a hody:Medicinbal|1||skok z místa, medicinbal|
+2026-12-09|Testovací závody přípravek prosinec III.|Plzeň|92524|P|Skoky:Trojskok|1||trojskok|1
+2026-12-09|Vinohradské skotačení VII.|Praha|92477|P,MZ,SZ|Dětské disciplíny:Švihadlo|1|Vinohrady|švihadlo|
+2026-12-09|Zimní pohár 6|Pardubice|92375|P,MZ,SZ|Skoky:Skok daleký|1||skok daleký|
+2026-12-10|Člunkový předvánoční běh|Karlovy Vary|92534|P,MZ,SZ,M|Dětské disciplíny:Člunkový běh|1||člunkový běh|1
+2026-12-10|Kontrolní závody přípravek XX|Praha|92417|P|Dětské disciplíny:Člunkový běh|1|Mrázovka|člunkový běh|
+2026-12-10|Kopřivnická laťka|Kopřivnice|92535|P,MZ,SZ,D|Skoky:Skok vysoký|1||skok vysoký|
+2026-12-10|Mikulášské závody přípravek II. + skok vysoký|Šumperk||P|skok vysoký||Gymnázium||
+2026-12-10|Oddílové závody|Pelhřimov|||||||
+2026-12-10|Testovací závod přípravek|Veletov||P|||||
+2026-12-10|Testovací závody přípravek prosinec|Plzeň||P|||||
+2026-12-10|Testovací závody přípravek Zašová|Zašová|92324|P,MZ,SZ,M|Sprinty:60 m,Skoky:Skok daleký|1||60 m, skok daleký|1
+2026-12-10|Vinohradské skotačení VIII.|Praha|92478|P,MZ,SZ|Sprinty:30 m|1|Vinohrady|30 m|
+2026-12-10|VZ st. žactva SG Plzeň I.|Plzeň||SZ|||SG||
+2026-12-10|Závody přípravek - trojskok|Třebíč|91970|P|Skoky:Trojskok|1||trojskok|1
+2026-12-10|Zimní závody v hale|Kladno|||||||
+2026-12-11|Adventní hala přípravek (roč. 2022-2015)|Olomouc|92382|P,MZ,SZ|Sprinty:60 m|1||60 m|1
+2026-12-11|Halový trojboj|Duchcov|||víceboj||ZŠ J. Pešaty||
+2026-12-11|Kontrolní oddílové halové závody II|Nová Včelnice|||||||
+2026-12-11|Vánoční hala mladší žactvo|Ostrava-Vítkovice|92283|MZ|Sprinty:60 m,Sprinty:150 m,Sprinty:300 m,Střední tratě:800 m,Střední tratě:1500 m,Překážky:60 m překážek,Štafety:,Skoky:Skok vysoký,Skoky:Skok o tyči,Skoky:Skok daleký,Vrhy a hody:Vrh koulí|1||60 m, 150 m, 300 m, 800 m, 1500 m, 60 m př, štafeta, skok vysoký, tyč, skok daleký, koule|
+2026-12-12|16. Říčanská laťka|Říčany|||skok vysoký||||
+2026-12-12|Adventní mítink - konečné datum|Jablonec nad Nisou|91545|P,MZ,SZ|Sprinty:50 m,Sprinty:60 m,Sprinty:150 m,Sprinty:300 m,Střední tratě:800 m,Překážky:60 m překážek,Skoky:Skok vysoký,Skoky:Skok o tyči,Skoky:Skok daleký,Vrhy a hody:Vrh koulí,Vrhy a hody:Medicinbal,Víceboj:Trojboj|1||50 m, 60 m, 150 m, 300 m, 800 m, 60 m př, skok vysoký, tyč, skok daleký, koule, medicinbal, trojboj|
+2026-12-12|Halové závody|České Budějovice|92265|P,MZ,SZ,D,J,M|Sprinty:60 m,Překážky:60 m překážek,Skoky:Skok daleký,Vrhy a hody:Medicinbal,Vrhy a hody:Hod míčkem,Sprinty:50 m|1|ZŠ O. Nedbala|60 m, 60 m př, skok daleký, medicinbal, hod míčkem, 50 m|1
+2026-12-12|MARATON "40" NA KRKU|Rumburk|92385|J,M|Dlouhé běhy:10 km,Dlouhé běhy:Půlmaraton / maraton|1||10000 m, půlmaratón, maratón|
+2026-12-12|MK Vysočiny mladšího žactva v hale|Třebíč|91972|MZ|Sprinty:60 m,Střední tratě:800 m,Překážky:60 m překážek,Skoky:Skok vysoký,Skoky:Skok daleký|1||60 m, 800 m, 60 m př, skok vysoký, skok daleký|
+2026-12-12|Předvánoční běh|Frýdek-Místek|86636|P,MZ,SZ,J,M|Přespolní běh:|1||kros|
+2026-12-12|Táborský rychlík|Tábor|||||||
+2026-12-12|Vánoční hala starší žactvo|Ostrava-Vítkovice|92284|SZ|Sprinty:60 m,Sprinty:150 m,Sprinty:300 m,Střední tratě:800 m,Střední tratě:1500 m,Překážky:60 m překážek,Štafety:,Skoky:Skok vysoký,Skoky:Skok o tyči,Skoky:Skok daleký,Vrhy a hody:Vrh koulí|1||60 m, 150 m, 300 m, 800 m, 1500 m, 60 m př, štafeta, skok vysoký, tyč, skok daleký, koule|
+2026-12-12|Vánoční hala žactva|Praha|91931|MZ,SZ|Sprinty:60 m,Sprinty:150 m,Sprinty:300 m,Střední tratě:800 m,Překážky:60 m překážek,Skoky:Skok vysoký,Skoky:Skok o tyči,Skoky:Skok daleký,Vrhy a hody:Vrh koulí,Štafety:|1|Strahov|60 m, 150 m, 300 m, 800 m, 60 m př., výška, tyč, dálka, koule, 4×200 m|
+2026-12-12|Vánoční víceboj|Jilemnice|92398|P,MZ,SZ|Víceboj:Čtyřboj|1||čtyřboj|
+2026-12-12|Veřejné závody mladšího žactva|Benešov||MZ|||||
+2026-12-12|XIV. Předvánoční laťka v Rudné|Rudná|88885|P,MZ|Skoky:Skok vysoký|1||skok vysoký|
+2026-12-13|32.ročník Vánoční laťky JAC Brno|Ostrava-Vítkovice|92067|MZ,SZ,M|Skoky:Skok vysoký|1||skok vysoký|
+2026-12-13|Mikulášský trojboj přípravek|Opava||P|víceboj||||
+2026-12-13|Otevřený Vánoční přebor BYAC a JAC Brno přípravek ve víceboji|Ostrava-Vítkovice|92017|P|Víceboj:Čtyřboj|1||čtyřboj|
+2026-12-13|Otevřený Vánoční přebor oddílů JAC a BYAC Brno|Ostrava-Vítkovice|92016|MZ,SZ,D,J,M|Sprinty:60 m,Překážky:60 m překážek,Sprinty:150 m,Sprinty:200 m,Sprinty:300 m,Střední tratě:800 m,Skoky:Skok vysoký,Skoky:Skok daleký,Skoky:Trojskok,Vrhy a hody:Vrh koulí|1||60 m, 60 m př, 150 m, 200 m, 300 m, 800 m, skok vysoký, skok daleký, trojskok, koule|
+2026-12-13|Radotínská hala přípravek|Praha|91943|P,MZ|Víceboj:Pěti- a šestiboj|1|Radotín|šestiboj|
+2026-12-13|Vánoční laťka|Louny|||skok vysoký||||
+2026-12-14|Oddílové závody|Jindřichův Hradec|92543|P,MZ,SZ|Skoky:Skok z místa,Skoky:Skok vysoký|1||skok z místa, skok vysoký|
+2026-12-14|Oddílové závody - Zbiroh|Zbiroh|||||||
+2026-12-14|Oddílové závody XXI|Vnorovy|92559|P|Skoky:Skok z místa|1||skok z místa|1
+2026-12-14|Prosincové závody přípravek I|Holešov||P|||||
+2026-12-14|Testovací závody přípravek prosinec IV.|Plzeň||P|||||
+2026-12-14|Vánoční kapr|Praha|||||Jeseniova||
+2026-12-14|Vánoční koule|Frýdek-Místek|86637|MZ,SZ,D,J,M|Vrhy a hody:Vrh koulí|1||koule|
+2026-12-14|Vánoční laťka|Chodov|92054|P,MZ,SZ|Skoky:Skok vysoký|1||skok vysoký|
+2026-12-15|Oddílové závody|Hluk|||||||
+2026-12-15|Prosincové závody přípravek II|Holešov||P|||||
+2026-12-15|Sváteční hody a skoky|Krupka|92515|M||1|||1
+2026-12-15|Vánoční přípravky ZŠ Zašová|Zašová|92325|P,MZ,SZ,M|Sprinty:60 m,Skoky:Skok daleký|1||60 m, skok daleký|1
+2026-12-16|Kontrolní oddílové závody XXI|Praha|||||Mrázovka||
+2026-12-16|Kontrolní závody přípravky|Praha||P|||Děkanka||
+2026-12-16|Oddílové závody XXII|Vnorovy|92560|P|Skoky:Skok z místa|1||skok z místa|1
+2026-12-16|Pohár JESKY III - žactvo|Praha||MZ,SZ|||Jeseniova||
+2026-12-16|Prosincové závody přípravek III|Holešov||P|||||
+2026-12-16|Vánoční víceboj|Uherské Hradiště|||víceboj||||
+2026-12-16|Závod rodič dítě|Praha|92479|P,MZ,SZ,D,J,M|Víceboj:|1|Vinohrady|víceboj|
+2026-12-17|Kontrolní oddílové závody XXII|Praha|||||Mrázovka||
+2026-12-17|Kontrolní závody přípravky|Praha||P|||Děkanka||
+2026-12-17|Podzimní testovací závody přípravek 3.|Praha|91944|P|Dětské disciplíny:Ostatní|1|Radotín|výdrž|1
+2026-12-17|Prosincové závody přípravek IV|Holešov||P|||||
+2026-12-17|Vánoční běh|Cheb|||||||
+2026-12-17|Vánoční běh|Poděbrady|||||||
+2026-12-17|Vánoční hala - přípravky|Hustopeče||P|||||
+2026-12-17|Vánoční laťka|Třebíč|92356|MZ,SZ,M|Skoky:Skok vysoký|1||skok vysoký|
+2026-12-17|Závěrečné zimní závody|Kladno|||||||
+2026-12-18|Kobeřické předvánoční skákání|Kobeřice|||skoky||||
+2026-12-18|Kontrolní závody přípravky|Ostrava|92103|P|Dětské disciplíny:Překážková dráha|1|Poruba|opičí dráha|
+2026-12-18|Prosincové závody přípravek V|Holešov||P|||||
+2026-12-18|Vánoční hala oddílový přebor|Jičín|||||||
+2026-12-18|Vánoční hala žactvo|Hustopeče||MZ,SZ|||||
+2026-12-18|Vánoční laťka - oddílový závod ve skoku vysokém|Chrudim|92143|MZ,SZ|Skoky:Skok vysoký|1||skok vysoký|
+2026-12-18|Vánoční štafetový běh|Duchcov|||štafeta||ZŠ J. Pešaty||
+2026-12-18|Vánoční utkání žactva Olomouckého kraje|Olomouc|92383|MZ,SZ|Sprinty:60 m,Střední tratě:800 m,Překážky:60 m překážek,Štafety:,Skoky:Skok vysoký,Skoky:Skok daleký,Vrhy a hody:Vrh koulí|1||60 m, 800 m, 60 m př, štafeta, skok vysoký, skok daleký, koule|1
+2026-12-18|Vánoční víceboj přípravek|Olomouc|92384|P|Sprinty:60 m,Skoky:Skok daleký,Vrhy a hody:Medicinbal,Skoky:Skok z místa,Překážky:60 m překážek,Sprinty:400 m|1||60 m, skok daleký, medicinbal, skok z místa, 60 m př, 400 m|
+2026-12-18|Vinohradské koulování|Praha|92520|MZ,SZ,D,J|Vrhy a hody:Vrh koulí|1|Vinohrady|vrh koulí (2–6 kg podle kategorie)|
+2026-12-19|26. ročník Vánočního vrhačského mítinku|Olomouc|91764|MZ,SZ,D,J,M|Vrhy a hody:Vrh koulí|1||koule|
+2026-12-19|Běh o vánočního kapra|Nový Jičín|85394|P,MZ,SZ,D,J,M||1|||
+2026-12-19|Vánoční hala Nehvizdy - sprinty OPEN|Nehvizdy|||sprint||||
+2026-12-19|Vánoční kros 1. ročník|Nové Strašecí|||kros||||
+2026-12-19|Veřejný halový závod mladšího žactva|Český Brod||MZ|||||
+2026-12-19|Veřejný halový závod staršího žactva, dorostu, juniorů a dospělých|Český Brod||SZ,D,J,M|||||
+2026-12-21|Přebor SGLD v běhu na 50m a 50m př|Brno|||sprint,překážky||SG Ludvíka Daňka||
+2026-12-21|Vánoční hala|Vnorovy|92561|P,MZ,SZ|Překážky:60 m překážek|1||60 m př|1
+2026-12-21|Vánoční laťka - halový zimní přebor ZŠJŽ|Prostějov|||skok vysoký||||
+2026-12-22|10.Porubský přípravkový desetiboj - Přípravkový slalom|Ostrava||P|víceboj||Areál Porubská||
+2026-12-22|Vánoční halový víceboj 2026|Praha|92529|P,MZ,SZ|Víceboj:Pěti- a šestiboj,Víceboj:Trojboj,Překážky:60 m překážek,Vrhy a hody:Vrh koulí,Sprinty:60 m,Skoky:Skok daleký,Střední tratě:800 m|1|Stromovka|pětiboj (60 m př., koule, 60 m, dálka, 800 m); přípravka trojboj (dálka, 60 m, 600 m)|
+2026-12-26|35.r. Štěpánského běhu a 14.r. Memoriálu Milana Suchomela Čáslav|Čáslav|92327|P,MZ,SZ,D,J,M|Sprinty:300 m,Střední tratě:650 m,Střední tratě:1000 m,Dlouhé běhy:|1||300 m, 650 m, 1000 m, 2450 m, 4900 m|
+2026-12-26|Štěpánské hody|Pacov|||dlouhé běhy||||
+2026-12-27|Silvestrovská hala|Jablonec nad Nisou|91891|P,MZ,SZ,D,J,M|Sprinty:50 m,Sprinty:60 m,Skoky:Skok o tyči,Skoky:Skok daleký,Vrhy a hody:Vrh koulí,Vrhy a hody:Medicinbal,Víceboj:Trojboj,Dlouhé běhy:,Chůze:|1||50 m, 60 m, tyč, skok daleký, koule, medicinbal, trojboj, 12minutovka, chůze|`;
+const mapR0=x=>{if(typeof x==="string"){const p=x.split("|");x={d:p[0],n:p[1],p:p[2],id:p[3],c:p[4]?p[4].split(","):[],t:p[5]?p[5].split(","):[],pr:p[6]==="1",v:p[7]||"",ds:p[8]||"",cl:p[9]==="1"}}return{d:x.d,n:x.n,p:x.p,id:x.id,c:x.c||[],t:(x.t||[]).map(k=>TK[k]||(k.includes(":")?k.split(":").map((z,i)=>i?z||0:z):null)).filter(Boolean),pr:!!x.pr,cl:!!x.cl,v:x.v||"",ds:x.ds||""}};
+const DBG={wx:"snapshot (zatím nenačteno živě)",errs:[],ver:"v25"};
+window.addEventListener("error",e=>{DBG.errs.push(new Date().toLocaleTimeString("cs-CZ")+" "+e.message);DBG.errs=DBG.errs.slice(-30)});
+window.addEventListener("unhandledrejection",e=>{DBG.errs.push(new Date().toLocaleTimeString("cs-CZ")+" "+(e.reason&&e.reason.message||e.reason));DBG.errs=DBG.errs.slice(-30)});
+let OVR={};try{OVR=JSON.parse(localStorage.getItem("adm_ov")||"{}")}catch(e){}
+const mapR=x=>{const r=mapR0(x),o=OVR[r.d+"|"+r.n];if(o){r.c=o.c;r.t=o.t.map(z=>z.split(":").map((q,i)=>i?q||0:q));r.pr=true}return r};
+const R=RAW.split("\n").filter(Boolean).map(mapR);
+const KR={PHA:"Hlavní město Praha",STC:"Středočeský",JHC:"Jihočeský",PLK:"Plzeňský",KVK:"Karlovarský",ULK:"Ústecký",LBK:"Liberecký",HKK:"Královéhradecký",PAK:"Pardubický",VYS:"Vysočina",JHM:"Jihomoravský",OLK:"Olomoucký",ZLK:"Zlínský",MSK:"Moravskoslezský"};
+const GZR=`Praha|PHA|Praha|50.080|14.430
+Kladno|STC|Kladno|50.147|14.103
+Nové Strašecí|STC|Rakovník|50.153|13.903
+Český Brod|STC|Kolín|50.071|14.861
+Sedlčany|STC|Příbram|49.660|14.426
+Mladá Boleslav|STC|Mladá Boleslav|50.412|14.906
+Beroun|STC|Beroun|49.964|14.072
+Nehvizdy|STC|Praha-východ|50.132|14.691
+Líbeznice|STC|Mělník|50.224|14.479
+Benešov|STC|Benešov|49.781|14.687
+Říčany|STC|Praha-východ|49.991|14.658
+České Budějovice|JHC|České Budějovice|48.975|14.474
+Cheb|KVK|Cheb|50.080|12.374
+Chodov|KVK|Sokolov|50.241|12.749
+Most-Velebudice|ULK|Most|50.503|13.636
+Rumburk|ULK|Děčín|50.951|14.559
+Krupka|ULK|Teplice|50.685|13.857
+Louny|ULK|Louny|50.357|13.797
+Klášterec nad Ohří|ULK|Chomutov|50.388|13.186
+Liberec|LBK|Liberec|50.771|15.058
+Jablonec nad Nisou|LBK|Jablonec nad Nisou|50.724|15.171
+Jilemnice|LBK|Semily|50.610|15.505
+Trutnov|HKK|Trutnov|50.561|15.913
+Úpice|HKK|Trutnov|50.511|16.001
+Rybníček-Brada|HKK|Jičín|50.400|15.350
+Pardubice|PAK|Pardubice|50.034|15.776
+Dříteč|PAK|Pardubice|50.070|15.700
+Chrudim|PAK|Chrudim|49.951|15.795
+Třebíč|VYS|Třebíč|49.215|15.879
+Brno|JHM|Brno-město|49.195|16.608
+Vyškov|JHM|Vyškov|49.277|16.999
+Hustopeče|JHM|Břeclav|48.941|16.738
+Boskovice|JHM|Blansko|49.488|16.660
+Olomouc|OLK|Olomouc|49.594|17.251
+Zlín|ZLK|Zlín|49.226|17.666
+Otrokovice|ZLK|Zlín|49.209|17.530
+Valašské Meziříčí|ZLK|Vsetín|49.472|17.972
+Ostrava-Vítkovice|MSK|Ostrava-město|49.808|18.277
+Kopřivnice|MSK|Nový Jičín|49.599|18.145
+Nový Jičín|MSK|Nový Jičín|49.594|18.011
+Bolatice|MSK|Opava|49.969|18.038
+Kobeřice|MSK|Opava|49.994|17.996
+Třinec|MSK|Frýdek-Místek|49.678|18.670
+Frýdek-Místek|MSK|Frýdek-Místek|49.684|18.349
+Karviná|MSK|Karviná|49.854|18.542
+Ostrava|MSK|Ostrava-město|49.835|18.292
+Opava|MSK|Opava|49.939|17.903
+Krnov|MSK|Bruntál|50.090|17.703
+Zašová|ZLK|Vsetín|49.468|17.969
+Holešov|ZLK|Kroměříž|49.333|17.583
+Kroměříž|ZLK|Kroměříž|49.298|17.393
+Uherské Hradiště|ZLK|Uherské Hradiště|49.070|17.460
+Hluk|ZLK|Uherské Hradiště|48.970|17.520
+Horní Bečva|ZLK|Vsetín|49.430|18.360
+Rožnov pod Radhoštěm|ZLK|Vsetín|49.459|18.143
+Klobouky u Brna|JHM|Břeclav|48.992|16.877
+Vnorovy|JHM|Hodonín|48.977|17.362
+Slavkov u Brna|JHM|Vyškov|49.152|16.876
+Přerov|OLK|Přerov|49.455|17.451
+Prostějov|OLK|Prostějov|49.472|17.113
+Šumperk|OLK|Šumperk|49.965|16.971
+Čáslav|STC|Kutná Hora|49.911|15.389
+Kutná Hora|STC|Kutná Hora|49.948|15.268
+Zruč nad Sázavou|STC|Kutná Hora|49.738|15.100
+Nymburk|STC|Nymburk|50.186|15.044
+Poděbrady|STC|Nymburk|50.141|15.119
+Slaný|STC|Kladno|50.230|14.087
+Černošice|STC|Praha-západ|49.962|14.320
+Rudná|STC|Praha-západ|50.011|14.247
+Kolín|STC|Kolín|50.028|15.200
+Veletov|STC|Kolín|50.028|15.200
+Vrchlabí|HKK|Trutnov|50.627|15.609
+Jičín|HKK|Jičín|50.437|15.351
+Týniště nad Orlicí|HKK|Rychnov nad Kněžnou|50.150|16.083
+Dlouhá Třebová|PAK|Ústí nad Orlicí|49.975|16.664
+Svitavy|PAK|Svitavy|49.756|16.469
+Plzeň|PLK|Plzeň-město|49.748|13.378
+Zbiroh|PLK|Rokycany|49.866|13.768
+Domažlice|PLK|Domažlice|49.440|12.932
+Sušice|PLK|Klatovy|49.231|13.520
+Karlovy Vary|KVK|Karlovy Vary|50.232|12.872
+Duchcov|ULK|Teplice|50.603|13.743
+Děčín|ULK|Děčín|50.782|14.215
+Nová Včelnice|JHC|Jindřichův Hradec|49.261|15.160
+Jindřichův Hradec|JHC|Jindřichův Hradec|49.144|15.003
+Tábor|JHC|Tábor|49.414|14.658
+Pelhřimov|VYS|Pelhřimov|49.431|15.223
+Pacov|VYS|Pelhřimov|49.468|15.001
+Sokolov|KVK|Sokolov|50.181|12.640
+Lovosice|ULK|Litoměřice|50.514|14.052
+Kuřim|JHM|Brno-venkov|49.299|16.531
+Radostice|JHM|Brno-venkov|49.145|16.350
+Šanov|JHM|Znojmo|48.903|16.317
+Havlovice|HKK|Trutnov|50.470|16.020`;
+const GZ={},O2K={};GZR.split("\n").forEach(l=>{const p=l.split("|");GZ[p[0]]={k:p[1],o:p[2],lat:+p[3],lon:+p[4]};O2K[p[2]]=p[1]});
+function loc(p){return GZ[p]||(/^Praha/.test(p)?GZ["Praha"]:null)}
+const geo=r=>{const g=loc(r.p);if(g){r.k=g.k;r.o=g.o;r.lat=g.lat;r.lon=g.lon}};R.forEach(geo);
+Object.keys(CATS).forEach(k=>{const o=el("option",0,CATS[k]);o.value=k;$("fc").append(o)});
+Object.keys(GR).forEach(k=>{const o=el("option",0,GL[k]);o.value=k;$("fg").append(o)});
+$("fg").onchange=()=>{const s=$("fs"),a=GR[$("fg").value]||[];s.replaceChildren(Object.assign(el("option",0,a.length?"Všechny":"–"),{value:""}));a.forEach(x=>{const o=el("option",0,x);o.value=x;s.append(o)});s.disabled=!a.length;render()};
+/* kraje a okresy */
+const RSK=new Set(),RSO=new Set();
+function regOK(r){if(!RSK.size)return true;if(!r.k||!RSK.has(r.k))return false;const ch=[...RSO].filter(o=>O2K[o]===r.k);return!ch.length||ch.includes(r.o)}
+function rpanel(){const P=$("rpan");P.replaceChildren();
+ const pr=el("div","rpre");[["Celá ČR",[]],["Ústecký kraj",["ULK"]],["Okolí Prahy",["PHA","STC"]],["Ústecký + okolí Prahy",["ULK","PHA","STC"]]].forEach(x=>{const b=el("button","chip",x[0]);b.type="button";b.onclick=()=>{RSK.clear();RSO.clear();x[1].forEach(k=>RSK.add(k));rpanel();render()};pr.append(b)});P.append(pr);
+ const kc={},oc={};R.forEach(r=>{if(r.k){kc[r.k]=(kc[r.k]||0)+1;oc[r.o]=(oc[r.o]||0)+1}});
+ P.append(el("div","rlab","Kraje – můžeš vybrat víc"));const kk=el("div","chips2");
+ Object.keys(KR).filter(k=>kc[k]).forEach(k=>{const b=el("button","chip"+(RSK.has(k)?" on":""),KR[k]+" · "+kc[k]);b.type="button";b.onclick=()=>{if(RSK.has(k)){RSK.delete(k);[...RSO].forEach(o=>{if(O2K[o]===k)RSO.delete(o)})}else RSK.add(k);rpanel();render()};kk.append(b)});P.append(kk);
+ Object.keys(KR).filter(k=>RSK.has(k)).forEach(k=>{const ok=[...new Set(R.filter(r=>r.k===k).map(r=>r.o))].sort((a,b)=>a.localeCompare(b,"cs"));
+  P.append(el("div","rlab","Okresy – "+KR[k]+" (nic nevybráno = celý kraj)"));const w=el("div","chips2");
+  ok.forEach(o=>{const b=el("button","chip"+(RSO.has(o)?" on":""),o+" · "+oc[o]);b.type="button";b.onclick=()=>{RSO.has(o)?RSO.delete(o):RSO.add(o);rpanel();render()};w.append(b)});P.append(w)});
+ const n=RSK.size;$("rtxt").textContent=!n?"Celá ČR":(n<=2?[...RSK].map(k=>KR[k]).join(", "):n+" kraje")+(RSO.size?" · "+RSO.size+" okr.":"")}
+$("rbtn").onclick=()=>{const o=$("rpw").classList.toggle("open");$("rbtn").querySelector("i").style.transform=o?"rotate(180deg)":""};
+rpanel();
+/* filtrování */
+let lastN=0;
+function countTo(b,n){if(RM){b.textContent=n;return}const a=lastN,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/450);b.textContent=Math.round(a+(n-a)*k);if(k<1)requestAnimationFrame(f)})(t0);lastN=n}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let FAV=new Set(lsGet("fav"));
+function toggleFav(r,b){const k=r.d+"|"+r.n;if(FAV.has(k))FAV.delete(k);else FAV.add(k);lsSet("fav",[...FAV]);b.classList.toggle("on",FAV.has(k));if($("fm").value)render()}
+function hav(a,b,c,d){const t=x=>x*Math.PI/180,q=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(q))}
+const DIST=r=>Math.round(hav(50.661,14.032,r.lat,r.lon)/5)*5;
+const EMO={cloud:"\u2601\uFE0F",part:"\u26C5",sun:"\u2600\uFE0F",rain:"\uD83C\uDF27\uFE0F",sleet:"\uD83C\uDF28\uFE0F",snow:"\u2744\uFE0F"};
+const NORM=[[-4,1,25,7],[-3,4,25,6],[0,9,30,6],[3,15,30,6],[8,20,60,9],[11,23,70,9],[13,26,75,9],[13,26,65,8],[9,20,45,7],[5,13,35,7],[1,7,35,8],[-2,3,30,8]];
+const KD={PHA:1,STC:0,JHC:-.5,PLK:-.5,KVK:-1,ULK:0,LBK:-1.5,HKK:-1,PAK:0,VYS:-2,JHM:1,OLK:0,ZLK:0,MSK:-.5};
+function wxFor(r){const ds=hav(50.661,14.032,r.lat,r.lon);
+ const o=W.find(x=>x.iso===r.d);if(o&&ds<=120){return{kind:"fc",hi:o.hi,lo:o.lo,p:o.p,w:o.w,m:moodOf(o),note:"P\u0159edpov\u011b\u010f yr.no pro \u00dast\u00ed n. L. ("+Math.round(ds)+" km od m\u00edsta) \u2013 orienta\u010dn\u011b."}}
+ const n=NORM[new Date(r.d).getMonth()],dl=KD[r.k]||0,hi=Math.round(n[1]+dl),lo=Math.round(n[0]+dl);
+ return{kind:"typ",hi:hi,lo:lo,p:0,w:3,m:hi>=20?"sun":hi>=10?"part":"cloud",ch:Math.round(n[3]/30*100),note:"Mimo dosah p\u0159edpov\u011bdi: pr\u016fm\u011brn\u00e9 podm\u00ednky pro tento m\u011bs\u00edc a kraj, ne p\u0159edpov\u011b\u010f."}}
+function wxBlock(r){const x=wxFor(r),rt=rate({p:x.p,hi:x.hi,lo:x.lo,w:x.w}),w=el("div","wx");
+ w.insertAdjacentHTML("afterbegin",fx(x.m,3));
+ const b=el("div","wxb k-"+x.m);b.style.setProperty("--bb",BUB[x.m]);b.innerHTML=ICON[x.m];jig(b.firstElementChild,1);
+ const t=el("div","wxt"),c=el("span","wxr",rt[1]);c.style.setProperty("--c",rt[0]);
+ t.append(el("span","wxk",x.kind==="fc"?"P\u0159edpov\u011b\u010f":"Typicky pro toto obdob\u00ed"),el("b",0,x.hi+"\u00b0 / "+x.lo+"\u00b0"),el("small",0,x.kind==="fc"?"sr\u00e1\u017eky "+x.p+" mm \u00b7 v\u00edtr "+x.w+" m/s":"\u0161ance sr\u00e1\u017eek cca "+x.ch+" %"),c);
+ w.append(b,t);
+ const lk=el("div","wxl"),q=r.p.replace(/-.*/,"");
+ [["Detail po\u010das\u00ed \u00b7 yr.no \u2192","https://www.yr.no/en/search?q="+encodeURIComponent(q+", \u010cesko")],["Windy","https://www.windy.com/"+r.lat+"/"+r.lon+"?"+r.lat+","+r.lon+",9"]].forEach(l=>{const a=el("a",0,l[0]);a.href=l[1];a.target="_blank";a.rel="noopener";lk.append(a)});
+ return[w,el("div","wxn",x.note),lk]}
+function getRs(usePer){
+ const today=isoNow(),per=$("fp").value,c=$("fc").value,g=$("fg").value,s=$("fs").value,u=$("fu").value==="1",q=$("fq").value.toLowerCase(),fm=$("fm").value;
+ const lim=(usePer&&per!=="all")?isoPlus(+per):isoPlus(62);
+ return R.filter(r=>r.d>=today&&r.d<=lim&&(!q||(r.n+" "+r.p).toLowerCase().includes(q))&&regOK(r)&&(!fm||FAV.has(r.d+"|"+r.n))
+ &&(!c||r.c.includes(c)||(u&&!r.c.length))
+ &&(!g||(r.pr?r.t.some(t=>t[0]===g&&(!s||t[1]===s)):(u&&(!r.t.length||r.t.some(t=>t[0]===g&&(!s||!t[1]||t[1]===s))))))).sort((a,b)=>a.d.localeCompare(b.d))}
+function mkRow(r,i,today){const w=el("a","race sc tilt");w.style.setProperty("--d",Math.min(i,7));w.href=r.id?"https://online.atletika.cz/Propozice/propozice/"+r.id:"https://online.atletika.cz/kalendar";w.target="_blank";w.rel="noopener";
+ const dt=new Date(r.d),box=el("div","dt");box.append(el("b",0,dt.getDate()+"."),el("span",0,dt.toLocaleDateString("cs-CZ",{weekday:"short"})));
+ const bd=el("div");bd.append(el("div","rt",r.n));
+ const dd=Math.round((dt-new Date(today))/864e5);
+ bd.append(el("div","rs","📍 "+r.p+(r.v?" – "+r.v:"")+(r.o?" · okres "+r.o:"")+" · "+(dd===0?"dnes":dd===1?"zítra":"za "+dd+" dní")+(r.id?"":" · bez propozic v kalendáři")));
+ const ch=el("div","tags");r.c.forEach(x=>ch.append(el("span",r.pr?0:"gs",(r.pr?"":"~ ")+CATS[x])));
+ if(!r.c.length)ch.append(el("span","w","kategorie neuvedeny – ověř v propozicích"));if(r.pr)ch.prepend(el("span","prz","✓ z propozic"));if(r.cl)ch.prepend(el("span","w","klubový / oddílový závod?"));
+ const seen=new Set();r.t.forEach(t=>{const n=t[1]||t[0];if(!seen.has(n)){seen.add(n);ch.append(el("span",r.pr?0:"gs",(r.pr?"":"~ ")+n))}});
+ if(r.lat!=null){const x=wxFor(r),c2=el("span","wxc",EMO[x.m]+" "+x.hi+"\u00b0 / "+x.lo+"\u00b0"+(x.kind==="fc"?"":" typ."));c2.title=x.note;ch.append(c2,el("span","wxc","~"+DIST(r)+" km od \u00dast\u00ed"))}
+ bd.append(ch);if(r.ds)bd.append(el("div","rs","Disciplíny dle propozic: "+r.ds));const fk=r.d+"|"+r.n,st=el("button","star"+(FAV.has(fk)?" on":""),"\u2605");st.type="button";st.title="Moje z\u00e1vody";st.onclick=e=>{e.preventDefault();e.stopPropagation();toggleFav(r,st)};w.append(box,bd,st,el("div","ar","\u2192"));watch(w);return w}
+/* mapa */
+const OUT=[[12.13,50.36],[12.14,50.32],[12.12,50.29],[12.21,50.23],[12.21,50.15],[12.28,50.09],[12.31,50.09],[12.4,50.03],[12.46,50.02],[12.46,49.98],[12.53,49.95],[12.53,49.92],[12.44,49.83],[12.39,49.8],[12.42,49.75],[12.5,49.71],[12.5,49.68],[12.59,49.55],[12.62,49.47],[12.7,49.43],[12.72,49.4],[12.76,49.37],[12.92,49.36],[12.99,49.32],[12.99,49.3],[13.07,49.24],[13.13,49.17],[13.18,49.13],[13.25,49.13],[13.34,49.07],[13.37,48.99],[13.42,48.96],[13.45,48.96],[13.47,48.98],[13.52,48.98],[13.63,48.88],[13.7,48.88],[13.77,48.78],[13.79,48.78],[13.9,48.72],[13.98,48.69],[13.96,48.64],[14.05,48.59],[14.23,48.59],[14.28,48.56],[14.34,48.59],[14.36,48.59],[14.41,48.64],[14.49,48.61],[14.56,48.62],[14.64,48.58],[14.68,48.61],[14.68,48.69],[14.76,48.73],[14.76,48.77],[14.94,48.77],[14.92,48.82],[14.96,48.91],[14.94,48.98],[14.96,49.01],[15.11,48.99],[15.13,48.95],[15.24,48.96],[15.25,48.97],[15.35,48.97],[15.45,48.94],[15.48,48.91],[15.62,48.88],[15.7,48.85],[15.81,48.87],[15.92,48.83],[15.94,48.8],[16.08,48.74],[16.24,48.74],[16.31,48.73],[16.37,48.73],[16.45,48.81],[16.54,48.81],[16.57,48.79],[16.64,48.78],[16.68,48.73],[16.75,48.73],[16.76,48.72],[16.9,48.72],[16.93,48.63],[16.95,48.63],[17.03,48.76],[17.1,48.82],[17.2,48.88],[17.25,48.88],[17.38,48.83],[17.42,48.83],[17.44,48.85],[17.58,48.84],[17.62,48.87],[17.66,48.87],[17.73,48.89],[17.8,48.95],[17.91,48.96],[17.92,49.03],[17.95,49.05],[18.04,49.05],[18.12,49.1],[18.12,49.18],[18.15,49.22],[18.15,49.28],[18.18,49.31],[18.33,49.36],[18.37,49.36],[18.41,49.42],[18.46,49.44],[18.56,49.55],[18.74,49.53],[18.82,49.55],[18.85,49.58],[18.79,49.71],[18.76,49.73],[18.7,49.72],[18.67,49.75],[18.61,49.76],[18.59,49.79],[18.6,49.89],[18.55,49.92],[18.55,49.94],[18.52,49.96],[18.45,49.94],[18.37,49.98],[18.26,49.97],[18.15,50.03],[18.07,50.03],[18.03,50.08],[17.97,50.09],[17.96,50.03],[17.84,50.0],[17.73,50.06],[17.73,50.08],[17.66,50.14],[17.59,50.14],[17.57,50.18],[17.72,50.23],[17.69,50.27],[17.7,50.31],[17.65,50.35],[17.59,50.29],[17.39,50.28],[17.36,50.29],[17.31,50.29],[17.28,50.34],[17.2,50.35],[17.14,50.4],[17.08,50.39],[17.03,50.42],[16.84,50.45],[16.82,50.43],[16.82,50.41],[16.87,50.37],[16.9,50.32],[16.97,50.29],[16.97,50.26],[16.84,50.21],[16.78,50.2],[16.68,50.11],[16.63,50.11],[16.53,50.16],[16.53,50.21],[16.44,50.28],[16.44,50.29],[16.39,50.32],[16.35,50.32],[16.31,50.37],[16.24,50.37],[16.18,50.42],[16.19,50.45],[16.23,50.48],[16.35,50.51],[16.37,50.56],[16.39,50.58],[16.39,50.59],[16.29,50.66],[16.19,50.66],[16.16,50.63],[16.08,50.65],[15.99,50.64],[15.93,50.69],[15.84,50.68],[15.77,50.75],[15.73,50.73],[15.69,50.73],[15.6,50.76],[15.5,50.77],[15.44,50.8],[15.36,50.79],[15.35,50.82],[15.25,50.89],[15.26,50.95],[15.22,50.99],[15.17,50.99],[15.14,51.02],[15.11,51.0],[15.01,51.02],[14.96,50.99],[15.01,50.96],[14.96,50.86],[14.83,50.87],[14.77,50.82],[14.71,50.82],[14.62,50.86],[14.62,50.89],[14.65,50.92],[14.6,50.94],[14.6,50.99],[14.57,51.01],[14.53,51.01],[14.51,51.03],[14.41,51.02],[14.36,51.05],[14.31,51.05],[14.26,51.0],[14.31,50.98],[14.35,50.94],[14.39,50.93],[14.38,50.9],[14.26,50.89],[14.21,50.86],[14.07,50.81],[13.98,50.82],[13.92,50.8],[13.9,50.76],[13.85,50.73],[13.78,50.74],[13.56,50.73],[13.52,50.64],[13.45,50.63],[13.4,50.66],[13.37,50.63],[13.34,50.63],[13.32,50.6],[13.28,50.61],[13.23,50.58],[13.21,50.53],[13.06,50.53],[13.03,50.51],[13.03,50.47],[12.98,50.43],[12.95,50.43],[12.85,50.49],[12.78,50.47],[12.73,50.43],[12.65,50.44],[12.54,50.43],[12.42,50.36],[12.42,50.34],[12.36,50.3],[12.34,50.22],[12.29,50.23],[12.28,50.3],[12.24,50.31],[12.19,50.36]];
+const MX=lon=>14+(lon-12)*.645*150,MY=lat=>14+(51.1-lat)*150;
+const KPOLY={"STC":[45,[[15.06,50.55],[14.96,50.59],[14.91,50.59],[14.81,50.54],[14.76,50.54],[14.66,50.48],[14.47,50.5],[14.46,50.45],[14.38,50.42],[14.36,50.36],[14.31,50.34],[14.0,50.34],[13.87,50.26],[13.77,50.25],[13.74,50.23],[13.66,50.23],[13.6,50.21],[13.52,50.2],[13.48,50.17],[13.48,50.13],[13.41,50.1],[13.41,50.06],[13.48,50.06],[13.57,50.01],[13.66,50.0],[13.82,49.92],[13.78,49.87],[13.78,49.76],[13.71,49.73],[13.67,49.69],[13.67,49.65],[13.72,49.62],[13.74,49.53],[13.9,49.52],[13.97,49.55],[14.17,49.55],[14.2,49.56],[14.26,49.56],[14.28,49.55],[14.54,49.54],[14.61,49.58],[14.69,49.58],[14.72,49.61],[14.76,49.61],[14.88,49.55],[14.96,49.6],[15.09,49.6],[15.13,49.58],[15.2,49.62],[15.2,49.65],[15.15,49.68],[15.15,49.71],[15.22,49.76],[15.39,49.8],[15.4,49.83],[15.47,49.86],[15.5,49.94],[15.41,50.0],[15.35,50.03],[15.35,50.06],[15.39,50.08],[15.39,50.12],[15.35,50.16],[15.33,50.28],[15.2,50.28],[15.17,50.32],[15.1,50.35],[15.1,50.51]]],"JHC":[265,[[14.76,49.62],[14.72,49.62],[14.68,49.58],[14.6,49.58],[14.54,49.55],[14.3,49.55],[14.27,49.56],[14.12,49.55],[13.98,49.56],[13.9,49.53],[13.72,49.53],[13.72,49.36],[13.67,49.32],[13.63,49.18],[13.53,49.15],[13.53,49.08],[13.48,49.03],[13.47,48.96],[13.52,48.96],[13.62,48.88],[13.68,48.87],[13.72,48.82],[13.72,48.79],[13.94,48.69],[13.94,48.63],[14.04,48.59],[14.21,48.58],[14.3,48.55],[14.41,48.61],[14.56,48.6],[14.65,48.57],[14.69,48.6],[14.71,48.69],[14.77,48.73],[14.77,48.76],[14.95,48.76],[14.94,48.81],[14.98,48.9],[14.98,49.0],[15.09,48.99],[15.13,48.96],[15.32,48.97],[15.4,48.94],[15.52,48.94],[15.5,49.02],[15.55,49.07],[15.55,49.11],[15.52,49.13],[15.39,49.13],[15.33,49.16],[15.3,49.21],[15.13,49.23],[15.03,49.29],[14.95,49.29],[14.9,49.33],[14.87,49.39],[14.9,49.44],[14.9,49.55]]],"PLK":[205,[[12.5,49.96],[12.5,49.92],[12.43,49.84],[12.38,49.81],[12.38,49.77],[12.4,49.74],[12.49,49.7],[12.49,49.67],[12.58,49.55],[12.61,49.46],[12.69,49.42],[12.7,49.39],[12.74,49.36],[12.84,49.34],[12.91,49.35],[12.98,49.31],[13.11,49.16],[13.17,49.12],[13.23,49.12],[13.33,49.06],[13.34,48.99],[13.41,48.96],[13.47,48.96],[13.49,49.02],[13.55,49.06],[13.55,49.13],[13.64,49.17],[13.68,49.3],[13.74,49.34],[13.72,49.63],[13.67,49.66],[13.68,49.7],[13.78,49.75],[13.78,49.86],[13.82,49.89],[13.81,49.94],[13.67,50.0],[13.59,50.01],[13.52,50.05],[13.42,50.06],[13.41,50.1],[13.28,50.11],[13.19,50.04],[13.06,50.05],[13.0,50.03],[12.91,49.96],[12.74,49.97],[12.66,49.94],[12.55,49.94]]],"KVK":[12,[[13.23,50.37],[13.14,50.37],[13.11,50.4],[12.84,50.5],[12.77,50.48],[12.72,50.44],[12.63,50.45],[12.53,50.43],[12.4,50.36],[12.34,50.29],[12.25,50.32],[12.2,50.37],[12.12,50.37],[12.12,50.32],[12.08,50.29],[12.2,50.22],[12.19,50.16],[12.25,50.09],[12.39,50.02],[12.42,50.02],[12.44,50.0],[12.44,49.97],[12.53,49.93],[12.69,49.93],[12.77,49.96],[12.93,49.95],[13.03,50.02],[13.08,50.04],[13.22,50.02],[13.29,50.09],[13.33,50.1],[13.33,50.18],[13.28,50.2],[13.23,50.28]]],"ULK":[160,[[14.58,51.01],[14.51,51.03],[14.42,51.03],[14.38,51.06],[14.3,51.06],[14.26,51.03],[14.24,50.99],[14.31,50.96],[14.34,50.93],[14.32,50.9],[14.24,50.9],[14.2,50.87],[14.12,50.84],[13.97,50.83],[13.9,50.8],[13.89,50.77],[13.85,50.75],[13.67,50.75],[13.63,50.73],[13.55,50.73],[13.52,50.72],[13.51,50.65],[13.45,50.65],[13.38,50.67],[13.36,50.64],[13.26,50.62],[13.22,50.59],[13.19,50.54],[13.04,50.54],[13.02,50.52],[13.02,50.48],[12.96,50.44],[12.96,50.43],[13.08,50.39],[13.11,50.36],[13.22,50.36],[13.22,50.26],[13.26,50.18],[13.32,50.16],[13.32,50.1],[13.41,50.09],[13.47,50.11],[13.48,50.16],[13.53,50.2],[13.62,50.21],[13.67,50.23],[13.75,50.23],[13.78,50.25],[13.89,50.26],[14.01,50.34],[14.21,50.33],[14.32,50.34],[14.36,50.36],[14.38,50.41],[14.46,50.44],[14.47,50.48],[14.46,50.56],[14.39,50.6],[14.36,50.67],[14.46,50.79],[14.54,50.8],[14.62,50.84],[14.62,50.92],[14.6,50.94]]],"LBK":[265,[[14.41,51.04],[14.41,51.02],[14.49,51.02],[14.58,50.98],[14.58,50.92],[14.61,50.9],[14.61,50.86],[14.53,50.81],[14.46,50.81],[14.35,50.69],[14.35,50.62],[14.43,50.55],[14.46,50.5],[14.68,50.48],[14.77,50.54],[14.83,50.54],[14.92,50.59],[14.98,50.58],[15.1,50.51],[15.18,50.49],[15.24,50.51],[15.41,50.49],[15.45,50.51],[15.58,50.51],[15.54,50.74],[15.62,50.75],[15.65,50.73],[15.7,50.73],[15.62,50.77],[15.51,50.78],[15.45,50.8],[15.39,50.8],[15.28,50.88],[15.28,50.96],[15.24,51.0],[15.18,51.0],[15.15,51.02],[14.99,51.02],[14.95,51.0],[14.95,50.97],[14.98,50.96],[14.96,50.88],[14.81,50.88],[14.76,50.83],[14.72,50.83],[14.64,50.87],[14.66,50.93],[14.61,50.95],[14.61,51.0],[14.58,51.02],[14.54,51.02],[14.5,51.05]]],"HKK":[12,[[15.1,50.51],[15.1,50.34],[15.14,50.33],[15.18,50.28],[15.33,50.27],[15.33,50.15],[15.39,50.11],[15.35,50.06],[15.35,50.02],[15.48,49.95],[15.5,49.92],[15.59,49.9],[15.66,49.9],[15.67,49.99],[15.74,50.04],[15.77,50.04],[15.85,50.15],[15.93,50.15],[15.99,50.11],[16.14,50.05],[16.29,50.05],[16.38,50.12],[16.45,50.14],[16.46,50.15],[16.52,50.15],[16.61,50.11],[16.69,50.11],[16.88,50.22],[16.98,50.24],[16.98,50.28],[16.9,50.34],[16.86,50.42],[16.97,50.43],[17.09,50.4],[17.05,50.43],[16.91,50.44],[16.84,50.47],[16.8,50.44],[16.8,50.4],[16.86,50.36],[16.88,50.31],[16.95,50.28],[16.95,50.27],[16.83,50.21],[16.76,50.21],[16.68,50.13],[16.64,50.12],[16.54,50.17],[16.54,50.21],[16.45,50.28],[16.45,50.3],[16.41,50.33],[16.37,50.33],[16.33,50.38],[16.26,50.38],[16.2,50.43],[16.24,50.47],[16.31,50.48],[16.37,50.51],[16.41,50.57],[16.41,50.6],[16.3,50.67],[16.19,50.68],[16.15,50.65],[16.0,50.65],[15.94,50.7],[15.84,50.7],[15.78,50.76],[15.67,50.74],[15.65,50.76],[15.52,50.76],[15.55,50.61],[15.54,50.52],[15.43,50.53],[15.4,50.51],[15.33,50.52],[15.2,50.51]]],"PAK":[205,[[15.47,49.91],[15.45,49.84],[15.56,49.8],[15.65,49.8],[15.86,49.69],[15.92,49.69],[16.0,49.71],[16.2,49.65],[16.23,49.62],[16.35,49.58],[16.48,49.59],[16.54,49.62],[16.69,49.62],[16.74,49.59],[16.79,49.61],[16.82,49.73],[16.75,49.8],[16.71,49.99],[16.78,50.04],[16.78,50.15],[16.72,50.15],[16.67,50.12],[16.64,50.12],[16.53,50.17],[16.49,50.17],[16.35,50.13],[16.26,50.06],[16.16,50.06],[16.01,50.12],[15.96,50.16],[15.82,50.17],[15.82,50.14],[15.75,50.06],[15.66,50.01],[15.65,49.92],[15.5,49.92]]],"VYS":[12,[[14.88,49.56],[14.88,49.46],[14.86,49.42],[14.88,49.31],[14.92,49.28],[15.01,49.28],[15.1,49.22],[15.28,49.2],[15.32,49.14],[15.36,49.12],[15.5,49.12],[15.52,49.1],[15.52,49.08],[15.47,49.03],[15.47,48.99],[15.51,48.94],[15.73,48.96],[15.81,49.01],[15.9,49.03],[16.11,49.03],[16.22,49.09],[16.22,49.15],[16.24,49.19],[16.24,49.34],[16.22,49.36],[16.22,49.39],[16.35,49.47],[16.38,49.51],[16.37,49.6],[16.26,49.63],[16.23,49.66],[16.01,49.73],[15.96,49.73],[15.92,49.7],[15.88,49.7],[15.67,49.81],[15.59,49.81],[15.5,49.85],[15.43,49.85],[15.35,49.78],[15.21,49.76],[15.15,49.72],[15.18,49.62],[15.14,49.6],[14.95,49.6]]],"JHM":[160,[[17.81,48.94],[17.77,48.94],[17.72,48.89],[17.66,48.88],[17.63,48.92],[17.53,48.98],[17.43,48.98],[17.27,49.04],[17.17,49.11],[17.13,49.35],[16.99,49.43],[16.98,49.48],[16.88,49.49],[16.82,49.47],[16.76,49.55],[16.76,49.6],[16.72,49.62],[16.61,49.63],[16.35,49.59],[16.34,49.48],[16.2,49.4],[16.2,49.34],[16.23,49.33],[16.2,49.1],[16.08,49.04],[15.9,49.05],[15.78,49.02],[15.7,48.96],[15.56,48.95],[15.43,48.95],[15.35,48.98],[15.15,48.97],[15.11,49.0],[15.05,49.0],[15.02,49.02],[14.95,49.02],[14.94,48.97],[14.98,49.0],[15.1,48.98],[15.11,48.94],[15.33,48.96],[15.44,48.93],[15.47,48.9],[15.6,48.88],[15.69,48.84],[15.8,48.86],[15.9,48.82],[15.93,48.79],[16.07,48.73],[16.23,48.73],[16.33,48.72],[16.38,48.73],[16.46,48.8],[16.63,48.77],[16.67,48.73],[16.74,48.73],[16.75,48.71],[16.88,48.71],[16.91,48.62],[16.98,48.63],[17.05,48.75],[17.21,48.87],[17.36,48.82],[17.59,48.83],[17.63,48.86],[17.74,48.88]]],"OLK":[45,[[16.84,50.43],[16.84,50.38],[16.88,50.32],[16.95,50.28],[16.95,50.25],[16.86,50.23],[16.76,50.18],[16.76,50.06],[16.68,50.0],[16.71,49.93],[16.71,49.84],[16.8,49.71],[16.74,49.55],[16.8,49.46],[16.95,49.47],[16.98,49.41],[17.12,49.33],[17.13,49.28],[17.28,49.3],[17.36,49.4],[17.5,49.4],[17.57,49.42],[17.58,49.49],[17.48,49.5],[17.4,49.53],[17.36,49.62],[17.46,49.68],[17.54,49.68],[17.58,49.7],[17.67,49.7],[17.66,49.77],[17.54,49.78],[17.44,49.86],[17.36,49.85],[17.33,49.87],[17.27,49.87],[17.21,49.85],[17.14,49.88],[17.14,50.03],[17.18,50.06],[17.2,50.13],[17.23,50.16],[17.36,50.23],[17.36,50.26],[17.4,50.28],[17.38,50.3],[17.32,50.3],[17.28,50.36],[17.21,50.36],[17.14,50.42],[17.08,50.41],[16.99,50.43]]],"ZLK":[12,[[18.57,49.55],[18.52,49.54],[18.52,49.51],[18.44,49.44],[18.4,49.44],[18.29,49.52],[18.1,49.55],[18.0,49.55],[17.96,49.56],[17.84,49.55],[17.72,49.49],[17.57,49.49],[17.55,49.44],[17.47,49.4],[17.33,49.4],[17.29,49.33],[17.25,49.31],[17.13,49.29],[17.12,49.23],[17.16,49.18],[17.14,49.1],[17.24,49.03],[17.27,49.03],[17.32,49.0],[17.4,48.97],[17.5,48.97],[17.62,48.9],[17.63,48.88],[17.72,48.88],[17.8,48.93],[17.92,48.95],[17.93,49.03],[17.96,49.04],[18.06,49.04],[18.14,49.09],[18.17,49.27],[18.21,49.31],[18.4,49.36],[18.42,49.41],[18.48,49.43]]],"MSK":[160,[[17.21,50.18],[17.17,50.12],[17.17,50.07],[17.13,50.05],[17.13,49.86],[17.18,49.84],[17.25,49.84],[17.28,49.85],[17.32,49.85],[17.35,49.83],[17.44,49.84],[17.51,49.77],[17.65,49.76],[17.63,49.71],[17.55,49.71],[17.51,49.69],[17.43,49.69],[17.33,49.62],[17.33,49.59],[17.38,49.56],[17.38,49.52],[17.54,49.48],[17.74,49.48],[17.87,49.55],[18.14,49.54],[18.26,49.51],[18.38,49.42],[18.44,49.42],[18.48,49.44],[18.55,49.53],[18.75,49.52],[18.87,49.57],[18.87,49.61],[18.83,49.62],[18.81,49.72],[18.78,49.74],[18.71,49.74],[18.63,49.77],[18.61,49.91],[18.56,49.92],[18.56,49.95],[18.53,49.97],[18.44,49.96],[18.38,49.99],[18.26,49.99],[18.17,50.04],[18.08,50.04],[18.02,50.1],[17.96,50.1],[17.93,50.04],[17.82,50.02],[17.74,50.06],[17.74,50.09],[17.67,50.14],[17.59,50.15],[17.62,50.19],[17.73,50.22],[17.7,50.28],[17.72,50.32],[17.69,50.35],[17.63,50.36],[17.58,50.3],[17.38,50.29],[17.35,50.28],[17.35,50.25]]],"PHA":[12,[[14.6,50.07],[14.58,50.11],[14.52,50.14],[14.43,50.16],[14.34,50.14],[14.28,50.11],[14.26,50.07],[14.28,50.03],[14.34,50.0],[14.43,49.98],[14.52,50.0],[14.58,50.03]]]};
+const KLAB={"STC":[14.9,49.97],"JHC":[14.3,49.08],"PLK":[13.14,49.65],"KVK":[12.73,50.21],"ULK":[13.79,50.52],"LBK":[15.13,50.73],"HKK":[15.86,50.39],"PAK":[16.38,49.84],"VYS":[15.62,49.43],"JHM":[16.68,49.09],"OLK":[17.08,49.65],"ZLK":[17.67,49.19],"MSK":[18.03,49.79]};
+const ROADS=[
+["D",[[14.42,50.08],[14.72,49.95],[14.69,49.78],[15.10,49.62],[15.36,49.54],[15.59,49.40],[16.02,49.36],[16.45,49.22],[16.65,49.15],[17.00,49.28],[17.30,49.40],[17.45,49.46],[17.58,49.53],[17.80,49.58],[18.05,49.63],[18.28,49.83]]],
+["D",[[14.42,50.08],[14.45,49.90],[14.55,49.60],[14.66,49.41],[14.50,49.15],[14.47,48.97]]],
+["D",[[14.42,50.08],[14.25,50.03],[13.75,49.86],[13.38,49.74]]],
+["D",[[14.42,50.08],[14.40,50.20],[14.20,50.45],[14.04,50.66]]],
+["D",[[14.42,50.08],[14.90,50.14],[15.40,50.14],[15.83,50.21]]],
+["R",[[14.42,50.08],[14.00,50.12],[13.40,50.17],[12.87,50.23]]],
+["R",[[14.42,50.08],[14.70,50.18],[14.90,50.41],[15.16,50.59],[15.06,50.77]]],
+["R",[[14.42,50.08],[14.85,50.03],[15.30,50.01],[15.78,50.03]]],
+["R",[[17.00,49.28],[17.11,49.47],[17.25,49.59]]],
+["R",[[17.00,49.28],[17.39,49.30],[17.67,49.22]]]];
+const TAGS=[];
+const HILLS=[[15.55,50.72],[15.70,50.70],[13.40,49.10],[13.65,49.00],[13.90,48.95],[13.00,50.42],[13.25,50.46],[17.15,50.10],[17.30,50.05],[18.45,49.55],[18.55,49.50],[16.40,50.25]];
+const CITY=[["Praha",14.42,50.08],["Brno",16.61,49.20],["Ostrava",18.29,49.83],["Plzeň",13.38,49.74],["Ústí n. L.",14.04,50.66],["Liberec",15.06,50.77],["Hradec Králové",15.83,50.21],["Pardubice",15.78,50.03],["Olomouc",17.25,49.59],["Č. Budějovice",14.47,48.97],["Karlovy Vary",12.87,50.23],["Jihlava",15.59,49.40],["Zlín",17.67,49.22]];
+const KMR=`Praha|50.075|14.437|PHA|1
+Kladno|50.147|14.103|STC|0
+Beroun|49.964|14.072|STC|0
+Příbram|49.690|14.010|STC|0
+Rakovník|50.103|13.734|STC|0
+Mělník|50.350|14.474|STC|0
+Mladá Boleslav|50.412|14.906|STC|0
+Nymburk|50.186|15.042|STC|0
+Kolín|50.028|15.200|STC|0
+Kutná Hora|49.948|15.268|STC|0
+Benešov|49.781|14.687|STC|0
+České Budějovice|48.975|14.474|JHC|1
+Český Krumlov|48.811|14.315|JHC|0
+Jindřichův Hradec|49.144|15.003|JHC|0
+Písek|49.309|14.147|JHC|0
+Prachatice|49.012|13.998|JHC|0
+Strakonice|49.261|13.902|JHC|0
+Tábor|49.414|14.657|JHC|0
+Plzeň|49.748|13.378|PLK|1
+Domažlice|49.440|12.929|PLK|0
+Klatovy|49.396|13.295|PLK|0
+Rokycany|49.743|13.594|PLK|0
+Tachov|49.796|12.634|PLK|0
+Karlovy Vary|50.232|12.872|KVK|1
+Cheb|50.080|12.374|KVK|0
+Sokolov|50.181|12.640|KVK|0
+Ústí n. L.|50.661|14.032|ULK|1
+Děčín|50.772|14.212|ULK|0
+Chomutov|50.460|13.418|ULK|0
+Litoměřice|50.534|14.131|ULK|0
+Louny|50.357|13.797|ULK|0
+Most|50.503|13.636|ULK|0
+Teplice|50.640|13.824|ULK|0
+Liberec|50.771|15.058|LBK|1
+Česká Lípa|50.686|14.537|LBK|0
+Jablonec n. N.|50.724|15.171|LBK|0
+Semily|50.603|15.335|LBK|0
+Hradec Králové|50.210|15.832|HKK|1
+Jičín|50.437|15.351|HKK|0
+Náchod|50.416|16.163|HKK|0
+Rychnov n. K.|50.163|16.277|HKK|0
+Trutnov|50.561|15.913|HKK|0
+Pardubice|50.034|15.776|PAK|1
+Chrudim|49.951|15.795|PAK|0
+Svitavy|49.756|16.468|PAK|0
+Ústí n. O.|49.974|16.394|PAK|0
+Jihlava|49.396|15.590|VYS|1
+Havlíčkův Brod|49.607|15.580|VYS|0
+Pelhřimov|49.431|15.223|VYS|0
+Třebíč|49.215|15.879|VYS|0
+Žďár n. S.|49.563|15.939|VYS|0
+Brno|49.195|16.608|JHM|1
+Blansko|49.365|16.645|JHM|0
+Břeclav|48.759|16.882|JHM|0
+Hodonín|48.849|17.133|JHM|0
+Vyškov|49.277|16.999|JHM|0
+Znojmo|48.856|16.049|JHM|0
+Olomouc|49.594|17.251|OLK|1
+Jeseník|50.228|17.205|OLK|0
+Prostějov|49.472|17.112|OLK|0
+Přerov|49.455|17.451|OLK|0
+Šumperk|49.966|16.971|OLK|0
+Zlín|49.226|17.666|ZLK|1
+Kroměříž|49.299|17.393|ZLK|0
+Uherské Hradiště|49.069|17.460|ZLK|0
+Vsetín|49.339|17.996|ZLK|0
+Ostrava|49.835|18.292|MSK|1
+Bruntál|49.988|17.464|MSK|0
+Frýdek-Místek|49.685|18.349|MSK|0
+Karviná|49.854|18.542|MSK|0
+Nový Jičín|49.594|18.011|MSK|0
+Opava|49.938|17.904|MSK|0`;
+const KM=KMR.split("\n").map(l=>{const p=l.split("|");return[p[0],+p[1],+p[2],p[3],+p[4]]});
+const KOFF={KVK:[2,26],LBK:[10,30],MSK:[28,52],ZLK:[-2,30],STC:[0,28],VYS:[-8,-22]};
+const SXY=p=>MX(p[0]).toFixed(1)+" "+MY(p[1]).toFixed(1);
+const pth=a=>"M"+a.map(SXY).join("L")+"Z";
+(function(){const od=pth(OUT);
+ let g='<defs><clipPath id="cc"><path d="'+od+'"/></clipPath><linearGradient id="lt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1b2060" stop-opacity=".22"/></linearGradient></defs>';
+ g+='<path class="shd" d="'+od+'" transform="translate(0 9)"/>';
+ g+='<g clip-path="url(#cc)">';Object.keys(KPOLY).forEach((k,i)=>{g+='<path class="kr" data-k="'+k+'" style="--h:'+KPOLY[k][0]+';--i:'+i+'" d="'+pth(KPOLY[k][1])+'"><title>'+KR[k]+(k==="PHA"?"":" kraj")+'</title></path>'});g+='</g>';
+ g+='<path d="'+od+'" fill="url(#lt)" pointer-events="none"/>';
+ const smooth=pts=>{const p=pts.map(q=>[MX(q[0]),MY(q[1])]);let d="M"+p[0][0].toFixed(1)+" "+p[0][1].toFixed(1);for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+="C"+(b[0]+(c[0]-a[0])/6).toFixed(1)+" "+(b[1]+(c[1]-a[1])/6).toFixed(1)+" "+(c[0]-(e[0]-b[0])/6).toFixed(1)+" "+(c[1]-(e[1]-b[1])/6).toFixed(1)+" "+c[0].toFixed(1)+" "+c[1].toFixed(1)}return d};
+ ROADS.forEach(r=>{const d=smooth(r[1]);g+='<path class="rdc" pathLength="1" d="'+d+'"/><path class="rd '+r[0]+'" pathLength="1" d="'+d+'"/>'});
+ TAGS.forEach(t=>{const x=MX(t[1]),y=MY(t[2]);g+='<g class="rt2" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><rect x="-11" y="-6" width="22" height="12" rx="3" class="tg '+t[3]+'"/><text y="3" text-anchor="middle">'+t[0]+'</text></g>'});
+ HILLS.forEach(h=>{const x=MX(h[0]),y=MY(h[1]);g+='<path class="hill" d="M'+x.toFixed(1)+" "+(y-7).toFixed(1)+"L"+(x+7).toFixed(1)+" "+(y+4).toFixed(1)+"L"+(x-7).toFixed(1)+" "+(y+4).toFixed(1)+'Z"/>'});
+ g+='<path class="cz" pathLength="1" d="'+od+'"/>';
+ Object.keys(KLAB).forEach(k=>{g+='<text class="kl" data-k="'+k+'" x="'+(MX(KLAB[k][0])+(KOFF[k]||[0,0])[0]).toFixed(1)+'" y="'+(MY(KLAB[k][1])+(KOFF[k]||[0,0])[1]).toFixed(1)+'">'+KR[k].replace("Hlavní město ","").replace("Moravskoslezský","Moravskoslez.")+'</text>'});
+ KM.forEach(c=>{const x=MX(c[2]).toFixed(1),y=MY(c[1]).toFixed(1);g+='<g class="cm '+(c[4]?'kj':'ok')+'" data-x="'+x+'" data-y="'+y+'"><circle cx="'+x+'" cy="'+y+'" r="3.4"/><text x="'+(+x+7)+'" y="'+(+y+4)+'">'+c[0]+'</text></g>'});
+ $("map").innerHTML=g;
+ document.querySelectorAll(".kr").forEach(p=>p.onclick=e=>{e.stopPropagation();const k=p.dataset.k;if(!zk)zoomTo(k);else if(k!==zk)zoomTo(null)})})();
+let zk=null,vb={x:0,y:0,w:700,h:420},ztm=0;
+function placePins(){
+ const W=$("mapw"),mw=W?W.clientWidth:0,mh=W?W.clientHeight:0,pts=[];
+ document.querySelectorAll(".pin").forEach(p=>{const l=(p._x-vb.x)/vb.w*100,t=(p._y-vb.y)/vb.h*100,vis=!(l<-3||l>103||t<-3||t>108);p.style.display=vis?"":"none";pts.push({p,l,t,x:l/100*mw,y:t/100*mh,vis,kp:p.classList.contains("kp")})});
+ /* dotykové displeje: piny se rozeženou, aby se nepřekrývaly (špatně by se trefovaly) a nevyčnívaly z mapy */
+ if(mw&&window.matchMedia&&matchMedia("(hover:none)").matches){
+  const V=pts.filter(q=>q.vis);
+  const sc=mw<340?.88:1;
+  for(let it=0;it<40;it++){let mv=false;
+   for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j],D=((a.kp||b.kp)?44:36)*sc;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+    if(d<D){if(d<.5){const g=(i*7+j*3)*2.4;dx=Math.cos(g);dy=Math.sin(g);d=1}const k=(D-d)/2/d;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k;mv=true}}
+   V.forEach(q=>{const hw=(q.kp?26:22)*sc,ht=(q.kp?54:46)*sc;q.x=Math.max(hw,Math.min(mw-hw,q.x));q.y=Math.max(ht,Math.min(mh-4,q.y))});
+   if(!mv)break}
+  V.forEach(q=>{q.l=q.x/mw*100;q.t=q.y/mh*100})}
+ pts.forEach(q=>{q.p.style.left=q.l+"%";q.p.style.top=q.t+"%"})}
+addEventListener("resize",()=>{try{placePins()}catch(e){}});
+function setVB(v){vb=v;const m=$("map");m.setAttribute("viewBox",v.x.toFixed(1)+" "+v.y.toFixed(1)+" "+v.w.toFixed(1)+" "+v.h.toFixed(1));m.style.setProperty("--z",(700/v.w).toFixed(3));placePins()}
+function visCities(){document.querySelectorAll(".cm").forEach(c=>{const x=+c.dataset.x,y=+c.dataset.y;c.classList.toggle("vis",x>vb.x+6&&x<vb.x+vb.w-6&&y>vb.y+6&&y<vb.y+vb.h-6)})}
+function zbarUpdate(){const Z=$("zbar");Z.replaceChildren();if(!zk)return;
+ const b=el("button","zb g","← Celá ČR");b.type="button";b.onclick=()=>zoomTo(null);
+ const f=el("button","zb",RSK.has(zk)?"✖ Odebrat z filtru":"➕ Přidat kraj do filtru");f.type="button";
+ f.onclick=()=>{if(RSK.has(zk)){RSK.delete(zk);[...RSO].forEach(o=>{if(O2K[o]===zk)RSO.delete(o)})}else RSK.add(zk);rpanel();render();zbarUpdate()};
+ Z.append(el("span",0,"🔎 Detail: "+KR[zk]+(zk==="PHA"?"":" kraj")),b,f)}
+function zoomTo(k){closePop();zk=k;let to={x:0,y:0,w:700,h:420};
+ if(k){const p=KPOLY[k][1].map(q=>[MX(q[0]),MY(q[1])]),xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const w=Math.max((x1-x0)*1.25,(y1-y0)*1.25*700/420,170);to={w:w,h:w*420/700,x:(x0+x1)/2-w/2,y:(y0+y1)/2-w*420/700/2}}
+ $("map").classList.toggle("zoomed",!!k);
+ document.querySelectorAll(".kr").forEach(e=>e.classList.toggle("zsel",!!k&&e.dataset.k===k));
+ document.querySelectorAll(".kl").forEach(e=>e.classList.toggle("sel",!!k&&e.dataset.k===k));
+ const f=Object.assign({},vb),t0=performance.now();cancelAnimationFrame(ztm);
+ (function st(t){const q=Math.min(1,(t-t0)/800),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;setVB({x:f.x+(to.x-f.x)*e,y:f.y+(to.y-f.y)*e,w:f.w+(to.w-f.w)*e,h:f.h+(to.h-f.h)*e});if(q<.15||q===1)visCities();if(q<1)ztm=requestAnimationFrame(st)})(t0);
+ zbarUpdate();renderMap()}
+$("mapw").addEventListener("click",e=>{if(!zk)return;if(e.target.closest(".pin,#fpop"))return;const k=e.target.closest(".kr");if(k&&k.dataset.k===zk)return;zoomTo(null)});
+$("mapw").addEventListener("click",e=>{if(!e.target.closest(".pin,#fpop"))closePop()});
+$("pb").onclick=()=>{const o=$("popw").classList.toggle("open");$("pb").setAttribute("aria-expanded",o)};
+let md="";
+function closePop(){$("fpop").classList.remove("show");$("pbt").textContent="Detail závodů pod mapou";const P=$("pop");P.classList.add("empty");P.replaceChildren(el("div","pph","Klikni na pin v mapě, tady se ukážou závody, počasí a odkazy na propozice."));document.querySelectorAll(".pin.on").forEach(p=>p.classList.remove("on"))}
+
+function fillPop(P,grp){P.replaceChildren();const x=el("button","x","×");x.onclick=closePop;P.append(x,el("h4",0,"📍 "+grp.p),el("div","sub",KR[grp.k]+" kraj · okres "+grp.o+" · ~"+DIST(grp.ev[0])+" km od Ústí"));wxBlock(grp.ev[0]).forEach(n=>P.append(n));
+ grp.ev.forEach(r=>{const d=el("div","ev");d.append(el("b",0,r.n),el("div","pl2","📍 "+r.p+(r.v?" – "+r.v:"")+" · "+new Date(r.d).toLocaleDateString("cs-CZ")));const ch=el("div","tags");r.c.forEach(c=>ch.append(el("span",r.pr?0:"gs",(r.pr?"":"~ ")+CATS[c])));if(!r.c.length)ch.append(el("span","w","kategorie neuvedeny – ověř v propozicích"));if(r.pr)ch.prepend(el("span","prz","✓ z propozic"));if(r.cl)ch.prepend(el("span","w","klubový / oddílový závod?"));const seen=new Set();r.t.forEach(t=>{const n=t[1]||t[0];if(!seen.has(n)){seen.add(n);ch.append(el("span",r.pr?0:"gs",(r.pr?"":"~ ")+n))}});d.append(ch);
+  const a=el("a",0,"Otevřít propozice →");a.href=r.id?"https://online.atletika.cz/Propozice/propozice/"+r.id:"https://online.atletika.cz/kalendar";a.target="_blank";a.rel="noopener";d.append(a);P.append(d)});
+ const q=encodeURIComponent(grp.p+", Česko"),lk=el("div","lk");
+ [["🗺 Mapy.cz","https://mapy.cz/zakladni?q="+encodeURIComponent(grp.p)],["OpenStreetMap","https://www.openstreetmap.org/search?query="+q],["🚗 Trasa z Ústí","https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent("Ústí nad Labem")+"&destination="+q+"&travelmode=driving"]].forEach(l=>{const a=el("a",0,l[0]);a.href=l[1];a.target="_blank";a.rel="noopener";lk.append(a)});P.append(lk);}
+function openPop(grp,pin){closePop();pin.classList.add("on");const M=$("mapw"),W2=M.clientWidth,H2=M.clientHeight,px=(MX(grp.lon)-vb.x)/vb.w*W2,py=(MY(grp.lat)-vb.y)/vb.h*H2;
+ const F=$("fpop"),P=$("pop");fillPop(F,grp);fillPop(P,grp);P.classList.remove("empty");$("pbt").textContent="Detail: "+grp.p+" ("+grp.ev.length+" "+(grp.ev.length===1?"závod":grp.ev.length<5?"závody":"závodů")+")";
+ if(window.matchMedia&&matchMedia("(hover:none)").matches&&W2<520){$("popw").classList.add("open");$("pb").setAttribute("aria-expanded","true");setTimeout(()=>{try{$("popw").scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}},80);return}   /* telefon: detail pod mapou, plovoucí okno se na malou mapu nevejde */
+ const pw=Math.min(320,W2*.86),below=py<H2*.5,sp=below?H2-py-24:py-52;
+ F.style.left=Math.max(8,Math.min(W2-pw-8,px-pw/2))+"px";F.style.maxHeight=Math.max(170,sp)+"px";
+ if(below){F.style.top=(py+12)+"px";F.style.bottom="auto"}else{F.style.bottom=(H2-py+44)+"px";F.style.top="auto"}
+ F.classList.add("show");F.scrollTop=0}
+function renderMap(){
+ const today=isoNow(),all=getRs(false).filter(r=>!zk||r.k===zk),days={};all.forEach(r=>days[r.d]=(days[r.d]||0)+1);const ds=Object.keys(days).sort();
+ document.querySelectorAll(".kr").forEach(p=>p.classList.toggle("dim",RSK.size>0&&!RSK.has(p.dataset.k)&&p.dataset.k!=="PHA"||RSK.size>0&&p.dataset.k==="PHA"&&!RSK.has("PHA")));closePop();const D=$("mday"),PN=$("pins"),L=$("mlist"),sl=D.scrollLeft;D.replaceChildren();PN.replaceChildren();L.replaceChildren();
+ if(!ds.length){md="";$("mcnt").textContent="Žádné závody podle filtrů.";return}
+ if(!md||!days[md])md=ds.find(d=>d>=today)||ds[0];
+ ds.forEach(d=>{const t=new Date(d),b=el("button","dc"+(d===md?" on":""));b.type="button";b.append(t.toLocaleDateString("cs-CZ",{weekday:"short"}),el("b",0,t.getDate()+"."+(t.getMonth()+1)+"."),days[d]+" záv.");b.onclick=()=>{md=d;renderMap()};D.append(b)});
+ D.scrollLeft=sl;const on=D.querySelector(".on");if(on){const l=on.offsetLeft,r=l+on.offsetWidth;if(l<sl||r>sl+D.clientWidth)D.scrollLeft=Math.max(0,l-60)}
+ const ev=all.filter(r=>r.d===md),G={},nl=[];
+ ev.forEach(r=>{if(r.lat==null){nl.push(r);return}const k=r.lat+","+r.lon;(G[k]=G[k]||{p:r.p.replace(/^(Praha)-.*/,"$1"),k:r.k,o:r.o,lat:r.lat,lon:r.lon,ev:[]}).ev.push(r)});
+ const K={};if(!zk)ev.forEach(r=>{if(r.lat==null||!r.k||!KPOLY[r.k])return;(K[r.k]=K[r.k]||[]).push(r);r._kp=1});
+ Object.keys(K).forEach((k,i)=>{const l=KLAB[k]||[14.43,50.0],p=el("button","pin kp");p.type="button";p.style.setProperty("--i",i);p._x=MX(l[0]);p._y=MY(l[1])-7;p.append(el("i"),el("b",0,K[k].length));p.title=KR[k]+" – "+K[k].length+" závodů, klikni pro přiblížení";p.onclick=e=>{e.stopPropagation();zoomTo(k)};PN.append(p)});
+ Object.values(G).filter(g=>zk||!g.ev[0]._kp).forEach((g,i)=>{const p=el("button","pin");p.type="button";p.style.setProperty("--i",i);p._x=MX(g.lon);p._y=MY(g.lat);p.append(el("i"),el("b",0,g.ev.length>1?g.ev.length:"•"));p.title=g.p;p.onclick=e=>{e.stopPropagation();openPop(g,p)};PN.append(p)});
+ const c=$("mcnt");c.replaceChildren("Závodů v tento den: ",el("b",0,ev.length),nl.length?" (bez polohy na mapě: "+nl.length+")":"");
+ ev.forEach((r,i)=>L.append(mkRow(r,i,today)));placePins()}
+function fsum(){const B=$("fsum"),t=[],sv=i=>{const s=$(i);return s.value?s.options[s.selectedIndex].text:""};
+ if($("fp").value!=="all")t.push(sv("fp"));if(RSK.size||RSO.size)t.push($("rtxt").textContent);if($("fc").value)t.push(sv("fc"));
+ if($("fg").value)t.push($("fg").value+($("fs").value?" · "+$("fs").value:""));if($("fu").value==="0")t.push("bez neurčených");if($("fq").value)t.push("„"+$("fq").value+"“");if($("fm").value)t.push("jen moje");
+ B.replaceChildren(el("span","fsl","Filtr ze záložky Závody:"));(t.length?t:["bez filtru"]).forEach(x=>B.append(el("span","fsc",x)));
+ const e=el("button","fsb","✎ Upravit");e.type="button";e.onclick=()=>document.querySelector('#nav button[data-t="r"]').click();B.append(e);
+ if(t.length){const z=el("button","fsb","✕ Zrušit filtry");z.type="button";z.onclick=()=>{$("fp").value="all";$("fc").value="";$("fu").value="1";$("fq").value="";$("fm").value="";RSK.clear();RSO.clear();rpanel();$("fg").value="";$("fg").onchange()};B.append(z)}}
+function render(){
+ fsum();const today=isoNow(),rs=getRs(true);
+ const cn=$("cnt"),nb=el("b",0,lastN);cn.replaceChildren("Nalezeno ",nb," závodů");countTo(nb,rs.length);
+ const L=$("list");L.replaceChildren();rs.forEach((r,i)=>L.append(mkRow(r,i,today)));
+ if(!rs.length)L.append(el("div","src","Nic nevyhovuje filtru."));
+ renderMap()}
+["fp","fc","fs","fu","fq","fm"].forEach(i=>$(i).addEventListener("input",render));render();
+setMood(realMood);ready=true;play();moveHl();updStatus();refreshAll();
+
+/* ===== v25: admin / ladění (jen PC), PWA, automatická obnova dat ===== */
+let ADT="",ADIN=false;try{if(sessionStorage.getItem("dev")==="1")document.body.classList.add("dev")}catch(e){}try{ADIN=sessionStorage.getItem("adm")==="1"}catch(e){}
+const adPC=()=>matchMedia("(hover:hover) and (pointer:fine)").matches&&innerWidth>=900;
+function adBtn(){$("adb").classList.toggle("pc",adPC())}
+addEventListener("resize",adBtn);adBtn();
+const tkey=t=>t[0]+":"+(t[1]||"");
+async function adLogin(u,p){
+ try{const r=await fetch("api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({u,p})});
+  if(r.ok){ADT=(await r.json()).token||"";return true}if(r.status===401)return false}catch(e){}
+ return u==="admin"&&p==="admin"}
+$("adb").onclick=()=>{if(!adPC())return;if(ADIN)adOpen();else{$("ade").textContent="";$("adl").classList.add("open");$("adu").focus()}};
+$("adc").onclick=()=>$("adl").classList.remove("open");
+$("adf").onsubmit=async e=>{e.preventDefault();if(await adLogin($("adu").value.trim(),$("adw").value)){ADIN=true;try{sessionStorage.setItem("adm","1")}catch(x){}setDev(true);$("adl").classList.remove("open");$("adw").value="";adOpen()}else $("ade").textContent="Špatné jméno nebo heslo."};
+function setDev(on){document.body.classList.toggle("dev",on);try{sessionStorage.setItem("dev",on?"1":"")}catch(e){}if(!on)FPS(false);try{render()}catch(e){}}
+const _mk=mkRow;mkRow=function(r,i,t){const w=_mk(r,i,t);if(document.body.classList.contains("dev")){const d=el("div","dbgl","id "+(r.id||"–")+" · "+(r.pr?"propozice":"odhad")+(r.cl?" · klubový?":"")+" · kat "+r.c.join(",")+" · tagy "+(r.t.map(tkey).join(" | ")||"–")+" · tabulka: "+(r.ds||"–"));w.lastElementChild.append(d)}return w};
+let fpsOn=false,fpsId=0;function FPS(on){fpsOn=on;let b=$("fps");if(!on){cancelAnimationFrame(fpsId);if(b)b.remove();return}
+ if(!b){b=el("div");b.id="fps";document.body.append(b)}let n=0,t0=performance.now();const f=t=>{n++;if(t-t0>=1000){b.textContent=Math.round(n*1000/(t-t0))+" fps · částic "+document.querySelectorAll(".pd,.ps").length+" · pinů "+document.querySelectorAll(".pin").length;n=0;t0=t}fpsId=requestAnimationFrame(f)};fpsId=requestAnimationFrame(f)}
+function adOpen(){$("adp").classList.add("open");document.body.classList.add("adm-open");adRender()}
+function adClose(){$("adp").classList.remove("open");document.body.classList.remove("adm-open")}
+function adOvSave(){try{localStorage.setItem("adm_ov",JSON.stringify(OVR))}catch(e){}}
+function adDiag(){const n=R.length,pr=R.filter(r=>r.pr).length;return["verze "+DBG.ver,"data: "+(RMETA.at||"vestavěná")+(RMETA.srv?" (ze serveru)":" (vestavěná kopie)"),"závodů: "+n+", z propozic: "+pr+", odhad: "+(n-pr),"bez polohy: "+R.filter(r=>r.lat==null).length,"počasí: "+DBG.wx,"obrazovka: "+innerWidth+"×"+innerHeight+" ("+(matchMedia("(pointer:coarse)").matches?"dotyk":"myš")+")","UA: "+navigator.userAgent,"chyby: "+(DBG.errs.join(" | ")||"žádné")].join("\n")}
+async function adRender(){
+ const P=$("adp");P.replaceChildren();
+ const hd=el("div","hd");hd.append(el("h3",0,"Admin · ladění"));
+ const out=el("button","adbtn g","Odhlásit");out.onclick=()=>{ADIN=false;ADT="";try{sessionStorage.removeItem("adm")}catch(e){}setDev(false);adClose()};
+ const x=el("button","adbtn g","✕");x.onclick=adClose;hd.append(out,x);P.append(hd);
+ P.append(el("h4",0,"Stav"));const kv=el("div","kv");
+ const nl=[...new Set(R.filter(r=>r.lat==null).map(r=>r.p))];
+ [["Data",(RMETA.at||"vestavěná kopie")+(RMETA.srv?" · server":" · vestavěná")],["Závodů",R.length+" (propozice "+R.filter(r=>r.pr).length+", odhad "+R.filter(r=>!r.pr).length+", klubové? "+R.filter(r=>r.cl).length+")"],["Bez polohy",nl.length?nl.join(", "):"žádné"],["Počasí",DBG.wx],["Poslední obnova",lastRef?new Date(lastRef).toLocaleTimeString("cs-CZ"):"–"],["Ruční úpravy",Object.keys(OVR).length+" (jen v tomto prohlížeči)"],["Zařízení",innerWidth+"×"+innerHeight+" · "+(matchMedia("(pointer:coarse)").matches?"dotyk":"myš")]].forEach(a=>kv.append(el("span",0,a[0]),el("span",0,a[1])));
+ const sv=el("span",0,"…");kv.append(el("span",0,"Server"),sv);P.append(kv);
+ fetch("api/status",{headers:{"X-Admin-Token":ADT},cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{sv.textContent=(j.running?"stahuje se… ":"")+"poslední stažení "+(j.last||"zatím ne")+" · každé "+j.every_h+" h"}).catch(()=>{sv.textContent="API není (statický hosting) – stahování řeší plánovač"});
+ P.append(el("h4",0,"Akce"));const ac=el("div","acts");
+ const b1=el("button","adbtn","Obnovit data a počasí");b1.onclick=async()=>{b1.disabled=true;await refreshAll();adRender()};
+ const b2=el("button","adbtn","Spustit stahování na serveru");b2.disabled=!ADT;b2.title=ADT?"":"Jen když běží server.py";b2.onclick=async()=>{b2.disabled=true;try{await fetch("api/refresh",{method:"POST",headers:{"X-Admin-Token":ADT}});b2.textContent="Spuštěno – za pár minut obnov data"}catch(e){b2.textContent="Chyba"}};
+ const b3=el("button","adbtn g","Vymazat cache a načíst znovu");b3.onclick=async()=>{try{(await caches.keys()).forEach(k=>caches.delete(k));(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister())}catch(e){}location.reload()};
+ const b4=el("button","adbtn g","Zkopírovat diagnostiku");b4.onclick=()=>{navigator.clipboard.writeText(adDiag()).then(()=>b4.textContent="Zkopírováno ✓")};
+ const b5=el("button","adbtn g",document.body.classList.contains("dev")?"Skrýt ladicí prvky":"Zobrazit ladicí prvky (náhled nálad, popisky)");b5.onclick=()=>{const on=!document.body.classList.contains("dev");setDev(on);b5.textContent=on?"Skrýt ladicí prvky":"Zobrazit ladicí prvky (náhled nálad, popisky)"};
+ ac.append(b1,b2,b3,b4,b5);P.append(ac);
+P.append(el("h4",0,"Ladění počasí a vzhledu (náhled nálad)"));
+ const mb=el("div","acts");[["cloud","☁ Zataženo"],["part","⛅ Polojasno"],["sun","☀ Slunečno"],["rain","☂ Déšť"],["sleet","🌨 Déšť se sněhem"],["storm","⛈ Bouřka"],["snow","❄ Sníh"],["fog","🌫 Mlha"],["frost","🥶 Mráz"]].forEach(a=>{const b=el("button","adbtn g",a[1]);b.onclick=()=>{const t=document.querySelector('.moods [data-m="'+a[0]+'"]');if(t)t.click();else if(typeof setMood==="function")setMood(a[0])};mb.append(b)});
+ const rb=el("button","adbtn","↺ Skutečné počasí");rb.onclick=()=>{try{setMood(realMood)}catch(e){}};mb.append(rb);P.append(mb);
+ P.append(el("h4",0,"Ladicí přepínače"));const sw=el("div","acts");
+ const mk=(txt,on,fn)=>{const b=el("button","adbtn g",txt+": "+(on()?"zapnuto":"vypnuto"));b.onclick=()=>{fn();b.textContent=txt+": "+(on()?"zapnuto":"vypnuto")};sw.append(b)};
+ mk("Ladicí prvky a popisky",()=>document.body.classList.contains("dev"),()=>setDev(!document.body.classList.contains("dev")));
+ mk("Měřič FPS",()=>fpsOn,()=>FPS(!fpsOn));
+ mk("Zastavit animace",()=>document.body.classList.contains("freeze"),()=>document.body.classList.toggle("freeze"));
+ mk("Zvýraznit dotykové plochy pinů",()=>document.body.classList.contains("hit"),()=>document.body.classList.toggle("hit"));
+ P.append(sw);
+ P.append(el("h4",0,"Úprava tagů závodu"));
+ const q=el("input");q.type="text";q.placeholder="Hledej závod podle názvu…";const hits=el("div"),ed=el("div");P.append(q,hits,ed);
+ q.oninput=()=>{hits.replaceChildren();const s=q.value.toLowerCase();if(s.length<2)return;R.filter(r=>r.n.toLowerCase().includes(s)).slice(0,8).forEach(r=>{const b=el("button","hit",r.d.slice(5).replace("-",".")+" · "+r.n+(OVR[r.d+"|"+r.n]?" ✎":""));b.type="button";b.onclick=()=>adEdit(r,ed);hits.append(b)})};
+ const ex=el("button","adbtn g","Zkopírovat ruční úpravy (JSON)");ex.style.marginTop="10px";ex.onclick=()=>{const o={};R.forEach(r=>{const v=OVR[r.d+"|"+r.n];if(v)o[r.id||r.d+"|"+r.n]={c:v.c,t:v.t,ds:r.ds||"",cl:!!r.cl}});navigator.clipboard.writeText(JSON.stringify(o,null,1)).then(()=>ex.textContent="Zkopírováno ✓ (vlož do data/overrides.json)")};P.append(ex);
+ P.append(el("h4",0,"Chyby ve stránce"));P.append(Object.assign(el("pre"),{textContent:DBG.errs.join("\n")||"žádné"}));
+}
+function adEdit(r,box){
+ box.replaceChildren();box.append(el("h4",0,r.n));
+ const k=r.d+"|"+r.n,cur=OVR[k]||{c:r.c.slice(),t:r.t.map(tkey)};
+ const cc=el("div","chk");Object.keys(CATS).forEach(c=>{const l=el("label"),i=el("input");i.type="checkbox";i.value=c;i.checked=cur.c.includes(c);l.append(i," "+CATS[c]);cc.append(l)});
+ box.append(el("div",0,"Kategorie"),cc);
+ const dd=el("div");Object.keys(GR).forEach(g=>{const subs=GR[g].length?GR[g]:[""];const row=el("div","chk");row.append(el("b",0,g+": "));subs.forEach(s=>{const l=el("label"),i=el("input");i.type="checkbox";i.value=g+":"+s;i.checked=cur.t.includes(g+":"+s);l.append(i," "+(s||"celé"));row.append(l)});dd.append(row)});
+ box.append(el("div",0,"Disciplíny"),dd);
+ const sv=el("button","adbtn","Uložit tagy"),rm=el("button","adbtn g","Zrušit úpravu");sv.style.margin=rm.style.margin="8px 8px 0 0";
+ sv.onclick=()=>{const c=[...cc.querySelectorAll("input:checked")].map(i=>i.value),t=[...dd.querySelectorAll("input:checked")].map(i=>i.value);OVR[k]={c,t};adOvSave();r.c=c;r.t=t.map(x=>x.split(":").map((z,i)=>i?z||0:z));r.pr=true;render();sv.textContent="Uloženo ✓"};
+ rm.onclick=()=>{delete OVR[k];adOvSave();location.reload()};box.append(sv,rm)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){adClose();$("adl").classList.remove("open")}});
+/* automatická obnova dat při používání */
+addEventListener("online",()=>refreshAll());
+addEventListener("focus",()=>{if(Date.now()-lastRef>15*6e4)refreshAll()});
+
+/* ---- záložka Kluby: výsledky atletů vybraného oddílu v daný den ---- */
+const KZ={club:null,kraj:"0",q:"",day:isoNow(),list:null,tok:0,pick:true,err:""};
+try{KZ.club=JSON.parse(localStorage.getItem("atl_myclub")||"null");KZ.kraj=localStorage.getItem("atl_mykraj")||"0";KZ.pick=!KZ.club}catch(e){}
+function kzSave(){try{localStorage.setItem("atl_myclub",JSON.stringify(KZ.club));localStorage.setItem("atl_mykraj",KZ.kraj)}catch(e){}}
+function kzMsg(t){const m=el("div","kzmsg",t);return m}
+function kzDays(){const D=$("kday"),sl=D.scrollLeft;D.replaceChildren();const n=new Date();
+ for(let i=0;i<14;i++){const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i),iso=isoOf(t),b=el("button","dc"+(iso===KZ.day?" on":""));b.type="button";
+  b.append(i?t.toLocaleDateString("cs-CZ",{weekday:"short"}):"dnes",el("b",0,t.getDate()+"."+(t.getMonth()+1)+"."));b.onclick=()=>{KZ.day=iso;kzDays();kzRun()};D.append(b)}
+ D.scrollLeft=sl}
+function kzChip(){const C=$("kzchip");C.replaceChildren();if(!KZ.club)return;
+ C.append(el("span","lab","Oddíl:"),el("b",0,KZ.club.name),el("span","lab","· "+KZ.club.kn));
+ const c=el("button","fsb",KZ.pick?"✕ Zavřít výběr":"✎ Změnit oddíl");c.type="button";c.style.marginLeft="auto";c.onclick=()=>{KZ.pick=!KZ.pick;kzChip();kzPick()};
+ const r=el("button","fsb","↻ Obnovit");r.type="button";r.onclick=()=>{ATL.clearDay(KZ.day);kzRun()};C.append(c,r)}
+function kzPick(){const P=$("kzpick");P.replaceChildren();if(!KZ.pick)return;
+ if(!KZ.list){P.append(kzMsg(KZ.err||"Načítám seznam oddílů…"));return}
+ const q=ATL.norm(KZ.q),L=KZ.list.filter(c=>(KZ.kraj==="0"||String(c.k)===KZ.kraj)&&(!q||ATL.norm(c.name+c.ab).includes(q)));
+ L.slice(0,60).forEach(c=>{const b=el("button","kzb");b.type="button";b.append(el("span",0,c.name),el("small",0,c.kn));
+  b.onclick=()=>{KZ.club=c;KZ.pick=false;kzSave();kzChip();kzPick();kzRun()};P.append(b)});
+ if(L.length>60)P.append(kzMsg("Zobrazeno prvních 60 z "+L.length+" oddílů – zúžit se dá krajem nebo hledáním."));
+ if(!L.length)P.append(kzMsg("Žádný oddíl neodpovídá."))}
+async function kzRun(){const my=++KZ.tok,R=$("kres"),C=$("kcnt");R.replaceChildren();
+ if(!KZ.club){C.textContent="";R.append(kzMsg("Vyber kraj a oddíl, pak den – ukážou se výsledky atletů oddílu z jednotlivých závodů."));return}
+ C.textContent="Načítám výsledky…";
+ try{const res=await ATL.dayPages(KZ.day,p=>{if(my===KZ.tok&&p.total)C.textContent="Načítám výsledky: "+p.done+" / "+p.total+" závodů…"});
+  if(my!==KZ.tok)return;
+  const f=ATL.forClub(res,KZ.club,KZ.day);
+  if(f.athletes){C.replaceChildren(el("b",0,f.athletes)," výsledků atletů oddílu v ",el("b",0,f.events.length)," závodech")}
+  else C.textContent="Žádné výsledky tohoto oddílu";
+  const info=res.withRes+" z "+res.events+" závodů toho dne má zveřejněné výsledky.";
+  if(!f.athletes)R.append(kzMsg(res.withRes?"V tento den nejsou ve zveřejněných výsledcích žádní atleti oddílu "+KZ.club.name+". "+info:(res.events?"Výsledky z tohoto dne zatím nejsou zveřejněné. "+info:"V kalendáři svazu není na tento den žádný závod.")));
+  f.events.forEach((e,i)=>{const w=el("div","kzev sc");w.style.setProperty("--d",Math.min(i,7));
+   const h=el("h3"),a=el("a",0,e.name);a.href=ATL.BASE+"/vysledky/"+e.id+"/";a.target="_blank";a.rel="noopener";h.append(a);w.append(h);
+   if(e.place)w.append(el("div","kzpl",e.place));
+   e.groups.forEach(g=>{const G=el("div","kzgr"),H=el("h4",0,g.disc||"Výsledky");if(g.time)H.append(el("small",0,g.time));G.append(H);
+    g.rows.forEach(r=>{const x=el("div","kzrow");x.append(el("span","rk",r.rk?r.rk+".":""));
+     if(r.href){const l=el("a",0,r.nm);l.href=r.href;l.target="_blank";l.rel="noopener";x.append(l)}else x.append(el("span",0,r.nm));
+     x.append(el("span","yr",r.yr),el("span","pf",r.perf+(r.wind?" ("+r.wind+")":"")));G.append(x)});w.append(G)});
+   R.append(w);watch(w)});
+  if(f.athletes)R.append(kzMsg(info))}
+ catch(e){if(my!==KZ.tok)return;C.textContent="";R.append(kzMsg("Výsledky se nepodařilo načíst ("+(e&&e.message||e)+"). Tato záložka potřebuje internet a aplikaci v telefonu, nebo spuštěný server (Docker)."))}}
+let kzInit=false;
+async function kzOpen(){
+ if(!kzInit){kzInit=true;const K=$("kzk");K.append(Object.assign(el("option",0,"Všechny kraje"),{value:"0"}));
+  Object.keys(ATL.KRAJE).forEach(k=>K.append(Object.assign(el("option",0,ATL.KRAJE[k]),{value:k})));K.value=KZ.kraj;
+  K.onchange=()=>{KZ.kraj=K.value;KZ.pick=true;kzSave();kzChip();kzPick()};
+  $("kzq").oninput=e=>{KZ.q=e.target.value;if(!KZ.pick){KZ.pick=true;kzChip()}kzPick()};
+  kzDays();kzChip();kzPick();kzRun();
+  try{KZ.list=await ATL.clubs();KZ.err="";if(KZ.club&&!KZ.club.kn){const m=KZ.list.find(c=>c.id===KZ.club.id&&c.name===KZ.club.name);if(m){KZ.club=m;kzSave();kzChip()}}}
+  catch(e){KZ.err="Seznam oddílů se nepodařilo načíst ("+(e&&e.message||e)+"). Tato záložka potřebuje internet a aplikaci v telefonu, nebo spuštěný server (Docker)."}
+  kzPick()}
+ else{ATL.dropPast();kzDays();kzRun()}}
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&!window.NativeHttp){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
+</script>
+</body>
+</html>
