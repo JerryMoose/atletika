@@ -1,0 +1,14 @@
+services:
+  atletika:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      CAL_URL: "https://online.atletika.cz/kalendar"
+      UPDATE_EVERY_HOURS: "2"   # jak často se stahují data
+      ADMIN_USER: "admin"       # ladicí admin (v stránce skryté tlačítko, jen na PC)
+      ADMIN_PASS: "admin"
+    volumes:
+      - ./data:/app/data        # paměť propozic + ručně ověřené závody (overrides.json)
+      - ./site:/app/site        # stránka (úpravy se projeví hned, bez nového buildu)
+    restart: unless-stopped

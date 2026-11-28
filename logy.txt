@@ -1,0 +1,82 @@
+atletika-1  | Exception occurred during processing of request from ('127.0.0.1', 34038)
+atletika-1  | Traceback (most recent call last):
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+atletika-1  |     self.finish_request(request, client_address)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+atletika-1  |     self.RequestHandlerClass(request, client_address, self)
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+atletika-1  |     super().__init__(*args, **kwargs)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+atletika-1  |     self.handle()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+atletika-1  |     self.handle_one_request()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+atletika-1  |     method()
+atletika-1  |   File "/app/server.py", line 71, in do_GET
+atletika-1  |     super().do_GET()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+atletika-1  |     self.copyfile(f, self.wfile)
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+atletika-1  |     shutil.copyfileobj(source, outputfile)
+atletika-1  |   File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+atletika-1  |     fdst_write(buf)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+atletika-1  |     self._sock.sendall(b)
+atletika-1  | BrokenPipeError: [Errno 32] Broken pipe
+atletika-1  | ----------------------------------------
+atletika-1  | ----------------------------------------
+atletika-1  | Exception occurred during processing of request from ('127.0.0.1', 44296)
+atletika-1  | Traceback (most recent call last):
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+atletika-1  |     self.finish_request(request, client_address)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+atletika-1  |     self.RequestHandlerClass(request, client_address, self)
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+atletika-1  |     super().__init__(*args, **kwargs)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+atletika-1  |     self.handle()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+atletika-1  |     self.handle_one_request()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+atletika-1  |     method()
+atletika-1  |   File "/app/server.py", line 71, in do_GET
+atletika-1  |     super().do_GET()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+atletika-1  |     self.copyfile(f, self.wfile)
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+atletika-1  |     shutil.copyfileobj(source, outputfile)
+atletika-1  |   File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+atletika-1  |     fdst_write(buf)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+atletika-1  |     self._sock.sendall(b)
+atletika-1  | BrokenPipeError: [Errno 32] Broken pipe
+atletika-1  | ----------------------------------------
+atletika-1  | ----------------------------------------
+atletika-1  | Exception occurred during processing of request from ('127.0.0.1', 50072)
+atletika-1  | Traceback (most recent call last):
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+atletika-1  |     self.finish_request(request, client_address)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+atletika-1  |     self.RequestHandlerClass(request, client_address, self)
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+atletika-1  |     super().__init__(*args, **kwargs)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+atletika-1  |     self.handle()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+atletika-1  |     self.handle_one_request()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+atletika-1  |     method()
+atletika-1  |   File "/app/server.py", line 71, in do_GET
+atletika-1  |     super().do_GET()
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+atletika-1  |     self.copyfile(f, self.wfile)
+atletika-1  |   File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+atletika-1  |     shutil.copyfileobj(source, outputfile)
+atletika-1  |   File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+atletika-1  |     fdst_write(buf)
+atletika-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+atletika-1  |     self._sock.sendall(b)
+atletika-1  | BrokenPipeError: [Errno 32] Broken pipe
+atletika-1  | ----------------------------------------
+NAME                  IMAGE               COMMAND              SERVICE    CREATED         STATUS                   PORTS
+aplikace-atletika-1   aplikace-atletika   "python server.py"   atletika   4 minutes ago   Up 4 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp

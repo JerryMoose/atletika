@@ -1,0 +1,33 @@
+# Hosting zdarma na GitHub Pages: každé 2 hodiny stáhne data a nasadí složku site/.
+name: update
+on:
+  schedule: [{cron: "7 */2 * * *"}]
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: read, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: true}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with:
+          path: data/propozice_cache4.json
+          key: propozice-${{ github.run_id }}
+          restore-keys: propozice-
+      - run: python atletika_tool.py
+        env:
+          CAL_URL: ${{ vars.CAL_URL }}
+          SITE_DIR: site
+          DATA_DIR: data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,1742 @@
+{
+"92227": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Sprinty:60 m",
+"Skoky:Skok daleký"
+],
+"ds": "60 m, skok daleký",
+"cl": false
+},
+"91969": {
+"c": [
+"P"
+],
+"t": [
+"Skoky:Trojskok"
+],
+"ds": "trojskok",
+"cl": true
+},
+"92261": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok z místa",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "skok z místa, skok daleký, koule",
+"cl": true
+},
+"92393": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Sprinty:30 m",
+"Skoky:Trojskok"
+],
+"ds": "30 m letmo, trojskok snožmo",
+"cl": false
+},
+"92336": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": true
+},
+"92413": {
+"c": [
+"P"
+],
+"t": [
+"Skoky:Skok z místa"
+],
+"ds": "skok z místa",
+"cl": false
+},
+"91993": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": true
+},
+"92376": {
+"c": [
+"MZ"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": false
+},
+"92328": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Vrhy a hody:Medicinbal"
+],
+"ds": "medicinbal",
+"cl": true
+},
+"91942": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Ostatní",
+"Dětské disciplíny:Švihadlo"
+],
+"ds": "skok snožmo pozadu, švihadlo",
+"cl": true
+},
+"92171": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": true
+},
+"92033": {
+"c": [
+"P"
+],
+"t": [
+"Sprinty:50 m"
+],
+"ds": "50 m",
+"cl": false
+},
+"92431": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Sprinty:200 m",
+"Sprinty:300 m"
+],
+"ds": "200 m a 300 m (přípravky), 500 m (ml. žactvo)",
+"cl": false
+},
+"92307": {
+"c": [
+"SZ",
+"MZ"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92372": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": false
+},
+"92444": {
+"c": [
+"SZ",
+"MZ"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92448": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "přespolní běh",
+"cl": false
+},
+"92449": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Dlouhé běhy:",
+"Dětské disciplíny:Člunkový běh",
+"Skoky:Skok z místa"
+],
+"ds": "12minutovka, člunkový běh, skok z místa",
+"cl": false
+},
+"91994": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": true
+},
+"84978": {
+"c": [
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": false
+},
+"92434": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "člunkový běh, medicinbal",
+"cl": false
+},
+"92018": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": false
+},
+"92274": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Sprinty:60 m",
+"Překážky:60 m překážek",
+"Skoky:Skok vysoký",
+"Skoky:Skok daleký"
+],
+"ds": "60 m, 60 m př., výška, dálka",
+"cl": false
+},
+"92275": {
+"c": [
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Sprinty:60 m",
+"Překážky:60 m překážek",
+"Skoky:Skok vysoký",
+"Skoky:Skok daleký",
+"Skoky:Trojskok"
+],
+"ds": "60 m, 60 m př., výška, dálka, trojskok",
+"cl": false
+},
+"86532": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Překážková dráha"
+],
+"ds": "překážková dráha",
+"cl": false
+},
+"92316": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": false
+},
+"92259": {
+"c": [
+"P"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": true
+},
+"92425": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok z místa"
+],
+"ds": "skok z místa",
+"cl": false
+},
+"92353": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Štafety:"
+],
+"ds": "štafeta",
+"cl": true
+},
+"92337": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Sprinty:"
+],
+"ds": "sprint",
+"cl": false
+},
+"85393": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Vrhy a hody:Medicinbal",
+"Skoky:Skok z místa",
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "medicinbal, skok z místa, člunkový běh",
+"cl": true
+},
+"92373": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Vrhy a hody:Medicinbal"
+],
+"ds": "medicinbal",
+"cl": false
+},
+"92264": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Skoky:Skok z místa",
+"Překážky:",
+"Dětské disciplíny:Ostatní"
+],
+"ds": "skok z místa, překážky, hod raketkou",
+"cl": true
+},
+"92474": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Skoky:Trojskok"
+],
+"ds": "trojskok",
+"cl": true
+},
+"92445": {
+"c": [
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok z místa"
+],
+"ds": "skok z místa",
+"cl": false
+},
+"92371": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Skoky:Skok vysoký",
+"Vrhy a hody:Vrh koulí",
+"Dětské disciplíny:Člunkový běh",
+"Skoky:Skok z místa",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "skok vysoký, koule, člunkový běh, skok z místa, medicinbal",
+"cl": true
+},
+"92414": {
+"c": [
+"P"
+],
+"t": [
+"Vrhy a hody:Medicinbal"
+],
+"ds": "medicinbal",
+"cl": false
+},
+"92326": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92343": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"M"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh",
+"Skoky:Skok z místa",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "člunkový běh, skok z místa, hod plným míčem",
+"cl": false
+},
+"92257": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Vrhy a hody:Hod míčkem"
+],
+"ds": "hod míčkem",
+"cl": true
+},
+"92354": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Štafety:"
+],
+"ds": "štafeta",
+"cl": true
+},
+"92480": {
+"c": [
+"SZ"
+],
+"t": [
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "koule",
+"cl": true
+},
+"92487": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J"
+],
+"t": [
+"Vrhy a hody:Medicinbal"
+],
+"ds": "medicinbal",
+"cl": false
+},
+"92349": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Skoky:Skok z místa",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "skok z místa, medicinbal",
+"cl": false
+},
+"92153": {
+"c": [
+"P"
+],
+"t": [
+"Vrhy a hody:Medicinbal"
+],
+"ds": "medicinbal",
+"cl": true
+},
+"92374": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Sprinty:60 m"
+],
+"ds": "60 m",
+"cl": false
+},
+"92415": {
+"c": [
+"P"
+],
+"t": [
+"Vrhy a hody:Medicinbal"
+],
+"ds": "medicinbal",
+"cl": false
+},
+"92262": {
+"c": [
+"P"
+],
+"t": [
+"Skoky:Skok z místa",
+"Vrhy a hody:Medicinbal",
+"Dětské disciplíny:Ostatní"
+],
+"ds": "skok z místa, medicinbal, raketka",
+"cl": false
+},
+"92501": {
+"c": [
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92454": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:30 m",
+"Skoky:Skok z místa"
+],
+"ds": "30 m, skok z místa",
+"cl": false
+},
+"92338": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Skoky:Trojskok"
+],
+"ds": "trojskok",
+"cl": true
+},
+"92323": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Sprinty:30 m"
+],
+"ds": "30 m",
+"cl": false
+},
+"89664": {
+"c": [
+"P"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": false
+},
+"92542": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh",
+"Skoky:Skok z místa",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "člunkový běh, skok z místa, medicinbal",
+"cl": false
+},
+"92426": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Překážky:"
+],
+"ds": "překážky",
+"cl": false
+},
+"92504": {
+"c": [
+"P"
+],
+"t": [
+"Skoky:Skok z místa"
+],
+"ds": "skok z místa",
+"cl": true
+},
+"92308": {
+"c": [
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92172": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J"
+],
+"t": [
+"Skoky:Skok vysoký",
+"Skoky:Skok z místa"
+],
+"ds": "skok vysoký, skok z místa",
+"cl": true
+},
+"92192": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": true
+},
+"92446": {
+"c": [
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": true
+},
+"92460": {
+"c": [
+"M"
+],
+"t": [
+"Skoky:Skok z místa"
+],
+"ds": "skok z místa",
+"cl": false
+},
+"92142": {
+"c": [
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:50 m",
+"Překážky:60 m překážek"
+],
+"ds": "50 m, 60 m př.",
+"cl": false
+},
+"92475": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Skoky:Trojskok",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "trojskok, medicinbal",
+"cl": true
+},
+"92234": {
+"c": [
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:60 m",
+"Sprinty:150 m",
+"Sprinty:300 m",
+"Střední tratě:800 m",
+"Střední tratě:1500 m",
+"Překážky:60 m překážek",
+"Skoky:Skok vysoký",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "60 m, 150 m, 300 m, 800 m, 1500 m, 60 m př., výška, dálka, koule (SZ)",
+"cl": false
+},
+"92026": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Sprinty:60 m",
+"Sprinty:200 m",
+"Sprinty:400 m",
+"Střední tratě:1000 m",
+"Přespolní běh:"
+],
+"ds": "60 m, 200 m, 400 m, 1000 m, kros",
+"cl": false
+},
+"91212": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": false
+},
+"92392": {
+"c": [
+"MZ"
+],
+"t": [
+"Skoky:Skok vysoký",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "skok vysoký, skok daleký, koule",
+"cl": false
+},
+"92428": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [],
+"ds": "",
+"cl": false
+},
+"91543": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:50 m",
+"Sprinty:60 m",
+"Sprinty:150 m",
+"Sprinty:300 m",
+"Střední tratě:800 m",
+"Překážky:60 m překážek",
+"Skoky:Skok vysoký",
+"Skoky:Skok o tyči",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "50 m, 60 m, 150 m, 300 m, 800 m, 60 m př, skok vysoký, tyč, skok daleký, koule, medicinbal",
+"cl": false
+},
+"91324": {
+"c": [
+"MZ"
+],
+"t": [
+"Skoky:Skok vysoký",
+"Skoky:Skok daleký"
+],
+"ds": "skok vysoký, skok daleký",
+"cl": false
+},
+"92347": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"M"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": false
+},
+"92507": {
+"c": [
+"P",
+"MZ",
+"D"
+],
+"t": [
+"Překážky:60 m překážek",
+"Skoky:Skok z místa"
+],
+"ds": "60 m př, skok z místa",
+"cl": true
+},
+"92339": {
+"c": [
+"P"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": true
+},
+"92219": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Dětské disciplíny:Překážková dráha",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "překážková dráha, medicinbal",
+"cl": false
+},
+"92102": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Překážková dráha"
+],
+"ds": "překážková dráha",
+"cl": false
+},
+"91574": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh",
+"Skoky:Skok z místa",
+"Vrhy a hody:Hod míčkem"
+],
+"ds": "člunkový běh, skok z místa, hod míčkem",
+"cl": false
+},
+"92526": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": true
+},
+"92533": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Skoky:Trojskok"
+],
+"ds": "trojskok",
+"cl": true
+},
+"92530": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok z místa"
+],
+"ds": "skok z místa",
+"cl": false
+},
+"92200": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Vrhy a hody:Hod míčkem"
+],
+"ds": "kriket (hod míčkem)",
+"cl": false
+},
+"90521": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Sprinty:150 m",
+"Sprinty:300 m",
+"Střední tratě:800 m",
+"Střední tratě:1500 m",
+"Střední tratě:3000 m",
+"Štafety:"
+],
+"ds": "muži: 150 m, 300 m, 1500 m, 3000 m; dále 800 m a štafety 4×1000 m (propozice neuvádí přesně pro koho)",
+"cl": false
+},
+"92053": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Střední tratě:"
+],
+"ds": "běh 333 m až 3×666 m podle kategorie",
+"cl": false
+},
+"92544": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Skoky:Skok vysoký",
+"Skoky:Trojskok",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "skok vysoký, trojskok, medicinbal",
+"cl": false
+},
+"92459": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J"
+],
+"t": [
+"Skoky:Trojskok"
+],
+"ds": "trojskok",
+"cl": false
+},
+"92476": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Dětské disciplíny:Šplh"
+],
+"ds": "šplh",
+"cl": false
+},
+"92527": {
+"c": [
+"P"
+],
+"t": [],
+"ds": "",
+"cl": true
+},
+"92416": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": false
+},
+"92350": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Skoky:Skok z místa",
+"Vrhy a hody:Medicinbal"
+],
+"ds": "skok z místa, medicinbal",
+"cl": false
+},
+"92524": {
+"c": [
+"P"
+],
+"t": [
+"Skoky:Trojskok"
+],
+"ds": "trojskok",
+"cl": true
+},
+"92477": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Dětské disciplíny:Švihadlo"
+],
+"ds": "švihadlo",
+"cl": false
+},
+"92375": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok daleký"
+],
+"ds": "skok daleký",
+"cl": false
+},
+"92534": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": true
+},
+"92417": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Člunkový běh"
+],
+"ds": "člunkový běh",
+"cl": false
+},
+"92535": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92324": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Sprinty:60 m",
+"Skoky:Skok daleký"
+],
+"ds": "60 m, skok daleký",
+"cl": true
+},
+"92478": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:30 m"
+],
+"ds": "30 m",
+"cl": false
+},
+"91970": {
+"c": [
+"P"
+],
+"t": [
+"Skoky:Trojskok"
+],
+"ds": "trojskok",
+"cl": true
+},
+"92382": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:60 m"
+],
+"ds": "60 m",
+"cl": true
+},
+"92283": {
+"c": [
+"MZ"
+],
+"t": [
+"Sprinty:60 m",
+"Sprinty:150 m",
+"Sprinty:300 m",
+"Střední tratě:800 m",
+"Střední tratě:1500 m",
+"Překážky:60 m překážek",
+"Štafety:",
+"Skoky:Skok vysoký",
+"Skoky:Skok o tyči",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "60 m, 150 m, 300 m, 800 m, 1500 m, 60 m př, štafeta, skok vysoký, tyč, skok daleký, koule",
+"cl": false
+},
+"91545": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:50 m",
+"Sprinty:60 m",
+"Sprinty:150 m",
+"Sprinty:300 m",
+"Střední tratě:800 m",
+"Překážky:60 m překážek",
+"Skoky:Skok vysoký",
+"Skoky:Skok o tyči",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí",
+"Vrhy a hody:Medicinbal",
+"Víceboj:Trojboj"
+],
+"ds": "50 m, 60 m, 150 m, 300 m, 800 m, 60 m př, skok vysoký, tyč, skok daleký, koule, medicinbal, trojboj",
+"cl": false
+},
+"92265": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Sprinty:60 m",
+"Překážky:60 m překážek",
+"Skoky:Skok daleký",
+"Vrhy a hody:Medicinbal",
+"Vrhy a hody:Hod míčkem",
+"Sprinty:50 m"
+],
+"ds": "60 m, 60 m př, skok daleký, medicinbal, hod míčkem, 50 m",
+"cl": true
+},
+"92385": {
+"c": [
+"J",
+"M"
+],
+"t": [
+"Dlouhé běhy:10 km",
+"Dlouhé běhy:Půlmaraton / maraton"
+],
+"ds": "10000 m, půlmaratón, maratón",
+"cl": false
+},
+"91972": {
+"c": [
+"MZ"
+],
+"t": [
+"Sprinty:60 m",
+"Střední tratě:800 m",
+"Překážky:60 m překážek",
+"Skoky:Skok vysoký",
+"Skoky:Skok daleký"
+],
+"ds": "60 m, 800 m, 60 m př, skok vysoký, skok daleký",
+"cl": false
+},
+"86636": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"J",
+"M"
+],
+"t": [
+"Přespolní běh:"
+],
+"ds": "kros",
+"cl": false
+},
+"92284": {
+"c": [
+"SZ"
+],
+"t": [
+"Sprinty:60 m",
+"Sprinty:150 m",
+"Sprinty:300 m",
+"Střední tratě:800 m",
+"Střední tratě:1500 m",
+"Překážky:60 m překážek",
+"Štafety:",
+"Skoky:Skok vysoký",
+"Skoky:Skok o tyči",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "60 m, 150 m, 300 m, 800 m, 1500 m, 60 m př, štafeta, skok vysoký, tyč, skok daleký, koule",
+"cl": false
+},
+"91931": {
+"c": [
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:60 m",
+"Sprinty:150 m",
+"Sprinty:300 m",
+"Střední tratě:800 m",
+"Překážky:60 m překážek",
+"Skoky:Skok vysoký",
+"Skoky:Skok o tyči",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí",
+"Štafety:"
+],
+"ds": "60 m, 150 m, 300 m, 800 m, 60 m př., výška, tyč, dálka, koule, 4×200 m",
+"cl": false
+},
+"92398": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Víceboj:Čtyřboj"
+],
+"ds": "čtyřboj",
+"cl": false
+},
+"88885": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92067": {
+"c": [
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92017": {
+"c": [
+"P"
+],
+"t": [
+"Víceboj:Čtyřboj"
+],
+"ds": "čtyřboj",
+"cl": false
+},
+"92016": {
+"c": [
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Sprinty:60 m",
+"Překážky:60 m překážek",
+"Sprinty:150 m",
+"Sprinty:200 m",
+"Sprinty:300 m",
+"Střední tratě:800 m",
+"Skoky:Skok vysoký",
+"Skoky:Skok daleký",
+"Skoky:Trojskok",
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "60 m, 60 m př, 150 m, 200 m, 300 m, 800 m, skok vysoký, skok daleký, trojskok, koule",
+"cl": false
+},
+"91943": {
+"c": [
+"P",
+"MZ"
+],
+"t": [
+"Víceboj:Pěti- a šestiboj"
+],
+"ds": "šestiboj",
+"cl": false
+},
+"92543": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok z místa",
+"Skoky:Skok vysoký"
+],
+"ds": "skok z místa, skok vysoký",
+"cl": false
+},
+"92559": {
+"c": [
+"P"
+],
+"t": [
+"Skoky:Skok z místa"
+],
+"ds": "skok z místa",
+"cl": true
+},
+"86637": {
+"c": [
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "koule",
+"cl": false
+},
+"92054": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92515": {
+"c": [
+"M"
+],
+"t": [],
+"ds": "",
+"cl": true
+},
+"92325": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Sprinty:60 m",
+"Skoky:Skok daleký"
+],
+"ds": "60 m, skok daleký",
+"cl": true
+},
+"92560": {
+"c": [
+"P"
+],
+"t": [
+"Skoky:Skok z místa"
+],
+"ds": "skok z místa",
+"cl": true
+},
+"92479": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Víceboj:"
+],
+"ds": "víceboj",
+"cl": false
+},
+"91944": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Ostatní"
+],
+"ds": "výdrž",
+"cl": true
+},
+"92356": {
+"c": [
+"MZ",
+"SZ",
+"M"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92103": {
+"c": [
+"P"
+],
+"t": [
+"Dětské disciplíny:Překážková dráha"
+],
+"ds": "opičí dráha",
+"cl": false
+},
+"92143": {
+"c": [
+"MZ",
+"SZ"
+],
+"t": [
+"Skoky:Skok vysoký"
+],
+"ds": "skok vysoký",
+"cl": false
+},
+"92383": {
+"c": [
+"MZ",
+"SZ"
+],
+"t": [
+"Sprinty:60 m",
+"Střední tratě:800 m",
+"Překážky:60 m překážek",
+"Štafety:",
+"Skoky:Skok vysoký",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "60 m, 800 m, 60 m př, štafeta, skok vysoký, skok daleký, koule",
+"cl": true
+},
+"92384": {
+"c": [
+"P"
+],
+"t": [
+"Sprinty:60 m",
+"Skoky:Skok daleký",
+"Vrhy a hody:Medicinbal",
+"Skoky:Skok z místa",
+"Překážky:60 m překážek",
+"Sprinty:400 m"
+],
+"ds": "60 m, skok daleký, medicinbal, skok z místa, 60 m př, 400 m",
+"cl": false
+},
+"92520": {
+"c": [
+"MZ",
+"SZ",
+"D",
+"J"
+],
+"t": [
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "vrh koulí (2–6 kg podle kategorie)",
+"cl": false
+},
+"91764": {
+"c": [
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Vrhy a hody:Vrh koulí"
+],
+"ds": "koule",
+"cl": false
+},
+"85394": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [],
+"ds": "",
+"cl": false
+},
+"92561": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Překážky:60 m překážek"
+],
+"ds": "60 m př",
+"cl": true
+},
+"92529": {
+"c": [
+"P",
+"MZ",
+"SZ"
+],
+"t": [
+"Víceboj:Pěti- a šestiboj",
+"Víceboj:Trojboj",
+"Překážky:60 m překážek",
+"Vrhy a hody:Vrh koulí",
+"Sprinty:60 m",
+"Skoky:Skok daleký",
+"Střední tratě:800 m"
+],
+"ds": "pětiboj (60 m př., koule, 60 m, dálka, 800 m); přípravka trojboj (dálka, 60 m, 600 m)",
+"cl": false
+},
+"92327": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Sprinty:300 m",
+"Střední tratě:650 m",
+"Střední tratě:1000 m",
+"Dlouhé běhy:"
+],
+"ds": "300 m, 650 m, 1000 m, 2450 m, 4900 m",
+"cl": false
+},
+"91891": {
+"c": [
+"P",
+"MZ",
+"SZ",
+"D",
+"J",
+"M"
+],
+"t": [
+"Sprinty:50 m",
+"Sprinty:60 m",
+"Skoky:Skok o tyči",
+"Skoky:Skok daleký",
+"Vrhy a hody:Vrh koulí",
+"Vrhy a hody:Medicinbal",
+"Víceboj:Trojboj",
+"Dlouhé běhy:",
+"Chůze:"
+],
+"ds": "50 m, 60 m, tyč, skok daleký, koule, medicinbal, trojboj, 12minutovka, chůze",
+"cl": false
+}
+}
