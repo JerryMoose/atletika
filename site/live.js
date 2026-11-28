@@ -13,6 +13,7 @@ const KRAJE = {1:"Pražský",2:"Středočeský",3:"Jihočeský",4:"Plzeňský",5
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+const hs = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h + ":" + t.length; };
 const pad = n => String(n).padStart(2, "0");
 const isoOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 
@@ -243,14 +244,13 @@ async function liveRaces(onUpdate, onProg) {
     if (!events.length) throw new Error("kalendář nevrátil žádné akce");
     let cache = lsGet("atl_pc" + PV) || {}; const t0 = Date.now();
     const stamp = () => new Date().getFullYear() + "-" + pad(new Date().getMonth() + 1) + "-" + pad(new Date().getDate()) + " " + pad(new Date().getHours()) + ":" + pad(new Date().getMinutes());
-    const emit = () => { const races = events.map(e => buildRace(e, cache, ovr, today)).filter(Boolean); const j = { at: stamp(), races }; onUpdate && onUpdate(j); return j; };
-    emit();                                                          // hned ukázat seznam (odhad podle názvu), propozice se doplní
+    let lastSig = (lsGet("atl_races_live") || {}).sig || ""; const emit = force => { const races = events.map(e => buildRace(e, cache, ovr, today)).filter(Boolean); const sig = hs(JSON.stringify(races)), j = { at: stamp(), races, sig }; if (force || sig !== lastSig) { lastSig = sig; onUpdate && onUpdate(j); } return j; };
+    emit();                                                          // hned ukázat seznam (odhad podle názvu), pokud se liší od uloženého
     const todo = events.filter(e => e.prop && !NOT_RACE.test(e.name) && !(cache[e.prop] && cache[e.prop].pv === PV && t0 - cache[e.prop].t < CACHE_DAYS * 864e5));
     let done = 0;
     await pool(todo, 5, async e => {
       try { const h = await httpRetry("GET", e.prop); const rec = readPropozice(h); rec.t = Date.now(); cache[e.prop] = rec; } catch (err) {}
       done++; onProg && onProg({ done, total: todo.length });
-      if (done % 25 === 0) emit();
     });
     const live = new Set(events.map(e => e.prop).filter(Boolean));
     for (const k of Object.keys(cache)) if (!live.has(k)) delete cache[k];      // propozice proběhlých závodů se mažou
